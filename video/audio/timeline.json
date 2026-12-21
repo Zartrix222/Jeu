@@ -1,0 +1,1726 @@
+{
+ "fps": 60,
+ "total": 83.03,
+ "lines": [
+  {
+   "id": 0,
+   "act": "hook",
+   "int": 4,
+   "text": "Ta peur te ment.",
+   "start": 0.45,
+   "end": 2.04,
+   "dur": 1.59,
+   "words": [
+    {
+     "w": "TA",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 0.45,
+     "e": 0.63
+    },
+    {
+     "w": "PEUR",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 0.63,
+     "e": 1.05
+    },
+    {
+     "w": "TE",
+     "chunk": 0,
+     "row": 1,
+     "key": false,
+     "s": 1.05,
+     "e": 1.69
+    },
+    {
+     "w": "MENT.",
+     "chunk": 0,
+     "row": 1,
+     "key": false,
+     "s": 1.69,
+     "e": 1.87
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "act": "doubt",
+   "int": 2,
+   "text": "Combien de fois as-tu voulu commencer quelque chose… avant même de te convaincre que tu n'en étais pas capable ?",
+   "start": 3.04,
+   "end": 9.9,
+   "dur": 6.86,
+   "words": [
+    {
+     "w": "Combien",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 3.04,
+     "e": 3.36
+    },
+    {
+     "w": "de",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 3.36,
+     "e": 3.48
+    },
+    {
+     "w": "fois",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 3.48,
+     "e": 3.7
+    },
+    {
+     "w": "as-tu",
+     "chunk": 0,
+     "row": 1,
+     "key": false,
+     "s": 3.7,
+     "e": 4.04
+    },
+    {
+     "w": "voulu",
+     "chunk": 0,
+     "row": 1,
+     "key": false,
+     "s": 4.04,
+     "e": 4.3
+    },
+    {
+     "w": "commencer",
+     "chunk": 0,
+     "row": 2,
+     "key": false,
+     "s": 4.3,
+     "e": 4.7
+    },
+    {
+     "w": "quelque",
+     "chunk": 0,
+     "row": 2,
+     "key": false,
+     "s": 4.7,
+     "e": 5.04
+    },
+    {
+     "w": "chose…",
+     "chunk": 0,
+     "row": 2,
+     "key": false,
+     "s": 5.04,
+     "e": 5.58
+    },
+    {
+     "w": "avant",
+     "chunk": 1,
+     "row": 0,
+     "key": false,
+     "s": 6.19,
+     "e": 6.73
+    },
+    {
+     "w": "même",
+     "chunk": 1,
+     "row": 0,
+     "key": false,
+     "s": 6.73,
+     "e": 7.05
+    },
+    {
+     "w": "de",
+     "chunk": 1,
+     "row": 1,
+     "key": false,
+     "s": 7.05,
+     "e": 7.23
+    },
+    {
+     "w": "te",
+     "chunk": 1,
+     "row": 1,
+     "key": false,
+     "s": 7.23,
+     "e": 7.39
+    },
+    {
+     "w": "convaincre",
+     "chunk": 1,
+     "row": 1,
+     "key": false,
+     "s": 7.39,
+     "e": 7.97
+    },
+    {
+     "w": "que",
+     "chunk": 1,
+     "row": 2,
+     "key": false,
+     "s": 7.97,
+     "e": 8.29
+    },
+    {
+     "w": "tu",
+     "chunk": 1,
+     "row": 2,
+     "key": false,
+     "s": 8.29,
+     "e": 8.43
+    },
+    {
+     "w": "n'en",
+     "chunk": 1,
+     "row": 2,
+     "key": false,
+     "s": 8.43,
+     "e": 8.65
+    },
+    {
+     "w": "étais",
+     "chunk": 1,
+     "row": 2,
+     "key": false,
+     "s": 8.65,
+     "e": 8.89
+    },
+    {
+     "w": "pas",
+     "chunk": 1,
+     "row": 3,
+     "key": false,
+     "s": 8.89,
+     "e": 9.01
+    },
+    {
+     "w": "capable",
+     "chunk": 1,
+     "row": 3,
+     "key": true,
+     "s": 9.01,
+     "e": 9.49
+    },
+    {
+     "w": "?",
+     "chunk": 1,
+     "row": 3,
+     "key": false,
+     "s": 9.49,
+     "e": 9.79
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "act": "doubt",
+   "int": 2,
+   "text": "Combien de rêves as-tu laissés de côté… simplement parce que tu avais peur d'échouer ?",
+   "start": 10.7,
+   "end": 15.65,
+   "dur": 4.95,
+   "words": [
+    {
+     "w": "Combien",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 10.7,
+     "e": 11.12
+    },
+    {
+     "w": "de",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 11.12,
+     "e": 11.24
+    },
+    {
+     "w": "rêves",
+     "chunk": 0,
+     "row": 0,
+     "key": true,
+     "s": 11.24,
+     "e": 11.56
+    },
+    {
+     "w": "as-tu",
+     "chunk": 0,
+     "row": 1,
+     "key": false,
+     "s": 11.56,
+     "e": 11.74
+    },
+    {
+     "w": "laissés",
+     "chunk": 0,
+     "row": 1,
+     "key": false,
+     "s": 11.74,
+     "e": 12.04
+    },
+    {
+     "w": "de",
+     "chunk": 0,
+     "row": 1,
+     "key": false,
+     "s": 12.04,
+     "e": 12.16
+    },
+    {
+     "w": "côté…",
+     "chunk": 0,
+     "row": 1,
+     "key": false,
+     "s": 12.16,
+     "e": 12.46
+    },
+    {
+     "w": "simplement",
+     "chunk": 1,
+     "row": 0,
+     "key": false,
+     "s": 12.86,
+     "e": 13.6
+    },
+    {
+     "w": "parce",
+     "chunk": 1,
+     "row": 0,
+     "key": false,
+     "s": 13.6,
+     "e": 13.96
+    },
+    {
+     "w": "que",
+     "chunk": 1,
+     "row": 0,
+     "key": false,
+     "s": 13.96,
+     "e": 14.08
+    },
+    {
+     "w": "tu",
+     "chunk": 1,
+     "row": 1,
+     "key": false,
+     "s": 14.08,
+     "e": 14.18
+    },
+    {
+     "w": "avais",
+     "chunk": 1,
+     "row": 1,
+     "key": false,
+     "s": 14.18,
+     "e": 14.38
+    },
+    {
+     "w": "peur",
+     "chunk": 1,
+     "row": 1,
+     "key": false,
+     "s": 14.38,
+     "e": 14.62
+    },
+    {
+     "w": "d'échouer",
+     "chunk": 1,
+     "row": 2,
+     "key": true,
+     "s": 14.62,
+     "e": 15.24
+    },
+    {
+     "w": "?",
+     "chunk": 1,
+     "row": 2,
+     "key": false,
+     "s": 15.24,
+     "e": 15.54
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "act": "doubt",
+   "int": 3,
+   "text": "Mais depuis quand faut-il être parfait… pour commencer ?",
+   "start": 16.45,
+   "end": 20.49,
+   "dur": 4.04,
+   "words": [
+    {
+     "w": "Mais",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 16.45,
+     "e": 16.79
+    },
+    {
+     "w": "depuis",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 16.79,
+     "e": 17.31
+    },
+    {
+     "w": "quand",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 17.31,
+     "e": 17.61
+    },
+    {
+     "w": "faut-il",
+     "chunk": 0,
+     "row": 1,
+     "key": false,
+     "s": 17.61,
+     "e": 18.05
+    },
+    {
+     "w": "être",
+     "chunk": 0,
+     "row": 1,
+     "key": false,
+     "s": 18.05,
+     "e": 18.21
+    },
+    {
+     "w": "parfait…",
+     "chunk": 0,
+     "row": 2,
+     "key": true,
+     "s": 18.21,
+     "e": 18.67
+    },
+    {
+     "w": "pour",
+     "chunk": 1,
+     "row": 0,
+     "key": false,
+     "s": 19.17,
+     "e": 19.61
+    },
+    {
+     "w": "commencer",
+     "chunk": 1,
+     "row": 0,
+     "key": false,
+     "s": 19.61,
+     "e": 20.07
+    },
+    {
+     "w": "?",
+     "chunk": 1,
+     "row": 0,
+     "key": false,
+     "s": 20.07,
+     "e": 20.37
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "act": "rise",
+   "int": 5,
+   "text": "Tu vas peut-être te tromper.",
+   "start": 21.49,
+   "end": 23.01,
+   "dur": 1.52,
+   "words": [
+    {
+     "w": "Tu",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 21.49,
+     "e": 21.61
+    },
+    {
+     "w": "vas",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 21.61,
+     "e": 21.75
+    },
+    {
+     "w": "peut-être",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 21.75,
+     "e": 22.17
+    },
+    {
+     "w": "te",
+     "chunk": 0,
+     "row": 1,
+     "key": false,
+     "s": 22.17,
+     "e": 22.43
+    },
+    {
+     "w": "tromper.",
+     "chunk": 0,
+     "row": 1,
+     "key": true,
+     "s": 22.43,
+     "e": 22.85
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "act": "rise",
+   "int": 6,
+   "text": "Tu vas peut-être tomber.",
+   "start": 23.36,
+   "end": 24.6,
+   "dur": 1.24,
+   "words": [
+    {
+     "w": "Tu",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 23.36,
+     "e": 23.49
+    },
+    {
+     "w": "vas",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 23.49,
+     "e": 23.63
+    },
+    {
+     "w": "peut-être",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 23.63,
+     "e": 23.99
+    },
+    {
+     "w": "tomber.",
+     "chunk": 0,
+     "row": 1,
+     "key": true,
+     "s": 23.99,
+     "e": 24.43
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "act": "rise",
+   "int": 7,
+   "text": "Et alors ?!",
+   "start": 25.15,
+   "end": 25.99,
+   "dur": 0.84,
+   "words": [
+    {
+     "w": "ET",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 25.15,
+     "e": 25.33
+    },
+    {
+     "w": "ALORS",
+     "chunk": 0,
+     "row": 1,
+     "key": false,
+     "s": 25.33,
+     "e": 25.57
+    },
+    {
+     "w": "?!",
+     "chunk": 0,
+     "row": 1,
+     "key": false,
+     "s": 25.57,
+     "e": 25.87
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "act": "rise",
+   "int": 7,
+   "text": "Un échec ne décide pas de ton avenir !",
+   "start": 26.29,
+   "end": 28.85,
+   "dur": 2.56,
+   "words": [
+    {
+     "w": "Un",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 26.29,
+     "e": 26.49
+    },
+    {
+     "w": "échec",
+     "chunk": 0,
+     "row": 0,
+     "key": true,
+     "s": 26.49,
+     "e": 26.93
+    },
+    {
+     "w": "ne",
+     "chunk": 0,
+     "row": 1,
+     "key": false,
+     "s": 26.93,
+     "e": 27.25
+    },
+    {
+     "w": "décide",
+     "chunk": 0,
+     "row": 1,
+     "key": false,
+     "s": 27.25,
+     "e": 27.61
+    },
+    {
+     "w": "pas",
+     "chunk": 0,
+     "row": 1,
+     "key": false,
+     "s": 27.61,
+     "e": 27.73
+    },
+    {
+     "w": "de",
+     "chunk": 0,
+     "row": 2,
+     "key": false,
+     "s": 27.73,
+     "e": 27.85
+    },
+    {
+     "w": "ton",
+     "chunk": 0,
+     "row": 2,
+     "key": false,
+     "s": 27.85,
+     "e": 27.97
+    },
+    {
+     "w": "avenir",
+     "chunk": 0,
+     "row": 2,
+     "key": true,
+     "s": 27.97,
+     "e": 28.43
+    },
+    {
+     "w": "!",
+     "chunk": 0,
+     "row": 2,
+     "key": false,
+     "s": 28.43,
+     "e": 28.73
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "act": "burst",
+   "int": 9,
+   "text": "TU AS LE DROIT D'ÉCHOUER !",
+   "start": 29.55,
+   "end": 31.08,
+   "dur": 1.53,
+   "words": [
+    {
+     "w": "TU",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 29.55,
+     "e": 29.64
+    },
+    {
+     "w": "AS",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 29.64,
+     "e": 29.74
+    },
+    {
+     "w": "LE",
+     "chunk": 0,
+     "row": 1,
+     "key": false,
+     "s": 29.74,
+     "e": 29.84
+    },
+    {
+     "w": "DROIT",
+     "chunk": 0,
+     "row": 1,
+     "key": false,
+     "s": 29.84,
+     "e": 30.04
+    },
+    {
+     "w": "D'ÉCHOUER",
+     "chunk": 0,
+     "row": 2,
+     "key": true,
+     "s": 30.04,
+     "e": 30.66
+    },
+    {
+     "w": "!",
+     "chunk": 0,
+     "row": 2,
+     "key": false,
+     "s": 30.66,
+     "e": 30.96
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "act": "burst",
+   "int": 9,
+   "text": "TU AS LE DROIT DE RECOMMENCER !",
+   "start": 31.43,
+   "end": 33.4,
+   "dur": 1.97,
+   "words": [
+    {
+     "w": "TU",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 31.43,
+     "e": 31.56
+    },
+    {
+     "w": "AS",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 31.56,
+     "e": 31.7
+    },
+    {
+     "w": "LE",
+     "chunk": 0,
+     "row": 1,
+     "key": false,
+     "s": 31.7,
+     "e": 31.82
+    },
+    {
+     "w": "DROIT",
+     "chunk": 0,
+     "row": 1,
+     "key": false,
+     "s": 31.82,
+     "e": 32.08
+    },
+    {
+     "w": "DE",
+     "chunk": 0,
+     "row": 1,
+     "key": false,
+     "s": 32.08,
+     "e": 32.24
+    },
+    {
+     "w": "RECOMMENCER",
+     "chunk": 0,
+     "row": 2,
+     "key": true,
+     "s": 32.24,
+     "e": 32.98
+    },
+    {
+     "w": "!",
+     "chunk": 0,
+     "row": 2,
+     "key": false,
+     "s": 32.98,
+     "e": 33.28
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "act": "burst",
+   "int": 10,
+   "text": "TU AS LE DROIT DE CHANGER DE DIRECTION !",
+   "start": 33.75,
+   "end": 36.39,
+   "dur": 2.64,
+   "words": [
+    {
+     "w": "TU",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 33.75,
+     "e": 33.87
+    },
+    {
+     "w": "AS",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 33.87,
+     "e": 33.99
+    },
+    {
+     "w": "LE",
+     "chunk": 0,
+     "row": 1,
+     "key": false,
+     "s": 33.99,
+     "e": 34.11
+    },
+    {
+     "w": "DROIT",
+     "chunk": 0,
+     "row": 1,
+     "key": false,
+     "s": 34.11,
+     "e": 34.35
+    },
+    {
+     "w": "DE",
+     "chunk": 0,
+     "row": 1,
+     "key": false,
+     "s": 34.35,
+     "e": 34.95
+    },
+    {
+     "w": "CHANGER",
+     "chunk": 0,
+     "row": 2,
+     "key": true,
+     "s": 34.95,
+     "e": 35.35
+    },
+    {
+     "w": "DE",
+     "chunk": 0,
+     "row": 3,
+     "key": false,
+     "s": 35.35,
+     "e": 35.55
+    },
+    {
+     "w": "DIRECTION",
+     "chunk": 0,
+     "row": 3,
+     "key": true,
+     "s": 35.55,
+     "e": 35.97
+    },
+    {
+     "w": "!",
+     "chunk": 0,
+     "row": 3,
+     "key": false,
+     "s": 35.97,
+     "e": 36.27
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "act": "burst",
+   "int": 8,
+   "text": "Mais ne laisse jamais la peur décider de ce que tu peux devenir !",
+   "start": 36.84,
+   "end": 40.94,
+   "dur": 4.1,
+   "words": [
+    {
+     "w": "Mais",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 36.84,
+     "e": 36.98
+    },
+    {
+     "w": "ne",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 36.98,
+     "e": 37.08
+    },
+    {
+     "w": "laisse",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 37.08,
+     "e": 37.36
+    },
+    {
+     "w": "JAMAIS",
+     "chunk": 0,
+     "row": 1,
+     "key": true,
+     "s": 37.36,
+     "e": 37.76
+    },
+    {
+     "w": "la",
+     "chunk": 0,
+     "row": 1,
+     "key": false,
+     "s": 37.76,
+     "e": 37.96
+    },
+    {
+     "w": "peur",
+     "chunk": 0,
+     "row": 1,
+     "key": true,
+     "s": 37.96,
+     "e": 38.32
+    },
+    {
+     "w": "décider",
+     "chunk": 1,
+     "row": 0,
+     "key": false,
+     "s": 38.32,
+     "e": 38.96
+    },
+    {
+     "w": "de",
+     "chunk": 1,
+     "row": 0,
+     "key": false,
+     "s": 38.96,
+     "e": 39.5
+    },
+    {
+     "w": "ce",
+     "chunk": 1,
+     "row": 0,
+     "key": false,
+     "s": 39.5,
+     "e": 39.68
+    },
+    {
+     "w": "que",
+     "chunk": 1,
+     "row": 0,
+     "key": false,
+     "s": 39.68,
+     "e": 39.82
+    },
+    {
+     "w": "tu",
+     "chunk": 1,
+     "row": 1,
+     "key": false,
+     "s": 39.82,
+     "e": 39.96
+    },
+    {
+     "w": "peux",
+     "chunk": 1,
+     "row": 1,
+     "key": false,
+     "s": 39.96,
+     "e": 40.12
+    },
+    {
+     "w": "devenir",
+     "chunk": 1,
+     "row": 1,
+     "key": true,
+     "s": 40.12,
+     "e": 40.52
+    },
+    {
+     "w": "!",
+     "chunk": 1,
+     "row": 1,
+     "key": false,
+     "s": 40.52,
+     "e": 40.82
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "act": "breath",
+   "int": 2,
+   "text": "Tu n'as pas besoin d'être meilleur que les autres.",
+   "start": 42.54,
+   "end": 45.0,
+   "dur": 2.46,
+   "words": [
+    {
+     "w": "Tu",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 42.54,
+     "e": 42.65
+    },
+    {
+     "w": "n'as",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 42.65,
+     "e": 42.81
+    },
+    {
+     "w": "pas",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 42.81,
+     "e": 42.95
+    },
+    {
+     "w": "besoin",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 42.95,
+     "e": 43.31
+    },
+    {
+     "w": "d'être",
+     "chunk": 0,
+     "row": 1,
+     "key": false,
+     "s": 43.31,
+     "e": 43.63
+    },
+    {
+     "w": "meilleur",
+     "chunk": 0,
+     "row": 1,
+     "key": true,
+     "s": 43.63,
+     "e": 44.11
+    },
+    {
+     "w": "que",
+     "chunk": 0,
+     "row": 2,
+     "key": false,
+     "s": 44.11,
+     "e": 44.37
+    },
+    {
+     "w": "les",
+     "chunk": 0,
+     "row": 2,
+     "key": false,
+     "s": 44.37,
+     "e": 44.53
+    },
+    {
+     "w": "autres.",
+     "chunk": 0,
+     "row": 2,
+     "key": false,
+     "s": 44.53,
+     "e": 44.87
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "act": "breath",
+   "int": 2,
+   "text": "Tu n'as pas besoin de tout réussir aujourd'hui.",
+   "start": 45.6,
+   "end": 47.77,
+   "dur": 2.17,
+   "words": [
+    {
+     "w": "Tu",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 45.6,
+     "e": 45.72
+    },
+    {
+     "w": "n'as",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 45.72,
+     "e": 45.9
+    },
+    {
+     "w": "pas",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 45.9,
+     "e": 46.02
+    },
+    {
+     "w": "besoin",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 46.02,
+     "e": 46.34
+    },
+    {
+     "w": "de",
+     "chunk": 0,
+     "row": 1,
+     "key": false,
+     "s": 46.34,
+     "e": 46.52
+    },
+    {
+     "w": "tout",
+     "chunk": 0,
+     "row": 1,
+     "key": false,
+     "s": 46.52,
+     "e": 46.66
+    },
+    {
+     "w": "réussir",
+     "chunk": 0,
+     "row": 1,
+     "key": false,
+     "s": 46.66,
+     "e": 47.16
+    },
+    {
+     "w": "aujourd'hui.",
+     "chunk": 0,
+     "row": 2,
+     "key": true,
+     "s": 47.16,
+     "e": 47.64
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "act": "breath",
+   "int": 3,
+   "text": "Tu as simplement besoin… de te donner une chance.",
+   "start": 48.47,
+   "end": 51.98,
+   "dur": 3.51,
+   "words": [
+    {
+     "w": "Tu",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 48.47,
+     "e": 48.6
+    },
+    {
+     "w": "as",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 48.6,
+     "e": 48.76
+    },
+    {
+     "w": "simplement",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 48.76,
+     "e": 49.2
+    },
+    {
+     "w": "besoin…",
+     "chunk": 0,
+     "row": 1,
+     "key": false,
+     "s": 49.2,
+     "e": 49.68
+    },
+    {
+     "w": "de",
+     "chunk": 1,
+     "row": 0,
+     "key": false,
+     "s": 50.23,
+     "e": 50.75
+    },
+    {
+     "w": "te",
+     "chunk": 1,
+     "row": 0,
+     "key": false,
+     "s": 50.75,
+     "e": 50.91
+    },
+    {
+     "w": "donner",
+     "chunk": 1,
+     "row": 0,
+     "key": false,
+     "s": 50.91,
+     "e": 51.15
+    },
+    {
+     "w": "une",
+     "chunk": 1,
+     "row": 1,
+     "key": false,
+     "s": 51.15,
+     "e": 51.37
+    },
+    {
+     "w": "chance.",
+     "chunk": 1,
+     "row": 1,
+     "key": true,
+     "s": 51.37,
+     "e": 51.79
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "act": "wake",
+   "int": 6,
+   "text": "Alors relève-toi !",
+   "start": 53.08,
+   "end": 54.82,
+   "dur": 1.74,
+   "words": [
+    {
+     "w": "ALORS",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 53.08,
+     "e": 53.44
+    },
+    {
+     "w": "RELÈVE-TOI",
+     "chunk": 0,
+     "row": 1,
+     "key": true,
+     "s": 53.86,
+     "e": 54.4
+    },
+    {
+     "w": "!",
+     "chunk": 0,
+     "row": 1,
+     "key": false,
+     "s": 54.4,
+     "e": 54.7
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "act": "wake",
+   "int": 7,
+   "text": "Essaie encore !",
+   "start": 55.12,
+   "end": 56.27,
+   "dur": 1.15,
+   "words": [
+    {
+     "w": "ESSAIE",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 55.12,
+     "e": 55.53
+    },
+    {
+     "w": "ENCORE",
+     "chunk": 0,
+     "row": 1,
+     "key": true,
+     "s": 55.53,
+     "e": 55.85
+    },
+    {
+     "w": "!",
+     "chunk": 0,
+     "row": 1,
+     "key": false,
+     "s": 55.85,
+     "e": 56.15
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "act": "wake",
+   "int": 7,
+   "text": "Apprends de tes erreurs !",
+   "start": 56.57,
+   "end": 58.11,
+   "dur": 1.54,
+   "words": [
+    {
+     "w": "APPRENDS",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 56.57,
+     "e": 57.13
+    },
+    {
+     "w": "DE",
+     "chunk": 0,
+     "row": 1,
+     "key": false,
+     "s": 57.13,
+     "e": 57.13
+    },
+    {
+     "w": "TES",
+     "chunk": 0,
+     "row": 1,
+     "key": false,
+     "s": 57.13,
+     "e": 57.31
+    },
+    {
+     "w": "ERREURS",
+     "chunk": 0,
+     "row": 2,
+     "key": true,
+     "s": 57.31,
+     "e": 57.69
+    },
+    {
+     "w": "!",
+     "chunk": 0,
+     "row": 2,
+     "key": false,
+     "s": 57.69,
+     "e": 57.99
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "act": "wake",
+   "int": 8,
+   "text": "Et avance. À ton rythme… mais avance !",
+   "start": 58.46,
+   "end": 62.41,
+   "dur": 3.95,
+   "words": [
+    {
+     "w": "ET",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 58.46,
+     "e": 58.62
+    },
+    {
+     "w": "AVANCE.",
+     "chunk": 0,
+     "row": 0,
+     "key": true,
+     "s": 58.62,
+     "e": 59.28
+    },
+    {
+     "w": "À",
+     "chunk": 1,
+     "row": 0,
+     "key": false,
+     "s": 59.44,
+     "e": 59.74
+    },
+    {
+     "w": "TON",
+     "chunk": 1,
+     "row": 0,
+     "key": false,
+     "s": 59.74,
+     "e": 59.9
+    },
+    {
+     "w": "RYTHME…",
+     "chunk": 1,
+     "row": 1,
+     "key": false,
+     "s": 59.9,
+     "e": 60.38
+    },
+    {
+     "w": "MAIS",
+     "chunk": 2,
+     "row": 0,
+     "key": false,
+     "s": 60.9,
+     "e": 61.22
+    },
+    {
+     "w": "AVANCE",
+     "chunk": 2,
+     "row": 1,
+     "key": true,
+     "s": 61.22,
+     "e": 62.0
+    },
+    {
+     "w": "!",
+     "chunk": 2,
+     "row": 1,
+     "key": false,
+     "s": 62.0,
+     "e": 62.3
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "act": "climax",
+   "int": 10,
+   "text": "TU NE SAURAS JAMAIS JUSQU'OÙ TU PEUX ALLER… SI TU N'ESSAIES JAMAIS !",
+   "start": 63.11,
+   "end": 66.99,
+   "dur": 3.88,
+   "words": [
+    {
+     "w": "TU",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 63.11,
+     "e": 63.23
+    },
+    {
+     "w": "NE",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 63.23,
+     "e": 63.37
+    },
+    {
+     "w": "SAURAS",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 63.37,
+     "e": 63.73
+    },
+    {
+     "w": "JAMAIS",
+     "chunk": 0,
+     "row": 1,
+     "key": true,
+     "s": 63.73,
+     "e": 64.09
+    },
+    {
+     "w": "JUSQU'OÙ",
+     "chunk": 1,
+     "row": 0,
+     "key": false,
+     "s": 64.09,
+     "e": 64.63
+    },
+    {
+     "w": "TU",
+     "chunk": 1,
+     "row": 1,
+     "key": false,
+     "s": 64.63,
+     "e": 64.69
+    },
+    {
+     "w": "PEUX",
+     "chunk": 1,
+     "row": 1,
+     "key": false,
+     "s": 64.69,
+     "e": 64.87
+    },
+    {
+     "w": "ALLER…",
+     "chunk": 1,
+     "row": 1,
+     "key": false,
+     "s": 64.87,
+     "e": 65.13
+    },
+    {
+     "w": "SI",
+     "chunk": 2,
+     "row": 0,
+     "key": false,
+     "s": 65.55,
+     "e": 65.71
+    },
+    {
+     "w": "TU",
+     "chunk": 2,
+     "row": 0,
+     "key": false,
+     "s": 65.71,
+     "e": 65.85
+    },
+    {
+     "w": "N'ESSAIES",
+     "chunk": 2,
+     "row": 0,
+     "key": false,
+     "s": 65.85,
+     "e": 66.23
+    },
+    {
+     "w": "JAMAIS",
+     "chunk": 2,
+     "row": 1,
+     "key": true,
+     "s": 66.23,
+     "e": 66.57
+    },
+    {
+     "w": "!",
+     "chunk": 2,
+     "row": 1,
+     "key": false,
+     "s": 66.57,
+     "e": 66.87
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "act": "climax",
+   "int": 7,
+   "text": "Alors arrête d'attendre le moment parfait.",
+   "start": 67.49,
+   "end": 70.24,
+   "dur": 2.75,
+   "words": [
+    {
+     "w": "Alors",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 67.49,
+     "e": 67.97
+    },
+    {
+     "w": "arrête",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 67.97,
+     "e": 68.57
+    },
+    {
+     "w": "d'attendre",
+     "chunk": 0,
+     "row": 1,
+     "key": false,
+     "s": 68.57,
+     "e": 69.15
+    },
+    {
+     "w": "le",
+     "chunk": 0,
+     "row": 2,
+     "key": false,
+     "s": 69.15,
+     "e": 69.33
+    },
+    {
+     "w": "moment",
+     "chunk": 0,
+     "row": 2,
+     "key": false,
+     "s": 69.33,
+     "e": 69.57
+    },
+    {
+     "w": "parfait.",
+     "chunk": 0,
+     "row": 2,
+     "key": true,
+     "s": 69.57,
+     "e": 70.05
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "act": "climax",
+   "int": 10,
+   "text": "FAIS CE PREMIER PAS !",
+   "start": 71.14,
+   "end": 72.54,
+   "dur": 1.4,
+   "words": [
+    {
+     "w": "FAIS",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 71.14,
+     "e": 71.32
+    },
+    {
+     "w": "CE",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 71.32,
+     "e": 71.52
+    },
+    {
+     "w": "PREMIER",
+     "chunk": 0,
+     "row": 1,
+     "key": false,
+     "s": 71.52,
+     "e": 71.82
+    },
+    {
+     "w": "PAS",
+     "chunk": 0,
+     "row": 2,
+     "key": true,
+     "s": 71.82,
+     "e": 72.12
+    },
+    {
+     "w": "!",
+     "chunk": 0,
+     "row": 2,
+     "key": false,
+     "s": 72.12,
+     "e": 72.42
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "act": "climax",
+   "int": 10,
+   "text": "COMMENCE !",
+   "start": 72.99,
+   "end": 73.94,
+   "dur": 0.95,
+   "words": [
+    {
+     "w": "COMMENCE",
+     "chunk": 0,
+     "row": 0,
+     "key": true,
+     "s": 72.99,
+     "e": 73.56
+    },
+    {
+     "w": "!",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 73.56,
+     "e": 73.86
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "act": "final",
+   "int": 3,
+   "text": "Ton histoire… ne fait que commencer.",
+   "start": 75.54,
+   "end": 78.53,
+   "dur": 2.99,
+   "words": [
+    {
+     "w": "Ton",
+     "chunk": 0,
+     "row": 0,
+     "key": false,
+     "s": 75.54,
+     "e": 75.74
+    },
+    {
+     "w": "histoire…",
+     "chunk": 0,
+     "row": 0,
+     "key": true,
+     "s": 75.74,
+     "e": 76.1
+    },
+    {
+     "w": "ne",
+     "chunk": 1,
+     "row": 0,
+     "key": false,
+     "s": 76.75,
+     "e": 77.55
+    },
+    {
+     "w": "fait",
+     "chunk": 1,
+     "row": 0,
+     "key": false,
+     "s": 77.55,
+     "e": 77.69
+    },
+    {
+     "w": "que",
+     "chunk": 1,
+     "row": 0,
+     "key": false,
+     "s": 77.69,
+     "e": 77.83
+    },
+    {
+     "w": "commencer.",
+     "chunk": 1,
+     "row": 1,
+     "key": true,
+     "s": 77.83,
+     "e": 78.23
+    }
+   ]
+  }
+ ]
+}

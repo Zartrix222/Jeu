@@ -1,0 +1,218 @@
+[
+ {
+  "id": 0,
+  "act": "hook",
+  "int": 4,
+  "gap": 0.35,
+  "text": "Ta peur te ment.",
+  "show": "TA PEUR|TE MENT.",
+  "tts": "Ta peur... te ment."
+ },
+ {
+  "id": 1,
+  "act": "doubt",
+  "int": 2,
+  "gap": 1.0,
+  "text": "Combien de fois as-tu voulu commencer quelque chose… avant même de te convaincre que tu n'en étais pas capable ?",
+  "tts": "Combien de fois as-tu voulu commencer quelque chose... avant même de te convaincre que tu n'en étais pas capable ?",
+  "show": "Combien de fois|as-tu voulu|commencer quelque chose…||avant même|de te convaincre|que tu n'en étais|pas *capable ?"
+ },
+ {
+  "id": 2,
+  "act": "doubt",
+  "int": 2,
+  "gap": 0.8,
+  "text": "Combien de rêves as-tu laissés de côté… simplement parce que tu avais peur d'échouer ?",
+  "tts": "Combien de rêves as-tu laissés de côté... simplement parce que tu avais peur d'échouer ?",
+  "show": "Combien de *rêves|as-tu laissés de côté…||simplement parce que|tu avais peur|*d'échouer ?"
+ },
+ {
+  "id": 3,
+  "act": "doubt",
+  "int": 3,
+  "gap": 0.8,
+  "text": "Mais depuis quand faut-il être parfait… pour commencer ?",
+  "tts": "Mais depuis quand faut-il être parfait... pour commencer ?",
+  "show": "Mais depuis quand|faut-il être|*parfait…||pour commencer ?"
+ },
+ {
+  "id": 4,
+  "act": "rise",
+  "int": 5,
+  "gap": 1.0,
+  "text": "Tu vas peut-être te tromper.",
+  "tts": "Tu vas peut-être te tromper.",
+  "show": "Tu vas peut-être|te *tromper."
+ },
+ {
+  "id": 5,
+  "act": "rise",
+  "int": 6,
+  "gap": 0.35,
+  "text": "Tu vas peut-être tomber.",
+  "tts": "Tu vas peut-être tomber.",
+  "show": "Tu vas peut-être|*tomber."
+ },
+ {
+  "id": 6,
+  "act": "rise",
+  "int": 7,
+  "gap": 0.55,
+  "text": "Et alors ?!",
+  "tts": "Et alors ?!",
+  "show": "ET|ALORS ?!"
+ },
+ {
+  "id": 7,
+  "act": "rise",
+  "int": 7,
+  "gap": 0.3,
+  "text": "Un échec ne décide pas de ton avenir !",
+  "tts": "Un échec ne décide pas de ton avenir !",
+  "show": "Un *échec|ne décide pas|de ton *avenir !"
+ },
+ {
+  "id": 8,
+  "act": "burst",
+  "int": 9,
+  "gap": 0.7,
+  "text": "TU AS LE DROIT D'ÉCHOUER !",
+  "tts": "Tu as le droit d'échouer !",
+  "show": "TU AS|LE DROIT|*D'ÉCHOUER !"
+ },
+ {
+  "id": 9,
+  "act": "burst",
+  "int": 9,
+  "gap": 0.35,
+  "text": "TU AS LE DROIT DE RECOMMENCER !",
+  "tts": "Tu as le droit de recommencer !",
+  "show": "TU AS|LE DROIT DE|*RECOMMENCER !"
+ },
+ {
+  "id": 10,
+  "act": "burst",
+  "int": 10,
+  "gap": 0.35,
+  "text": "TU AS LE DROIT DE CHANGER DE DIRECTION !",
+  "tts": "Tu as le droit de changer de direction !",
+  "show": "TU AS|LE DROIT DE|*CHANGER|DE *DIRECTION !"
+ },
+ {
+  "id": 11,
+  "act": "burst",
+  "int": 8,
+  "gap": 0.45,
+  "text": "Mais ne laisse jamais la peur décider de ce que tu peux devenir !",
+  "tts": "Mais ne laisse jamais la peur décider de ce que tu peux devenir !",
+  "show": "Mais ne laisse|*JAMAIS la *peur||décider de ce que|tu peux *devenir !"
+ },
+ {
+  "id": 12,
+  "act": "breath",
+  "int": 2,
+  "gap": 1.6,
+  "text": "Tu n'as pas besoin d'être meilleur que les autres.",
+  "tts": "Tu n'as pas besoin d'être meilleur que les autres.",
+  "show": "Tu n'as pas besoin|d'être *meilleur|que les autres."
+ },
+ {
+  "id": 13,
+  "act": "breath",
+  "int": 2,
+  "gap": 0.6,
+  "text": "Tu n'as pas besoin de tout réussir aujourd'hui.",
+  "tts": "Tu n'as pas besoin de tout réussir aujourd'hui.",
+  "show": "Tu n'as pas besoin|de tout réussir|*aujourd'hui."
+ },
+ {
+  "id": 14,
+  "act": "breath",
+  "int": 3,
+  "gap": 0.7,
+  "text": "Tu as simplement besoin… de te donner une chance.",
+  "tts": "Tu as simplement besoin... de te donner une chance.",
+  "show": "Tu as simplement|besoin…||de te donner|une *chance."
+ },
+ {
+  "id": 15,
+  "act": "wake",
+  "int": 6,
+  "gap": 1.1,
+  "text": "Alors relève-toi !",
+  "tts": "Alors relève-toi !",
+  "show": "ALORS|*RELÈVE-TOI !"
+ },
+ {
+  "id": 16,
+  "act": "wake",
+  "int": 7,
+  "gap": 0.3,
+  "text": "Essaie encore !",
+  "tts": "Essaye encore !",
+  "show": "ESSAIE|*ENCORE !"
+ },
+ {
+  "id": 17,
+  "act": "wake",
+  "int": 7,
+  "gap": 0.3,
+  "text": "Apprends de tes erreurs !",
+  "tts": "Apprends de tes erreurs !",
+  "show": "APPRENDS|DE TES|*ERREURS !"
+ },
+ {
+  "id": 18,
+  "act": "wake",
+  "int": 8,
+  "gap": 0.35,
+  "text": "Et avance. À ton rythme… mais avance !",
+  "tts": "Et avance. À ton rythme... mais avance !",
+  "show": "ET *AVANCE.||À TON|RYTHME…||MAIS|*AVANCE !"
+ },
+ {
+  "id": 19,
+  "act": "climax",
+  "int": 10,
+  "gap": 0.7,
+  "text": "TU NE SAURAS JAMAIS JUSQU'OÙ TU PEUX ALLER… SI TU N'ESSAIES JAMAIS !",
+  "tts": "Tu ne sauras jamais jusqu'où tu peux aller... si tu n'essaies jamais !",
+  "show": "TU NE SAURAS|*JAMAIS||JUSQU'OÙ|TU PEUX ALLER…||SI TU N'ESSAIES|*JAMAIS !"
+ },
+ {
+  "id": 20,
+  "act": "climax",
+  "int": 7,
+  "gap": 0.5,
+  "text": "Alors arrête d'attendre le moment parfait.",
+  "tts": "Alors arrête d'attendre le moment parfait.",
+  "show": "Alors arrête|d'attendre|le moment *parfait."
+ },
+ {
+  "id": 21,
+  "act": "climax",
+  "int": 10,
+  "gap": 0.9,
+  "text": "FAIS CE PREMIER PAS !",
+  "tts": "Fais ce premier pas !",
+  "show": "FAIS CE|PREMIER|*PAS !"
+ },
+ {
+  "id": 22,
+  "act": "climax",
+  "int": 10,
+  "gap": 0.45,
+  "text": "COMMENCE !",
+  "tts": "Commence !",
+  "show": "*COMMENCE !"
+ },
+ {
+  "id": 23,
+  "act": "final",
+  "int": 3,
+  "gap": 1.6,
+  "text": "Ton histoire… ne fait que commencer.",
+  "tts": "Ton histoire... ne fait que commencer.",
+  "show": "Ton *histoire…||ne fait que|*commencer."
+ }
+]

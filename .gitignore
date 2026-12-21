@@ -1,0 +1,7 @@
+node_modules/
+video/out/
+video/audio/stems/
+video/audio/out/
+video/public/mix.wav
+__pycache__/
+*.mid
