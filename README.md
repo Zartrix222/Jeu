@@ -4,7 +4,7 @@ Vidéo verticale 9:16, **2160 × 3840 (4K natif), 60 i/s, 83 s**, en français, 
 Faite entièrement avec des outils gratuits et du code. Aucun service payant.
 
 - Scénario, storyboard et direction artistique : [`video/docs/SCENARIO_STORYBOARD.md`](video/docs/SCENARIO_STORYBOARD.md)
-- Vidéo finale 1080p 60 i/s (84 Mo) : [`livrables/COMMENCE_1080p_60fps.mp4`](livrables/COMMENCE_1080p_60fps.mp4). La version 4K (445 Mo) dépasse la limite de GitHub ; on la régénère avec `video/render_chunks.sh`.
+- Vidéo finale 1080p 60 i/s (84 Mo) : [`livrables/COMMENCE_1080p_60fps.mp4`](livrables/COMMENCE_1080p_60fps.mp4). La version 4K (333 Mo) dépasse la limite de GitHub ; on la régénère avec `video/render_chunks.sh`.
 
 ## Chaîne de fabrication
 
