@@ -59,6 +59,7 @@ export const orbAt = (t: number): Orb => {
 	return {x, y, core, halo, heat};
 };
 
+let grainCanvas: HTMLCanvasElement | null = null;
 const toRgba = (rgb: string, a: number) => rgb.replace('rgb(', 'rgba(').replace(')', `,${a})`);
 
 export const Space: React.FC = () => {
@@ -298,8 +299,11 @@ export const Space: React.FC = () => {
 			const v = (seed / 233280) * 255;
 			nimg.data[i * 4] = v; nimg.data[i * 4 + 1] = v; nimg.data[i * 4 + 2] = v; nimg.data[i * 4 + 3] = 40;
 		}
-		const tmp = document.createElement('canvas');
-		tmp.width = gs; tmp.height = gs;
+		if (!grainCanvas) {
+			grainCanvas = document.createElement('canvas');
+			grainCanvas.width = gs; grainCanvas.height = gs;
+		}
+		const tmp = grainCanvas;
 		tmp.getContext('2d')!.putImageData(nimg, 0, 0);
 		const pat = ctx.createPattern(tmp, 'repeat')!;
 		ctx.fillStyle = pat;
