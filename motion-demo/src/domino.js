@@ -1,6 +1,6 @@
 // « Le premier domino » : une vidéo explicative sur la motivation, qui se sert de sa propre astuce sur le spectateur.
 // En haut à droite, une carte de dix cases, dont deux cochées dès la première image. La vidéo le révèle à la règle 2 et laisse la dernière case au spectateur.
-const DUREE = Math.ceil(F[21] + 2.9), IMG3D = 300, DC = M(9, 4) - 1.0;      // DC : début de la chaîne 3D, le premier choc tombe juste avant « renverser »
+const DUREE = Math.ceil(F[21] + 2.9), IMG3D = 300, DC = Math.round((M(9, 4) - 1.0) * 60) / 60;      // DC : début de la chaîne 3D, le premier choc tombe juste avant « renverser »
 const A = { S2: T[2] - .42, S3: T[4] - .42, S4: T[7] - .42, S5: T[8] - .42, S6: T[10] - .42, S7: T[11] - .42, S8: T[12] - .42, S9: T[15] - .42, S10: T[17] - .42, S11: T[19] - .42, S12: T[20] - .42 };
 const TOURNE = Math.round((M(5, 3) - .15) * 60) / 60, REGLES = M(7, 6) - .1, ZOOM = [M(10, 4) - .75, M(10, 8) + .15], TIROIR = M(11, 6) - .12, CASES = [-9, -9, A.S3 + .3, M(6, 4) + .1, T[8] + .1, M(11, 8) + .25, T[12] + .1, T[17] + .1, M(18, 11) + .15];
 const POINTS = { 1: [[0, 0]], 2: [[-1, 1], [1, -1]], 3: [[-1, 1], [0, 0], [1, -1]], 4: [[-1, 1], [1, 1], [-1, -1], [1, -1]] };
@@ -99,7 +99,8 @@ function seek(t) {
   }
   /* 5 */
   if (ouvre(S5, t, A.S5, A.S6 + .55, [960, 652, 352, 566, 55])) {
-    c1(t); const f = borne((t - DC) * 60, 0, IMG3D - 1), n = Math.floor(f), u = f - n, e = out3(P(t, T[9] - .42, T[9] + .02)); if (voir(ch5, e > 0)) { ch5.dessine(u < .02 ? [['c' + n, 1]] : [['c' + n, 1 - u], ['c' + Math.min(IMG3D - 1, n + 1), u]], f.toFixed(2)); css(ch5, { opacity: e, transform: `translateY(${40 * (1 - e)}px)` }); } x9a.pose(t, M(9, 7) - .26); x9b.pose(t, A.S6 + .05);
+    c1(t); const n = Math.floor(borne((t - DC) * 60 + .01, 0, IMG3D - 1)), e = out3(P(t, T[9] - .42, T[9] + .02)); if (voir(ch5, e > 0)) { ch5.dessine([['c' + n, 1]], n);         // une image 3D par image du film, sans mélange
+       css(ch5, { opacity: e, transform: `translateY(${40 * (1 - e)}px)` }); } x9a.pose(t, M(9, 7) - .26); x9b.pose(t, A.S6 + .05);
   }
   /* 6 */
   if (ouvre(S6, t, A.S6, A.S7 + .55, [985, 795, 350, 190, 24])) {
