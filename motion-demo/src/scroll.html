@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr" class="v">
+<meta charset="utf-8">
+<title>Pourquoi tu scrolles encore ?</title>
+<style>
+@font-face { font-family: Brico; src: url(../assets/bricolage.woff2); font-weight: 200 800; font-stretch: 75% 100%; }
+:root { --ink: #0f0d12; --verm: #ff5324; --cream: #f3ece1; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); }
+#stage { position: absolute; inset: 0; overflow: hidden; font-family: Brico; font-weight: 800; letter-spacing: -.035em; line-height: 1; }
+.scene, .post { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+.abs, .layer { position: absolute; left: 0; top: 0; }
+.txt { position: absolute; white-space: nowrap; }
+.w { display: inline-block; white-space: pre; }
+.dark { background: radial-gradient(1300px 1900px at 78% 10%, #2a1a1c 0%, #17131a 45%, #0f0d12 100%); color: var(--cream); }
+.verm { background: radial-gradient(1400px 2100px at 28% 12%, #ff6e40 0%, #ff5324 48%, #e83c10 100%); color: var(--cream); }
+.cream { background: radial-gradient(1500px 2200px at 26% 9%, #fbf6ee 0%, #f3ece1 48%, #e4d6c4 100%); color: var(--ink); }
+.peche { background: linear-gradient(170deg, #ffd9b8, #ffb185); color: var(--ink); }
+.prune { background: linear-gradient(170deg, #4a2433, #2a1420); color: var(--cream); }
+#ball { position: absolute; left: -100px; top: -100px; width: 200px; height: 200px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #ffb08a 0%, #ff6b3c 26%, #ff5324 48%, #d7370c 82%, #b52a05 100%); }
+#ball i { position: absolute; inset: 0; border-radius: 50%; background: #ff5324; }
+#ball b { position: absolute; left: -60px; width: 320px; top: 38px; text-align: center; font-size: 124px; color: #fff; letter-spacing: -.04em; }
+#halo { position: absolute; left: -400px; top: -400px; width: 800px; height: 800px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 90, 40, .5) 0%, rgba(255, 90, 40, .16) 32%, rgba(255, 90, 40, 0) 68%); }
+.fen { position: absolute; overflow: hidden; background: linear-gradient(#d9c9b4, #fbf6ee 22%, #fff 50%, #fbf6ee 78%, #d9c9b4); box-shadow: inset 0 0 0 5px rgba(15, 13, 18, .3); }
+.anneau { position: absolute; border-radius: 50%; left: -200px; top: -200px; width: 400px; height: 400px; background: radial-gradient(closest-side, rgba(255,83,36,0) 70%, rgba(255,83,36,.34) 100%); }
+</style>
+<div id="stage"></div>
+<script>window.VERTICAL = true;</script>
+<script src="../assets/scroll/voix.js"></script>
+<script src="outils.js"></script>
+<script src="scroll.js"></script>
+</html>

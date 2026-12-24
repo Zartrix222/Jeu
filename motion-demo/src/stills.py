@@ -1,12 +1,14 @@
-"""Trois images 3D (Blender Cycles). Usage : python stills.py arche|verre|chrome [samples]"""
+"""Trois images 3D (Blender Cycles). Usage : python stills.py arche|verre|chrome [samples] [plein]
+"plein" : 1080×1920 au lieu de 720×900 (fichiers *_v.jpg)."""
 import bpy, math, os, sys
 from mathutils import Vector
 which = sys.argv[1]; samples = int(sys.argv[2]) if len(sys.argv) > 2 else 40
+PLEIN = sys.argv[3:] == ['plein']
 bpy.ops.wm.read_factory_settings(use_empty=True)
 S = bpy.context.scene
 S.render.engine = 'CYCLES'; S.cycles.samples = samples; S.cycles.use_denoising = True
 S.render.threads_mode = 'FIXED'; S.render.threads = 1
-S.render.resolution_x, S.render.resolution_y = 720, 900
+S.render.resolution_x, S.render.resolution_y = (1080, 1920) if PLEIN else (720, 900)
 S.view_settings.view_transform = 'AgX'; S.view_settings.look = 'AgX - Medium High Contrast'
 S.cycles.max_bounces = 8
 
@@ -31,7 +33,7 @@ def area(p, target, size, energy, col=(1, 1, 1)):
     o.data.size = size; o.data.energy = energy; o.data.color = col
     o.rotation_euler = (Vector(target) - Vector(p)).to_track_quat('-Z', 'Y').to_euler()
 def cam(p, target, lens=70, focus=None, f=2.8):
-    bpy.ops.object.camera_add(location=p); o = bpy.context.object; o.data.lens = lens; S.camera = o
+    bpy.ops.object.camera_add(location=p); o = bpy.context.object; o.data.lens = lens * (.703 if PLEIN else 1); S.camera = o
     o.rotation_euler = (Vector(target) - Vector(p)).to_track_quat('-Z', 'Y').to_euler()
     if focus: o.data.dof.use_dof = True; o.data.dof.focus_distance = (Vector(focus) - Vector(p)).length; o.data.dof.aperture_fstop = f
 def world(col, k):
@@ -63,5 +65,5 @@ else:                                      # anneaux chromés dans le noir, bill
     area((-4, -3, 4), (0, 0, 0), 3, 420, (1, .95, .9)); area((4, 3, 2), (0, 0, 0), 2.5, 500, (1, .3, .1)); area((0, -6, 5), (0, 0, 0), 1, 140)
     cam((0, -9, 1.1), (0, 0, -.05), 72)
 S.render.image_settings.file_format = 'JPEG'; S.render.image_settings.quality = 94
-S.render.filepath = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'assets', which + '.jpg'))
+S.render.filepath = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'assets', which + ('_v' if PLEIN else '') + '.jpg'))
 bpy.ops.render.render(write_still=True)
