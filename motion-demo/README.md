@@ -1,6 +1,6 @@
 # Motion demo
 
-Film de 27 s en motion design (1920×1080, 60 i/s) entièrement écrit en code : image, voix, musique, bruitages.
+Film de 27 s en motion design (60 i/s), en horizontal (1920×1080) et en vertical pour TikTok (1080×1920), entièrement écrit en code : image, voix, musique, bruitages.
 
 | Fichier | Rôle |
 |---|---|
@@ -15,15 +15,17 @@ Film de 27 s en motion design (1920×1080, 60 i/s) entièrement écrit en code :
 ```bash
 npm install                     # Playwright + Chromium doivent déjà être installés
 pip install numpy scipy soundfile
-./rendre.sh                     # TACHES=4 par défaut : une par cœur
+./rendre.sh                     # horizontal ; TACHES=4 par défaut : une par cœur
+./rendre.sh vertical            # 1080×1920 pour TikTok
 ```
 
-Le rendu prend environ 6 minutes sur 4 cœurs. Le résultat, `motion-demo.mp4`, n'est pas versionné (16 Mo).
+Le rendu prend environ 6 minutes sur 4 cœurs. Les vidéos produites (`motion-demo.mp4`, `motion-demo-vertical.mp4`) ne sont pas versionnées.
 
 Pour contrôler sans tout rendre, une planche contact à 2 images/s :
 
 ```bash
 node src/render.js planche 0 27 2 build/planche.jpg
+VERTICAL=1 CW=270 COLS=7 node src/render.js planche 0 27 2 build/planche-v.jpg
 ```
 
 La voix et les images 3D sont déjà dans `assets/`. Pour les refaire :
@@ -36,6 +38,7 @@ python src/stills.py arche 32                 # ou verre, chrome
 
 ## Changer le film
 
+- Une position ou une taille : `L(horizontal, vertical)` donne la valeur de chaque format. En vertical, garder les textes dans `x < 960` et `180 < y < 1450` : l'interface de TikTok couvre le reste.
 - Un texte : la ligne `texte(...)` de la scène, dans `film.js`.
 - Une phrase de la voix : `LINES` dans `voice.py`, puis recaler `VOIX` dans `audio.py` et les instants des mots dans `film.js`.
 - `COUPS` (les rebonds) existe dans `film.js` et dans `audio.py` : les deux listes doivent rester identiques.

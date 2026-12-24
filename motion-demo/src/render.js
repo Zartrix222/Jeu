@@ -1,14 +1,15 @@
 // Rendu image par image avec vrai flou de mouvement (moyenne de sous-images).
 //   node src/render.js planche 0 26 2 sortie.jpg     planche contact, 2 images/s
+//   VERTICAL=1 node src/render.js ...               même chose en 1080×1920
 //   node src/render.js segment 0 780 sortie.mp4      images [0, 780[ à 60 i/s
 const { chromium } = require('playwright'), sharp = require('sharp'), { spawn } = require('child_process'), path = require('path');
-const IPS = 60, OBTURATION = .8 / IPS, W = 1920, H = 1080;
+const IPS = 60, OBTURATION = .8 / IPS, V = !!process.env.VERTICAL, W = V ? 1080 : 1920, H = V ? 1920 : 1080;
 sharp.concurrency(1);
 
 async function ouvrir() {
   const nav = await chromium.launch(), page = await nav.newPage({ viewport: { width: W, height: H } });
   page.on('pageerror', e => { console.error('page:', e.message); process.exitCode = 1; });
-  await page.goto('file://' + path.join(__dirname, 'film.html')); await page.evaluate(() => pret);
+  await page.goto('file://' + path.join(__dirname, 'film.html') + (V ? '#vertical' : '')); await page.evaluate(() => pret);
   const cdp = await page.context().newCDPSession(page);
   const photo = async t => { await page.evaluate(t => seek(t), t); return Buffer.from((await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 98, optimizeForSpeed: true })).data, 'base64'); };
   return { nav, page, photo };
@@ -28,7 +29,7 @@ async function image({ page, photo }, t, max) {
 (async () => {
   const [mode, a, b, c, d] = process.argv.slice(2), f = await ouvrir();
   if (mode === 'planche') {
-    const vues = [], cw = +(process.env.CW || 480), ch = Math.round(cw * 9 / 16), cols = +(process.env.COLS || 4);
+    const vues = [], cw = +(process.env.CW || 480), ch = Math.round(cw * H / W), cols = +(process.env.COLS || 4);
     for (let t = +a; t < +b - 1e-6; t += 1 / +c) { const { px } = await image(f, Math.round(t * IPS) / IPS, 6); vues.push(await sharp(px, { raw: { width: W, height: H, channels: 3 } }).resize(cw, ch).toBuffer()); }
     await sharp({ create: { width: cw * cols, height: ch * Math.ceil(vues.length / cols), channels: 3, background: '#444' } })
       .composite(vues.map((v, i) => ({ input: v, raw: { width: cw, height: ch, channels: 3 }, left: (i % cols) * cw, top: Math.floor(i / cols) * ch }))).jpeg({ quality: 88 }).toFile(d);

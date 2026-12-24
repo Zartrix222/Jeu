@@ -5,17 +5,22 @@
 <style>
 @font-face { font-family: Brico; src: url(../assets/bricolage.woff2); font-weight: 200 800; font-stretch: 75% 100%; }
 @font-face { font-family: Mono; src: url(../assets/jetbrains-mono.woff2); font-weight: 100 800; }
+:root { --w: 1920px; --h: 1080px; }
+:root.v { --w: 1080px; --h: 1920px; }
 :root { --ink: #0f0d12; --verm: #ff5324; --cream: #f3ece1; }
 * { box-sizing: border-box; margin: 0; }
-html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ink); }
+html, body { width: var(--w); height: var(--h); overflow: hidden; background: var(--ink); }
 #stage { position: absolute; inset: 0; overflow: hidden; font-family: Brico; font-weight: 800; letter-spacing: -.035em; line-height: 1; }
-.scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; }
+.scene { position: absolute; left: 0; top: 0; width: var(--w); height: var(--h); overflow: hidden; }
 .abs { position: absolute; left: 0; top: 0; }
 .txt { position: absolute; white-space: nowrap; }
 .w { display: inline-block; white-space: pre; }
 .dark { background: radial-gradient(1300px 900px at 72% 18%, #2a1a1c 0%, #17131a 45%, #0f0d12 100%); color: var(--cream); }
 .verm { background: radial-gradient(1500px 1100px at 30% 20%, #ff6e40 0%, #ff5324 48%, #ea3f12 100%); color: var(--ink); }
 .cream { background: radial-gradient(1500px 1000px at 28% 15%, #fbf6ee 0%, #f3ece1 50%, #e6d9c8 100%); color: var(--ink); }
+.v .dark { background: radial-gradient(1300px 1900px at 78% 10%, #2a1a1c 0%, #17131a 45%, #0f0d12 100%); }
+.v .verm { background: radial-gradient(1400px 2100px at 28% 12%, #ff6e40 0%, #ff5324 48%, #e83c10 100%); }
+.v .cream { background: radial-gradient(1500px 2200px at 26% 9%, #fbf6ee 0%, #f3ece1 48%, #e4d6c4 100%); }
 .arc { position: absolute; border-radius: 50%; border: 2px solid rgba(255, 190, 160, .13); will-change: transform; }
 
 #ball { position: absolute; left: -100px; top: -100px; width: 200px; height: 200px; border-radius: 50%; z-index: 50;
