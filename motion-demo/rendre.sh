@@ -14,7 +14,7 @@ if [ "${1:-}" = scroll ]; then                      # durée et bruitages vienne
 fi
 if [ "${1:-}" = memoire ]; then
   export FILM=memoire; SORTIE=memoire; SON=build/memoire.wav
-  rm -rf build/scene; mkdir -p build/scene; ffmpeg -v error -i assets/memoire/scene.mp4 -start_number 0 -q:v 2 build/scene/%03d.jpg   # plan 3D précalculé
+  rm -rf build/scene; mkdir -p build/scene; ffmpeg -v error -i assets/memoire/scene.mp4 -start_number 0 -vf "scale=in_color_matrix=bt709:in_range=tv:out_color_matrix=bt601:out_range=pc" -q:v 1 -qmin 1 build/scene/%03d.jpg   # plan 3D précalculé
   node src/partition.js build/memoire.json; DUREE=$(node -p "require('./build/memoire.json').duree"); python3 src/memoire_audio.py build/memoire.json $SON
 fi
 rm -f build/seg_*.mp4

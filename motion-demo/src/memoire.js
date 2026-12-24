@@ -44,7 +44,7 @@ function objet(parent, nom, taille) { const c = el(parent, 'abs', '', 'canvas');
 /* ---------- scène 3D précalculée : le citron ouvre le nuage ---------- */
 const CH = window.CHRONO || { images: 0 }, TS = T[10] - (CH.avance || .35);
 function film3d(parent, w, r) { const c = el(parent, 'abs', '', 'canvas'); c.width = 1280; c.height = 720; const h = w * 9 / 16; px(c, -w / 2, -h / 2, w, h); c.style.borderRadius = r + 'px'; const g = c.getContext('2d'); let vu = -1; suivis.push(c);
-  c.montre = f => { f = borne(f, 0, CH.images - 1); if (Math.abs(f - vu) < .01 || !CH.images) return; vu = f; const n = Math.floor(f); g.globalAlpha = 1; g.drawImage(PL['s' + n], 0, 0); if (f - n > .02 && PL['s' + (n + 1)]) { g.globalAlpha = f - n; g.drawImage(PL['s' + (n + 1)], 0, 0); } }; return c; }
+  c.montre = f => { f = borne(f, 0, CH.images - 1); if (Math.abs(f - vu) < .01 || !CH.images) return; vu = f; const n = Math.floor(f); g.globalAlpha = 1; g.imageSmoothingQuality = 'high'; g.drawImage(PL['s' + n], 0, 0, 1280, 720); if (f - n > .02 && PL['s' + (n + 1)]) { g.globalAlpha = f - n; g.drawImage(PL['s' + (n + 1)], 0, 0, 1280, 720); } }; return c; }
 /* ---------- les trois cartes ---------- */
 const MOTS = [['citron', 'Citron', '#ffd21f'], ['cle', 'Clé', '#ffb84d'], ['nuage', 'Nuage', '#d9fff0']];
 function trio(parent) { const p = persp(parent, 1900, 540), G = { base: '' };      // chaque carte a son propre espace 3D : deux plans qui se croisent seraient découpés

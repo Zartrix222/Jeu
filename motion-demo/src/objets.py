@@ -95,8 +95,9 @@ else:
     k = vide((0, 0, 0), g); axe = vide((0, 0, 0), k); cle(axe); axe.scale = (.42,) * 3
     cam = camera((-1.3, -10.6, 1.3), (.05, 0, -.47), 58); cam.data.dof.use_dof = True; cam.data.dof.aperture_fstop = 2.2
     bpy.context.view_layer.update(); serrure = n.matrix_world @ Vector((.24 - .50, PY - .1, -.13)); dirp = (n.matrix_world.to_3x3() @ Vector((0, 1, 0))).normalized()   # vers la porte
-    rapide = lambda t: t < .95 or C["tourne"] - .05 < t < C["ouvre"] + .4       # une image sur deux quand rien ne va vite
+    rapide = lambda t: t < .95 or C["entre"] - .1 < t < C["ouvre"] + .55       # une image sur deux quand rien ne va vite
     for i in [i for i in range(C["images"]) if i % 2 == 0 or rapide(i / IPS) or i == C["images"] - 1][de::a]:
+        if os.path.exists(os.path.join(dossier, f"scene_{i:03d}.jpg")): continue              # déjà calculée
         t = i / IPS; ar, en, to, ou = C["arrive"], C["entre"], C["tourne"], C["ouvre"]
         u = out(P(t, 0, ar)); e = io(P(t, en, en + .32)); tr = io(P(t, to, to + .34)); op = 1 - math.exp(-4.6 * max(0, t - ou)) * math.cos(5.2 * max(0, t - ou)); rec = io(P(t, ou - .02, ou + .5))
         saut = abs(math.sin(math.pi * 2.0 * u)) * (1 - u) ** .7
