@@ -25,7 +25,7 @@ function bloc(parent, i, k, l, y, pas, taille, o = {}) {
 function scene(cls) { const s = el(stage, 'scene ' + cls); s.bord = el(stage, 'abs'); suivis.push(s.bord); return s; }
 function ouvre(S, t, t0, fin, r0, d = .52) {
   if (!voir(S, t > t0 && t < fin)) { S.bord.style.display = 'none'; return false; }
-  const p = io3(P(t, t0, t0 + d)); if (p >= 1) { S.style.clipPath = 'none'; S.bord.style.display = 'none'; return true; }
+  const p = io3(P(t, t0, t0 + d)); S.style.opacity = P(t, t0, t0 + .13); if (p >= 1) { S.style.clipPath = 'none'; S.bord.style.display = 'none'; return true; }
   const w = mix(r0[2], W + 60, p), h = mix(r0[3], H + 60, p), x = mix(r0[0], 960, p) - w / 2, y = mix(r0[1], 540, p) - h / 2; S.bord.style.display = 'block'; px(S.bord, x, y, w, h);
   S.style.clipPath = `inset(${y}px ${W - x - w}px ${H - y - h}px ${x}px round ${mix(r0[4] ?? 40, 40, p)}px)`; return true;
 }
@@ -182,13 +182,13 @@ function seek(t) {
   if (ouvre(S7, t, A.S7, A.S8 + .55, [960, 540, 511, 710, 57])) { sat7(t, A.S7 + .25); const a = ressort(t, A.S7 + .02, 1.0, 6), f = (t - TS) * 60, g = io3(P(t, M(11, 2) - .1, M(11, 2) + .4)); f7.montre(f); g7.style.transform = t3(960, mix(620, 500, a), -260 * (1 - a) - 30 * g, 3 * (1 - a), 7 * (1 - a) + 2.4 * Math.sin((t - TS) * .8), 0, .985 + .012 * (t - TS)); css(tag7, { transform: `translate(-50%,-50%) scale(${ressort(t, A.S7 + .25, 1.5, 8)})` });
     x10.pose(t, T[11] - .28); x11a.pose(t, M(11, 2) - .26); x11b.pose(t, A.S8 + .05); css(ok7, { transform: `translateZ(60px) rotate(${-6 + 14 * (1 - ressort(t, M(11, 4) - .1, 1.6, 7))}deg) scale(${ressort(t, M(11, 4) - .1, 1.6, 7)})`, opacity: P(t, M(11, 4) - .1, M(11, 4)) }); }
   /* 9 */
-  if (ouvre(S8, t, A.S8, A.S9 + .55, [960, 500, 1240, 700])) { lam8(t); ch2(t); const c0 = T[13] - .05, trop = M(13, 5) - .05, sec = t > trop && t < G2 ? (1 - P(t, trop + .3, G2)) * 1 : 0;
+  if (ouvre(S8, t, A.S8, A.S9 + .55, [965, 500, 1352, 780, 48])) { lam8(t); ch2(t); const c0 = T[13] - .05, trop = M(13, 5) - .05, sec = t > trop && t < G2 ? (1 - P(t, trop + .3, G2)) * 1 : 0;
     chif.forEach((e, i) => { const g = i >> 1, a = c0 + i * .055, p = out(P(t, a, a + .3)), k = io3(P(t, G2 + g * .11, G2 + g * .11 + .34)), n = Math.min(1, P(t, a, a + .2)) * (1 - k), x = mix(960 + (i - 4.5) * 146, 960 + (g - 2) * 330 + (i % 2 ? 64 : -64), k) + n * 7 * Math.sin(t * 31 + i * 2.1) + sec * 26 * Math.sin(t * 74 + i), y = 500 + n * 6 * Math.cos(t * 27 + i * 1.3) + sec * 14 * Math.cos(t * 83 + i * 2) + 160 * (1 - p) - 26 * Math.sin(Math.PI * k);
       if (!voir(e, t > a)) return; css(e, { transform: `translate(${x}px,${y}px) scale(${mix(.92, 1, k)})`, opacity: p, color: teinte(teinte([255, 255, 255], [255, 124, 104], P(t, trop - .05, trop + .12)).match(/\d+/g).map(Number), [255, 255, 255], k), filter: t > trop && k < 1 ? `blur(${3.5 * P(t, trop, trop + .3) * (1 - k)}px)` : 'none' }); });
     tuiles.forEach((e, g) => { const a = ressort(t, G2 + .08 + g * .11, 1.6, 7.5), l = Math.exp(-5 * Math.max(0, t - M(13, 10) - g * .05)) * (t > M(13, 10) + g * .05 ? 1 : 0); if (voir(e, t > G2 + .08 + g * .11)) css(e, { transform: `scale(${mix(.6, 1, a)}) translateY(${-22 * l}px)`, opacity: borne(a * 1.5), borderColor: `rgba(124,255,201,${.24 + .7 * l})` }); });
     x13a.pose(t, G2 - .22); x13b.pose(t, A.S9 + .05); }
   /* 10 */
-  if (ouvre(S9, t, A.S9, A.S10 + .55, [960, 500, 1500, 300])) { sat9(t, A.S9 + .3); const m = ch3(t), { l, bout } = etat9(t), s = l.map(([x, v]) => `${GX(x).toFixed(1)} ${GY(v).toFixed(1)}`).join('L'), e = ressort(t, T[15] - .36, 1.1, 7);
+  if (ouvre(S9, t, A.S9, A.S10 + .55, [960, 499, 1616, 304, 40])) { sat9(t, A.S9 + .3); const m = ch3(t), { l, bout } = etat9(t), s = l.map(([x, v]) => `${GX(x).toFixed(1)} ${GY(v).toFixed(1)}`).join('L'), e = ressort(t, T[15] - .36, 1.1, 7);
     if (voir(g9, t > T[15] - .36)) { g9.style.transform = t3(960, 520 + 500 * (1 - e), 0, 10 * (1 - e) + 1, mix(-6, 5, P(t, T[15], F[16])), 0); trait9.setAttribute('d', 'M' + s); fond9.setAttribute('d', `M${GX(0)} 540L${s}L${GX(bout[0])} 540Z`); pt9.style.transform = `translate(${GX(bout[0])}px,${GY(bout[1])}px) scale(${1 + .1 * Math.sin(t * 7)})`; c9.querySelector('#sans9').style.opacity = P(t, CR9[0] + .1, CR9[0] + .5); sr9.style.opacity = P(t, CR9[1], CR9[1] + .3);
       jr9.forEach((p, i) => { const a = ressort(t, CR9[i] + .02, 1.6, 8); css(p, { transform: `translate(-50%,-50%) translateY(${50 * (1 - a) + (t > CR9[i] ? 0 : 0)}px) scale(${a})` }); }); }
     x16.pose(t, A.S10 + .05); }
@@ -204,7 +204,7 @@ function seek(t) {
   /* 13 */
   if (ouvre(S12, t, A.S12, A.S13 + .55, [960, 560, 430, 560])) { const a = ressort(t, A.S12 + .05, .9, 5.5); f12.montre(1e4); g12.style.transform = t3(mix(960, 1430, a), 540 + 8 * Math.sin(t * 1.4), -400 * (1 - a), 0, mix(30, -11 + 2 * Math.sin(t), a), 1.5, .9 + .015 * (t - A.S12)); x21a.pose(t, M(21, 3) - .26); x21b.pose(t, A.S13 + .05); }
   /* 14 */
-  if (ouvre(S13, t, A.S13, A.S14 + .55, [1390, 540, 850, 500])) { sat13(t, A.S13 + .25); x22.pose(t, A.S14 + .05); f13.montre(1e4); const a = ressort(t, A.S13 + .06, .95, 6), e = ressort(t, ENV, 1.15, 6.5), cl = Math.sin(Math.PI * P(t, ENV - .14, ENV + .06)); chat.style.transform = t3(1450, 540 + 700 * (1 - a), 0, 6 * (1 - a), mix(-20, -7 + 2 * Math.sin(t * .9), a), 1);
+  if (ouvre(S13, t, A.S13, A.S14 + .55, [1449, 544, 904, 530, 44])) { sat13(t, A.S13 + .25); x22.pose(t, A.S14 + .05); f13.montre(1e4); const a = ressort(t, A.S13 + .06, .95, 6), e = ressort(t, ENV, 1.15, 6.5), cl = Math.sin(Math.PI * P(t, ENV - .14, ENV + .06)); chat.style.transform = t3(1450, 540 + 700 * (1 - a), 0, 6 * (1 - a), mix(-20, -7 + 2 * Math.sin(t * .9), a), 1);
     css(env, { transform: `translate(${40 * (1 - e)}px,${430 * (1 - e)}px) scale(${mix(.35, 1, e)})`, opacity: P(t, ENV, ENV + .08), transformOrigin: '90% 100%' }); barre.lastChild.style.transform = `scale(${1 - .16 * cl})`; const d = M(22, 6) - .35, r = M(22, 6) + .28; voir(pts13, t > d && t < r); css(pts13, { display: t > d && t < r ? 'flex' : 'none', transform: `scale(${ressort(t, d, 1.6, 9)})` }); [...pts13.children].forEach((i, n) => i.style.transform = `translateY(${-9 * Math.max(0, Math.sin(t * 13 - n * .9))}px)`); css(rep, { display: t > r ? 'flex' : 'none', transform: `scale(${ressort(t, r, 1.6, 8)})` }); }
   /* 15 */
   if (ouvre(S14, t, A.S14, 1e4, [1270, 588, 340, 104])) { lam14(t); x23.pose(t, 1e4); const a = ressort(t, M(23, 1) + .1, 1.0, 6); nu14.style.transform = `translate(${1540 - 14 * (t - A.S14)}px,${860 + 12 * Math.sin(t)}px)`; nu14.style.opacity = .16 * P(t, A.S14 + .3, A.S14 + 1.2); o14.tourne(12 * Math.sin(t * .6)); if (voir(n14, t > M(23, 1) + .1)) n14.style.transform = t3(960, 730 + 420 * (1 - a), 0, 14 * (1 - a), 3 * Math.sin(t * .9), 0);
