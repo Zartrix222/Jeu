@@ -1,12 +1,20 @@
 """Objets 3D du film « memoire » (Blender Cycles), sur fond transparent.
   python objets.py citron|cle|nuage dossier 10 31 1 20                      vues 10 à 30 : rotation de -12,5° à +12,5°
-  python objets.py scene dossier de à pas échantillons chrono.json          le citron ouvre le nuage, 60 images/s"""
-import bpy, json, math, os, sys, time
+  python objets.py scene dossier part parts 1 10 chrono.json                le citron ouvre le nuage (une part sur parts, à lancer en parallèle)
+  python objets.py assemble dossier scene.mp4"""
+import json, math, os, sys, time
+if sys.argv[1] == "assemble":                             # images sautées = moyenne des deux voisines, puis vidéo
+    import subprocess, numpy as np; from PIL import Image
+    d, sortie = sys.argv[2:4]; lire = lambda i: np.asarray(Image.open(f"{d}/scene_{i:03d}.jpg")).astype(np.uint16); la = sorted(int(f[6:9]) for f in os.listdir(d) if f.startswith("scene_")); n = la[-1] + 1; h, w = lire(0).shape[:2]
+    P = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", "60", "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-preset", "slow", "-crf", "12", "-pix_fmt", "yuv444p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", sortie], stdin=subprocess.PIPE)
+    for i in range(n): x = lire(i) if i in la else (lire(i - 1) + lire(i + 1) + 1) // 2; P.stdin.write(x.astype(np.uint8).tobytes())
+    P.stdin.close(); assert P.wait() == 0; print(f"{n} images, dont {n - len(la)} intercalées"); sys.exit()
+import bpy
 T0 = time.time(); top = lambda n: print(f"[{time.time() - T0:.1f} s] {n}", flush=True)
 from mathutils import Vector, noise
 quoi, dossier = sys.argv[1:3]; de, a, pas, ech = [int(x) for x in (sys.argv[3:7] + ["0", "41", "1", "48"][len(sys.argv[3:7]):])]
 bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene; R = S.render
-R.engine = "CYCLES"; S.cycles.samples = ech; S.cycles.use_denoising = True; S.cycles.max_bounces = 6 if quoi != "scene" else 4; S.cycles.use_adaptive_sampling = True; S.cycles.adaptive_threshold = .04; R.threads_mode = "FIXED"; R.threads = 1; R.use_persistent_data = True
+R.engine = "CYCLES"; S.cycles.samples = ech; S.cycles.use_denoising = True; S.cycles.max_bounces = 6 if quoi != "scene" else 3; S.cycles.use_adaptive_sampling = True; S.cycles.adaptive_threshold = .04; R.threads_mode = "FIXED"; R.threads = 1; R.use_persistent_data = True
 R.film_transparent = quoi != "scene"; R.image_settings.file_format = "PNG" if quoi != "scene" else "JPEG"; R.image_settings.quality = 95
 R.image_settings.color_mode = "RGBA" if quoi != "scene" else "RGB"; S.view_settings.view_transform = "Khronos PBR Neutral"
 def mat(nom, col, rough=.5, metal=0, sss=0, coat=0, emit=0, bosse=None):
@@ -53,8 +61,9 @@ PUFFS = [(-1.28, 0, -.34, .50), (-.78, .05, .06, .66), (-.12, .1, .44, .80), (.5
 def nuage(parent, puffs=PUFFS, trou=None, lissage=7):
     for k, (x, y, z, q) in enumerate(puffs): bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=28, radius=q, location=(x, y, max(z, -.62 + q * .86) if z < 0 else z)); bpy.context.object.name = f"puff{k}"
     ps = [o for o in bpy.data.objects if o.name.startswith("puff")]; bpy.ops.object.select_all(action="DESELECT"); [o.select_set(True) for o in ps]; bpy.context.view_layer.objects.active = ps[0]; bpy.ops.object.join(); o = bpy.context.object; bpy.ops.object.transform_apply(location=True)
-    m = o.modifiers.new("r", "REMESH"); m.mode = "VOXEL"; m.voxel_size = .03 if not trou else .05; l = o.modifiers.new("l", "SMOOTH"); l.iterations = lissage; l.factor = .5
-    if trou: b = o.modifiers.new("b", "BOOLEAN"); b.object = trou; b.operation = "DIFFERENCE"; b.solver = "MANIFOLD"; trou.hide_render = True
+    m = o.modifiers.new("r", "REMESH"); m.mode = "VOXEL"; m.voxel_size = .03; l = o.modifiers.new("l", "SMOOTH"); l.iterations = lissage; l.factor = .5
+    if trou: b = o.modifiers.new("b", "BOOLEAN"); b.object = trou; b.operation = "DIFFERENCE"; b.solver = "EXACT"; trou.hide_render = True
+    o.parent = parent; bpy.context.view_layer.update()                      # rattaché avant de figer, sinon le trou est percé ailleurs
     bpy.ops.object.convert(target="MESH"); return fini(mat("nuage", (.96, .98, .99), .8, sss=.25), parent)   # géométrie figée : calculée une fois
 def sauve(i): top(i); R.filepath = os.path.join(dossier, f"{quoi}_{i:03d}"); bpy.ops.render.render(write_still=True)
 
@@ -66,14 +75,14 @@ if quoi != "scene":
     camera((0, -9, 1.0), (0, 0, 0), {"citron": 88, "cle": 84, "nuage": 82}[quoi])
     for i in range(de, a, pas): t = math.radians(-25 + 1.25 * i); g.rotation_euler = (0, math.radians({"citron": 0, "cle": 38, "nuage": 0}[quoi]), t) if quoi != "cle" else (0, math.radians(38), t); sauve(i)
 else:
-    C = json.load(open(sys.argv[7])); IPS = 60; R.resolution_x, R.resolution_y = 1280, 720; monde((.70, .95, .84), .55)
+    C = json.load(open(sys.argv[7])); IPS = 60; R.resolution_x, R.resolution_y = 1120, 630; S.cycles.use_light_tree = False; S.cycles.denoising_prefilter = "FAST"; monde((.70, .95, .84), .55)
     P = lambda t, a, b: min(1, max(0, (t - a) / (b - a))); io = lambda p: 4 * p ** 3 if p < .5 else 1 - 4 * (1 - p) ** 3; out = lambda p: 1 - (1 - p) ** 3
     vert, bois, creux, noir = mat("fond", (.025, .36, .20), .7), mat("porte", (.02, .42, .22), .35, coat=.4), mat("lumiere", (1, .93, .55), .5, emit=C.get("lumiere", 7)), mat("noir", (.01, .02, .015), .4); o = mat("or2", (1.0, .56, .13), .2, 1, coat=.3)
     boite((0, 5.2, 0), (40, .2, 24), vert, bis=.01); boite((0, 0, -1.62), (40, 14, .2), vert, bis=.01)
     n = vide((1.72, .3, -.45)); n.scale = (1.35,) * 3; n.rotation_euler = (0, 0, math.radians(-48)); PY = -1.10
     trou = boite((-.06, PY + .28, -.16), (.62, .9, .86), noir, n, .25); bm = trou.modifiers["b"]; bm.width = .26; bm.segments = 12
     top('decor'); nuage(n, PUFFS + [(-.52, -.66, -.38, .44), (.40, -.66, -.38, .46), (-.06, -.62, .24, .52), (-.06, -.6, -.5, .4)], trou); f = boite((-.06, PY + .66, -.16), (.60, .06, .84), creux, n, .02)
-    cadre = boite((-.06, PY - .02, -.16), (.74, .14, .98), o, n, .3); cadre.modifiers["b"].segments = 12; t2 = boite((-.06, PY, -.16), (.60, .6, .84), noir, n, .25); t2.modifiers["b"].segments = 12; b = cadre.modifiers.new("t", "BOOLEAN"); b.object = t2; b.solver = "MANIFOLD"; t2.hide_render = True; bpy.ops.object.select_all(action="DESELECT"); cadre.select_set(True); bpy.context.view_layer.objects.active = cadre; bpy.ops.object.convert(target="MESH")
+    cadre = boite((-.06, PY - .02, -.16), (.74, .14, .98), o, n, .3); cadre.modifiers["b"].segments = 12; t2 = boite((-.06, PY, -.16), (.60, .6, .84), noir, n, .25); t2.modifiers["b"].segments = 12; b = cadre.modifiers.new("t", "BOOLEAN"); b.object = t2; b.solver = "EXACT"; t2.hide_render = True; bpy.ops.object.select_all(action="DESELECT"); cadre.select_set(True); bpy.context.view_layer.objects.active = cadre; bpy.ops.object.convert(target="MESH")
     gond = vide((.24, PY - .03, -.16), n); po = boite((-.30, 0, 0), (.59, .08, .83), bois, gond, .25); po.modifiers["b"].segments = 12
     cyl((-.50, -.05, .02), .062, .03, o, gond, (math.pi / 2, 0, 0)); cyl((-.50, -.066, .03), .022, .02, noir, gond, (math.pi / 2, 0, 0)); boite((-.50, -.066, .0), (.018, .02, .05), noir, gond, .004)
     top('nuage perce')
@@ -84,9 +93,10 @@ else:
         I = j.matrix_world.inverted(); ok, h, *_ = j.ray_cast(I @ Vector((x, -4, z)), (I.to_3x3() @ Vector((0, 1, 0))).normalized()); h = j.matrix_world @ h
         bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=20, radius=.095, location=h); q = fini(oeil, corps); q.scale = (.85, .5, 1.25); bpy.ops.mesh.primitive_uv_sphere_add(radius=.026, location=h + Vector((-.025, -.05, .05))); fini(blanc, corps)
     k = vide((0, 0, 0), g); axe = vide((0, 0, 0), k); cle(axe); axe.scale = (.42,) * 3
-    cam = camera((-1.3, -10.6, 1.3), (.05, 0, -.35), 58); cam.data.dof.use_dof = True; cam.data.dof.aperture_fstop = 2.2
+    cam = camera((-1.3, -10.6, 1.3), (.05, 0, -.47), 58); cam.data.dof.use_dof = True; cam.data.dof.aperture_fstop = 2.2
     bpy.context.view_layer.update(); serrure = n.matrix_world @ Vector((.24 - .50, PY - .1, -.13)); dirp = (n.matrix_world.to_3x3() @ Vector((0, 1, 0))).normalized()   # vers la porte
-    for i in range(de, a, pas):
+    rapide = lambda t: t < .95 or C["tourne"] - .05 < t < C["ouvre"] + .4       # une image sur deux quand rien ne va vite
+    for i in [i for i in range(C["images"]) if i % 2 == 0 or rapide(i / IPS) or i == C["images"] - 1][de::a]:
         t = i / IPS; ar, en, to, ou = C["arrive"], C["entre"], C["tourne"], C["ouvre"]
         u = out(P(t, 0, ar)); e = io(P(t, en, en + .32)); tr = io(P(t, to, to + .34)); op = 1 - math.exp(-4.6 * max(0, t - ou)) * math.cos(5.2 * max(0, t - ou)); rec = io(P(t, ou - .02, ou + .5))
         saut = abs(math.sin(math.pi * 2.0 * u)) * (1 - u) ** .7

@@ -8,7 +8,7 @@ const IPS = 60, OBTURATION = .8 / IPS, V = !!process.env.VERTICAL, W = V ? 1080 
 sharp.concurrency(1);
 
 async function ouvrir() {
-  const nav = await chromium.launch({ args: ['--force-gpu-mem-available-mb=4096'] }), page = await nav.newPage({ viewport: { width: W, height: H } });
+  const nav = await chromium.launch(), page = await nav.newPage({ viewport: { width: W, height: H } });
   page.on('pageerror', e => { console.error('page:', e.message); process.exitCode = 1; });
   await page.goto('file://' + path.join(__dirname, (process.env.FILM || 'film') + '.html') + (V ? '#vertical' : '')); await page.evaluate(() => pret);
   const cdp = await page.context().newCDPSession(page);

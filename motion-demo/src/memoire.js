@@ -42,7 +42,7 @@ const PL = {}; const charge = (n, src) => new Promise((ok, ko) => { const i = PL
 function objet(parent, nom, taille) { const c = el(parent, 'abs', '', 'canvas'); c.width = c.height = 640; px(c, -taille / 2, -taille / 2, taille, taille); const g = c.getContext('2d'); let vu = -9; suivis.push(c);
   c.tourne = a => { const f = borne((a + 12.5) / 1.25, 0, 19.999); if (Math.abs(f - vu) < .01) return; vu = f; const n = Math.floor(f), d = (i, o) => { g.globalAlpha = o; g.drawImage(PL[nom], (i % 7) * 640, Math.floor(i / 7) * 640, 640, 640, 0, 0, 640, 640); }; g.clearRect(0, 0, 640, 640); d(n, 1); if (f - n > .02) d(n + 1, f - n); }; return c; }
 /* ---------- scène 3D précalculée : le citron ouvre le nuage ---------- */
-const CH = window.CHRONO || { images: 0 }, TS = T[10] - .35;
+const CH = window.CHRONO || { images: 0 }, TS = T[10] - (CH.avance || .35);
 function film3d(parent, w, r) { const c = el(parent, 'abs', '', 'canvas'); c.width = 1280; c.height = 720; const h = w * 9 / 16; px(c, -w / 2, -h / 2, w, h); c.style.borderRadius = r + 'px'; const g = c.getContext('2d'); let vu = -1; suivis.push(c);
   c.montre = f => { f = borne(f, 0, CH.images - 1); if (Math.abs(f - vu) < .01 || !CH.images) return; vu = f; const n = Math.floor(f); g.globalAlpha = 1; g.drawImage(PL['s' + n], 0, 0); if (f - n > .02 && PL['s' + (n + 1)]) { g.globalAlpha = f - n; g.drawImage(PL['s' + (n + 1)], 0, 0); } }; return c; }
 /* ---------- les trois cartes ---------- */
@@ -133,7 +133,7 @@ const chrono = el(stage, 'verre'); px(chrono, -400, -115, 800, 230); css(chrono,
 const minis = [0, 1, 2].map(i => { const e = el(chrono, 'abs', '?'); px(e, 74 + i * 96, 58, 84, 112); css(e, { borderRadius: '18px', background: 'linear-gradient(155deg,#2b5a48,#12291f)', border: '2px solid rgba(190,255,228,.35)', textAlign: 'center', fontSize: '66px', lineHeight: '108px', color: '#7cffc9' }); return e; }), cd = el(chrono, 'txt num'); css(cd, { left: '392px', top: '30px', fontSize: '164px' });
 
 /* ================= repères ================= */
-const A = { rev: T[2] - .2, pil: M(2, 1) - .1, S2: T[3] - .42, whip: M(3, 1) - .2, S3: T[4] - .42, S4: T[5] - .42, S5: T[7] - .42, S6: T[8] - .42, fan: M(8, 3) + .05, S7: T[10] - .42, S8: T[12] - .42, S9: T[14] - .42, S10: T[17] - .42, S11: T[19] - .46, S12: T[21] - .42, S13: T[22] - .42, S14: T[23] - .42 };
+const A = { rev: T[2] - .2, pil: M(2, 1) - .1, S2: T[3] - .42, whip: M(3, 1) - .2, S3: T[4] - .42, S4: T[5] - .42, S5: T[7] - .42, S6: T[8] - .42, fan: M(8, 3) + .05, S7: TS - .07, S8: T[12] - .42, S9: T[14] - .42, S10: T[17] - .42, S11: T[19] - .46, S12: T[21] - .42, S13: T[22] - .42, S14: T[23] - .42 };
 const TIR = i => T[4] - .15 + i * .2, G2 = M(13, 6) - .08, ENV = M(22, 2) + .1, FRAPPE = M(23, 2) + .25;
 const CR9 = [M(15, 0) + .12, M(15, 3) - .05, M(15, 6) - .05], POS9 = (() => { const k = [[T[15] - .35, 0], [CR9[0], 1]]; return k; })();
 function etat9(t) { const deb = [T[15] - .2, CR9[0] + .24, CR9[1] + .24, CR9[2] + .24], fin = [CR9[0], CR9[1], CR9[2], F[16] + .1]; const l = []; let bout = [0, 100];
@@ -193,7 +193,7 @@ function seek(t) {
       jr9.forEach((p, i) => { const a = ressort(t, CR9[i] + .02, 1.6, 8); css(p, { transform: `translate(-50%,-50%) translateY(${50 * (1 - a) + (t > CR9[i] ? 0 : 0)}px) scale(${a})` }); }); }
     x16.pose(t, A.S10 + .05); }
   /* 11 */
-  if (ouvre(S10, t, A.S10, A.S11 + .55, [960, 963, 700, 120])) { ch4(t); const f = io3(P(t, M(18, 3) - .3, M(18, 3) + .2)), e = ressort(t, T[18] - .34, 1.1, 7); g10.base = t3(960, 505 + 700 * (1 - e), 0, 0, mix(7, -7, f), 0);
+  if (ouvre(S10, t, A.S10, A.S11 + .55, [960, 963, 700, 120])) { ch4(t); const f = io3(P(t, M(18, 3) - .3, M(18, 3) + .2)), e = ressort(t, T[18] - .34, 1.1, 7); g10.base = t3(960, 505 + 1150 * (1 - e), 0, 0, mix(7, -7, f), 0);
     deux.forEach((c, i) => { const v = i ? f : 1 - f; c.style.transform = g10.base + ' ' + t3((i ? 1 : -1) * mix(470, 440, v), 0, mix(-240, 60, v), 0, (i ? -1 : 1) * 10 * (1 - v)); c.style.opacity = mix(.42, 1, v); const q = i ? .12 + .8 * ressort(t, M(18, 5) - .1, 1.1, 5) * (t > M(18, 5) - .1 ? 1 : 0) : .12 + .04 * P(t, T[18], M(18, 2)); c.j.style.width = 612 * q + 'px';
       c.s.forEach((x, n) => i ? css(x, { opacity: .35 + .65 * P(t, M(18, 3) + n * .14, M(18, 3) + n * .14 + .15), transform: `translateX(${8 * Math.exp(-6 * Math.max(0, t - M(18, 3) - n * .14)) * Math.sin(40 * t) * (t > M(18, 3) + n * .14 ? 1 : 0)}px)` }) : x.style.transform = `scaleX(${io3(P(t, T[18] + n * .17 - .1, T[18] + n * .17 + .2))})`); });
     x18a.pose(t, M(18, 3) - .26); x18b.pose(t, A.S11 + .05); }

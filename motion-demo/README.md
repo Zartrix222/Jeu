@@ -18,7 +18,7 @@ Films en motion design (60 i/s) entièrement écrits en code : image, voix, musi
 | `src/scroll_prise.py`, `src/scroll_voix.py` | Voix douce (Qwen3-TTS VoiceDesign), puis découpe, horodatage des mots et placement des silences. |
 | `src/memoire.html`, `src/memoire.js` | « Citron. Clé. Nuage. ». Même principe, scènes calées sur `assets/memoire/voix.js`. |
 | `src/objets.py` | Citron, clé, nuage et la scène du nuage qui s'ouvre (Blender Cycles). |
-| `src/memoire_voix.py`, `src/memoire_audio.py`, `src/synthe.py` | Voix, bande-son, et les instruments partagés entre les films. |
+| `src/memoire_prise.py`, `src/memoire_voix.py`, `src/memoire_audio.py`, `src/synthe.py` | Voix, silences (la question tombe 50 s après l'annonce), bande-son, et les instruments partagés entre les films. |
 | `src/partition.js`, `src/scroll_audio.py` | Relève les instants des bruitages dans le film, puis fabrique la bande-son. |
 
 ## Refaire le rendu
@@ -65,4 +65,13 @@ python src/scroll_prise.py <dossier du modèle Qwen> accroche.wav femme accroche
 python src/scroll_voix.py prise.wav accroche.wav                    # --noter a.wav b.wav compare des prises
 ```
 
-Polices : Bricolage Grotesque et JetBrains Mono (licence OFL).
+Pour « Citron. Clé. Nuage. », même principe : `SCRIPT` et les silences sont dans `memoire_voix.py`, qui écrit aussi `chrono.json`, le minutage de la scène 3D. Si la voix change, refaire la scène :
+
+```bash
+python src/memoire_prise.py <dossier du modèle Qwen> prise.wav
+python src/memoire_voix.py prise.wav
+for k in 0 1 2 3; do python src/objets.py scene build/s $k 4 1 10 assets/memoire/chrono.json & done; wait   # environ 15 minutes
+python src/objets.py assemble build/s assets/memoire/scene.mp4
+```
+
+Polices : Bricolage Grotesque, JetBrains Mono et Geist (licence OFL).
