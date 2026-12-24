@@ -1,7 +1,7 @@
 """Voix du film « memoire » : même outil que scroll_voix.py, autre texte.
 Usage : python memoire_voix.py prise.wav   ou   python memoire_voix.py --noter a.wav b.wav"""
 import json, os, sys
-import numpy as np, soundfile as sf, scroll_voix as sv
+import numpy as np, rythme as ry, scroll_voix as sv
 sv.SCRIPT = ["Retenez ces trois mots.", "Citron. Clé. Nuage.", "Dans cinquante secondes, je vous les redemande.", "Facile ? Pas si sûr.", "Votre cerveau a déjà commencé à faire le tri.",
              "En une heure, plus de la moitié de ce qu'on apprend s'efface.", "Le lendemain, il en reste un tiers.", "Le reste ? Il l'a jugé inutile.", "Alors, on va tricher. Avec quatre cartes.",
              "Un. L'image.", "Un citron, avec une clé, ouvre un nuage.", "C'est absurde. Donc ça reste.", "Deux. Les paquets.", "Dix chiffres d'un coup, c'est trop. Deux par deux, ça passe.",
@@ -15,31 +15,14 @@ PART = [0, 0, 0, .3, .8, .8, .6, 1, .7, 1, .3, 1, 1, 1.2, .8, .7, .8, 1, .8, 1.2
 DEDANS = {1: .52, 7: .55, 11: .55, 13: .62, 15: .55, 20: .62}; ATTENTE = 50.0; AVANCE = .95                          # silences internes les plus longs admis (.45 ailleurs)
 sv.INDICE = "Retenez ces trois mots. Citron. Clé. Nuage. L'image. Les paquets. Les rappels. Le test."
 def rythme():
-    """Resserre les silences au milieu des phrases, recale les mots sur le son réel, puis répartit les phrases."""
-    d = os.path.join(os.path.dirname(__file__), "..", "assets", "memoire"); L = json.load(open(f"{d}/voix.json")); a, sr = sf.read(f"{d}/voix.wav"); h = sr // 100
-    env = np.array([np.sqrt((a[k:k + h] ** 2).mean()) for k in range(0, len(a) - h, h)]); fort = env > np.percentile(env, 95) * 10 ** (-32 / 20); morceaux = []
-    for i, l in enumerate(L):
-        g, dr = l["t"] - .05, l["t"] + l["dur"] + .14; v = fort[int(g * 100): int(dr * 100)]; ks = np.where(v)[0]; sil = [[g + (x + 1) / 100, g + y / 100] for x, y in zip(ks, ks[1:]) if y - x > 16]
-        if sil and sil[0][0] - l["t"] < .12: g = sil[0][1] - .05; sil = sil[1:]          # souffle isolé avant la phrase
-        maxi = DEDANS.get(i, .45); coupes = [((x + y - (y - x - maxi)) / 2, (x + y + (y - x - maxi)) / 2) for x, y in sil if y - x > maxi]
-        n = int(.02 * sr); bords = [g] + [z for c in coupes for z in c] + [dr]; seg = np.zeros(0)
-        for x, y in zip(bords[::2], bords[1::2]):
-            q = a[int(x * sr): int(y * sr)].copy(); q[:n] *= np.linspace(0, 1, n); q[-n:] *= np.linspace(1, 0, n); seg = np.concatenate([seg, q])
-        nouveau = lambda x: x - g - sum(min(max(x - c, 0), e - c) for c, e in coupes); mots, avant = [], -1
-        for w, x, y in l["mots"]:
-            x = next((e for c, e in sil if c - .15 < x < e), max(x, g + .05)); x = nouveau(x); x = avant + .16 if x <= avant + .02 else x; avant = x; mots.append([w, x, max(nouveau(y), x + .08)])
-        morceaux.append((seg, mots))
+    """Resserre les silences au milieu des phrases, puis répartit les phrases pour tomber sur ATTENTE."""
+    d = os.path.join(os.path.dirname(__file__), "..", "assets", "memoire"); L, a, sr = ry.ouvre(d); morceaux = ry.resserre(L, a, sr, DEDANS)
     duree = lambda i: len(morceaux[i][0]) / sr - .19; q = morceaux[19][1][1][1] - .08 - .05         # la question commence à « Ces »
-    manque = ATTENTE - (sum(BASE[3:20]) + sum(duree(i) + .03 for i in range(3, 19)) + q + .03 - .0); av = [b + max(0, manque) * p / sum(PART) for b, p in zip(BASE, PART)]; t, lignes, piste = 0.0, [], []
-    for i, (seg, mots) in enumerate(morceaux):
-        t += av[i]; piste.append((t, seg)); lignes.append(dict(texte=L[i]["texte"], t=round(t + .05, 3), dur=round(duree(i), 3), mots=[[w, round(t + x, 3), round(t + y, 3)] for w, x, y in mots])); t += len(seg) / sr - .16
+    manque = ATTENTE - (sum(BASE[3:20]) + sum(duree(i) + .03 for i in range(3, 19)) + q + .03 - .0); av = [b + max(0, manque) * p / sum(PART) for b, p in zip(BASE, PART)]; lignes, piste, t = ry.place(L, morceaux, av, sr)
     ecart = ATTENTE - (lignes[19]["mots"][1][1] - .08 - lignes[2]["t"] - lignes[2]["dur"]); print(f"temps réparti : {manque:.2f} s, écart restant {ecart:.3f} s")
     for i in range(19, len(lignes)):                       # correction finale, sur le silence avant « Alors »
         l = lignes[i]; l["t"] = round(l["t"] + ecart, 3); l["mots"] = [[w, round(x + ecart, 3), round(y + ecart, 3)] for w, x, y in l["mots"]]; piste[i] = (piste[i][0] + ecart, piste[i][1])
-    tout = np.zeros(int((t + 1 + abs(ecart)) * sr))
-    for t0, seg in piste: j = int(t0 * sr); tout[j:j + len(seg)] += seg
-    sf.write(f"{d}/voix.wav", tout / np.abs(tout).max() * .9, sr); json.dump(lignes, open(f"{d}/voix.json", "w"), ensure_ascii=False, indent=1); open(f"{d}/voix.js", "w").write("window.VOIX = " + json.dumps(lignes, ensure_ascii=False) + ";\n")
-    for l in lignes: print(f"{l['t']:6.2f} {l['dur']:5.2f}  " + " ".join(f"{w}@{x:.2f}" for w, x, _ in l["mots"]))
+    ry.ecrit(d, lignes, piste, t + abs(ecart), sr)
 def chrono(images=None):
     """Instants de la scène 3D (secondes depuis son début), déduits des mots : lus par objets.py et par memoire.js."""
     d = os.path.join(os.path.dirname(__file__), "..", "assets", "memoire"); L = json.load(open(f"{d}/voix.json")); w = [x[1] for x in L[10]["mots"]]; t0 = L[10]["t"] - AVANCE

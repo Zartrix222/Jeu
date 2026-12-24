@@ -13,6 +13,11 @@ def air(d, pic, f0, f1):
 def piano(n, d=3.2, doux=1.0):
     t = T(d); f = midi(n); return sum(np.sin(2 * np.pi * f * h * (1 + .0002 * h * h) * t) * a * np.exp(-t * (1.1 + .75 * h)) for h, a in ((1, 1), (2, .42 * doux), (3, .16 * doux), (4, .07 * doux))) * np.minimum(1, t / .006) * np.minimum(1, (d - t) / .2)
 def grave(d=.8, f=44, k=6, h=90): t = T(d); return np.tanh(1.2 * np.sin(2 * np.pi * (f * t + h * (1 - np.exp(-t * 30)) / 30)) * np.exp(-t * k))
+def pince(n, d=.5, c=2600):                          # corde pincée douce
+    t = T(d); f = midi(n); x = sum(np.sin(2 * np.pi * f * h * t + h) / h ** 1.15 for h in range(1, 9)); return filt(x, c) * np.exp(-t * 9) * np.minimum(1, t / .003) * np.minimum(1, (d - t) / .05)
+def verre(n, d=2.4): t = T(d); f = midi(n); return (np.sin(2 * np.pi * f * t) * np.exp(-t * 2.4) + .35 * np.sin(2 * np.pi * f * 2.756 * t) * np.exp(-t * 7) + .16 * np.sin(2 * np.pi * f * 5.4 * t) * np.exp(-t * 14)) * np.minimum(1, t / .002) * np.minimum(1, (d - t) / .2)
+def charley(d=.05, k=95): return filt(rng.standard_normal(int(d * SR)), 7500, "high") * np.exp(-T(d) * k)
+def claque(): t = T(.16); return filt(rng.standard_normal(len(t)), [900, 5200], "band") * (np.exp(-t * 45) + .6 * np.exp(-np.abs(t - .012) * 300))
 def traite_voix(v, N):
     """chaleur, sifflantes adoucies, compression légère"""
     v = np.pad(v, (0, max(0, N - len(v))))[:N]

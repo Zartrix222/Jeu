@@ -1,46 +1,6 @@
 // « Citron. Clé. Nuage. » : une vidéo explicative sur la mémoire, qui teste vraiment le spectateur.
 // Les instants viennent de assets/memoire/voix.js : M(ligne, mot) = moment où le mot est prononcé.
-const T = VOIX.map(l => l.t), F = VOIX.map(l => l.t + l.dur), M = (i, k) => VOIX[i].mots[k][1];
 const DUREE = Math.ceil(F[23] + 2.6), QUIZ = M(19, 1) - .08, DEPART = QUIZ - 50;
-const SONS = [], son = (t, type, o = {}) => SONS.push({ t: +t.toFixed(3), type, ...o });
-const NB = '\u00a0', alea = n => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
-const fondu = (t, a, b, d = .25) => P(t, a, a + d) * (1 - P(t, b, b + d));
-const teinte = (a, b, p) => `rgb(${a.map((x, i) => Math.round(mix(x, b[i], p)))})`;
-const persp = (parent, d = 1900, y = 540) => { const p = el(parent, 'abs'); css(p, { width: W + 'px', height: H + 'px', perspective: d + 'px', perspectiveOrigin: `960px ${y}px` }); return p; };
-const t3 = (x, y, z = 0, rx = 0, ry = 0, rz = 0, k = 1) => `translate3d(${x}px,${y}px,${z}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${k})`;
-const D3 = e => { e.style.transformStyle = 'preserve-3d'; return e; };
-
-const BLOCS = [];                    // tous les textes, pour le contrôle des marges
-/* ---------- texte : chaque mot arrive quand il est dit ---------- */
-function bloc(parent, i, k, l, y, pas, taille, o = {}) {
-  const b = el(parent, 'abs'); css(b, { width: W + 'px', height: H + 'px', color: o.c || 'inherit', transformOrigin: `${o.x === undefined ? 960 : o.x + 300}px ${y + 100}px`, zIndex: o.z || 5 });
-  const L1 = l.map((s, n) => texte(b, s, o.x ?? 0, y + n * pas, taille, o.x === undefined ? { width: W + 'px', textAlign: 'center' } : {})), m = mots(L1), quand = o.quand || m.map((_, n) => M(i, k + n));
-  if (o.trait) { const e = m[m.length - 1]; e.style.position = 'relative'; b.tr = el(e, 'abs'); css(b.tr, { left: '.02em', top: 'auto', bottom: '-.14em', width: '100%', height: '.075em', borderRadius: '.05em', background: o.trait, transformOrigin: '0 50%' }); }
-  const o2 = { b, m, l: l.join(' '), a: quand[0], pose(t, fin, d = .24, dy = -60) {
-    if (!voir(b, t > quand[0] - .12 && t < fin + d)) return; const s = P(t, fin, fin + d);
-    css(b, { opacity: 1 - s, filter: s ? `blur(${14 * s}px)` : 'none', transform: `translateY(${dy * inn(s)}px) scale(${1 + .014 * (t - quand[0])})` });
-    m.forEach((e, n) => pousse(e, t, quand[n] - .07, { y: 34, d: .42, b: 18, s: .06 })); if (b.tr) b.tr.style.transform = `scaleX(${io3(P(t, quand[m.length - 1] + .12, quand[m.length - 1] + .55))})`; } }; BLOCS.push(o2); return o2;
-}
-/* ---------- raccord : la scène suivante s'ouvre comme une fenêtre ---------- */
-function scene(cls) { const s = el(stage, 'scene ' + cls); s.bord = el(stage, 'abs'); suivis.push(s.bord); return s; }
-function ouvre(S, t, t0, fin, r0, d = .52) {
-  if (!voir(S, t > t0 && t < fin)) { S.bord.style.display = 'none'; return false; }
-  const p = io3(P(t, t0, t0 + d)); S.style.opacity = P(t, t0, t0 + .13); if (p >= 1) { S.style.clipPath = 'none'; S.bord.style.display = 'none'; return true; }
-  const w = mix(r0[2], W + 60, p), h = mix(r0[3], H + 60, p), x = mix(r0[0], 960, p) - w / 2, y = mix(r0[1], 540, p) - h / 2; S.bord.style.display = 'block'; px(S.bord, x, y, w, h);
-  S.style.clipPath = `inset(${y}px ${W - x - w}px ${H - y - h}px ${x}px round ${mix(r0[4] ?? 40, 40, p)}px)`; return true;
-}
-/* ---------- décor ---------- */
-function lames(S) { const l = [[-300, -620, 1700, -20], [420, -820, 1500, 16], [900, 160, 1900, -34], [-700, 330, 1500, 24], [1250, -560, 1300, 40]].map(([x, y, s, r]) => { const e = el(S, 'lame'); px(e, x, y, s, s * .8); e.r = r; return e; });
-  return t => l.forEach((e, i) => e.style.transform = `translate(${26 * Math.sin(t * .35 + i * 1.7)}px,${20 * Math.cos(t * .3 + i)}px) rotate(${e.r + 5 * Math.sin(t * .22 + i)}deg)`); }
-const FORMES = { bille: c => `<div style="width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 34% 28%,#eafff6,#7cffc9 28%,#10a56d 70%,#07603f)"></div>`, cube: c => `<div style="width:100%;height:100%;border-radius:26%;background:linear-gradient(145deg,#ffe571,#ffd21f 45%,#e0a800)"></div>`,
-  anneau: c => `<div style="width:100%;height:100%;border-radius:50%;border:5px solid ${c}"></div>`, mini: c => `<svg width="100%" height="100%" viewBox="0 0 100 66"><rect width="100" height="66" rx="13" fill="${c === '#fff' ? 'rgba(255,255,255,.14)' : '#fff'}"/><path d="M14 46C30 44 30 24 46 30S70 40 86 16" fill="none" stroke="${c === '#fff' ? '#7cffc9' : '#10a56d'}" stroke-width="5" stroke-linecap="round"/></svg>`,
-  eclat: c => `<svg width="100%" height="100%" viewBox="0 0 100 100"><path d="M50 0C54 34 66 46 100 50 66 54 54 66 50 100 46 66 34 54 0 50 34 46 46 34 50 0Z" fill="${c === '#fff' ? '#7cffc9' : '#10a56d'}"/></svg>` };
-function satellites(S, c, l) { const es = l.map(([f, x, y, s, z], i) => { const e = el(S, 'abs', FORMES[f](c)); px(e, x - s / 2, y - s / 2, s, f === 'mini' ? s * .66 : s); if (z > 1.3) e.style.filter = 'blur(5px)'; suivis.push(e); return e; });
-  return (t, a, cam = 0) => es.forEach((e, i) => { const k = ressort(t, a + .07 * i, 1.4, 6); if (voir(e, k > .01)) e.style.transform = `translate(${cam * l[i][4] + 12 * Math.sin(t * .9 + i * 2)}px,${16 * Math.cos(t * .8 + i * 1.3)}px) rotate(${(i % 2 ? 1 : -1) * (8 + 9 * (t - a))}deg) scale(${k})`; }); }
-/* ---------- objets 3D : 21 vues de -12,5° à +12,5°, fondues entre elles ---------- */
-const PL = {}; const charge = (n, src) => new Promise((ok, ko) => { const i = PL[n] = new Image(); i.onload = ok; i.onerror = () => ko(new Error('image manquante : ' + src)); i.src = src; });
-function objet(parent, nom, taille) { const c = el(parent, 'abs', '', 'canvas'); c.width = c.height = 640; px(c, -taille / 2, -taille / 2, taille, taille); const g = c.getContext('2d'); let vu = -9; suivis.push(c);
-  c.tourne = a => { const f = borne((a + 12.5) / 1.25, 0, 19.999); if (Math.abs(f - vu) < .01) return; vu = f; const n = Math.floor(f), d = (i, o) => { g.globalAlpha = o; g.drawImage(PL[nom], (i % 7) * 640, Math.floor(i / 7) * 640, 640, 640, 0, 0, 640, 640); }; g.clearRect(0, 0, 640, 640); d(n, 1); if (f - n > .02) d(n + 1, f - n); }; return c; }
 /* ---------- scène 3D précalculée : le citron ouvre le nuage ---------- */
 const CH = window.CHRONO || { images: 0 }, TS = T[10] - (CH.avance || .35);
 function film3d(parent, w, r) { const c = el(parent, 'abs', '', 'canvas'); c.width = 1280; c.height = 720; const h = w * 9 / 16; px(c, -w / 2, -h / 2, w, h); c.style.borderRadius = r + 'px'; const g = c.getContext('2d'); let vu = -1; suivis.push(c);
@@ -54,9 +14,6 @@ function trio(parent) { const p = persp(parent, 1900, 540), G = { base: '' };   
     o.face = f(`<div style="position:absolute;width:100%;bottom:44px;text-align:center;font-size:84px">${mot}</div>`, `radial-gradient(420px 380px at 50% 38%, ${c}52, transparent 75%), linear-gradient(155deg,#25503f,#0f261d 60%,#0a1a14)`);
     const s = el(o.face, 'abs'); css(s, { left: '213px', top: '203px' }); o.s = s; o.o = objet(s, n, 520); return o; });
   return { p, G, l, pose(k, t, x, y, z, ry, face, e = 1) { const o = l[k], a = 180 * face, f = Math.cos((a + ry) * Math.PI / 180) < 0, b = a + ry - (f ? 180 : 0); voir(o.dos, !f); voir(o.face, f); o.g.style.transform = G.base + ' ' + t3(x, y, z, 0, b, 0, e); if (f) { const q = ressort(t, o.t0 ?? -9, 1.3, 6); o.o.tourne(12 * Math.sin(t * 1.1 + k * 2)); o.s.style.transform = `translate(${-b * 1.6}px,${7 * Math.sin(t * 1.5 + k)}px) scale(${.7 + .3 * q})`; } } }; }
-/* ---------- titre de chapitre : gros au centre, puis rangé en haut ---------- */
-function chapitre(S, i, n, nom, sombre) { const e = el(S, 'pastille', `<span style="opacity:.55;margin-right:.32em">${n}</span>${nom}`); css(e, { left: '960px', top: '540px', height: '250px', padding: '0 110px', fontSize: '138px', zIndex: 8, ...(sombre ? { background: 'linear-gradient(155deg,#1b3a2f,#0b1b15)', color: '#fff', border: '2px solid rgba(190,255,228,.26)' } : { background: '#fff', color: 'var(--encre)', boxShadow: '0 30px 80px rgba(12,60,42,.18)' }) }); suivis.push(e);
-  return t => { const a = T[i] - .1, m = io3(P(t, T[i + 1] - .42, T[i + 1] + .08)), k = ressort(t, a, 1.5, 8) * mix(1 + .03 * (t - a), .33, m); css(e, { transform: `translate(-50%,-50%) translateY(${-452 * m}px) scale(${k})`, opacity: P(t, a, a + .08) }); return m; }; }
 const ICO = { image: '<rect x="8" y="16" width="84" height="68" rx="14"/><circle cx="34" cy="40" r="8"/><path d="M14 76l26-24 16 14 14-12 18 18"/>', paquets: '<rect x="8" y="30" width="24" height="40" rx="7"/><rect x="38" y="30" width="24" height="40" rx="7"/><rect x="68" y="30" width="24" height="40" rx="7"/>', rappels: '<path d="M84 50a34 34 0 1 1-10-24"/><path d="M78 8v20H58"/><path d="M50 32v20l13 9"/>', test: '<path d="M34 36c0-24 34-22 34-1 0 15-17 14-17 29"/><path d="M51 82v.5" stroke-width="11"/>' };
 const ico = (n, c, s, w = 7) => `<svg viewBox="0 0 100 100" width="${s}" height="${s}" style="position:static" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${ICO[n]}</svg>`;
 

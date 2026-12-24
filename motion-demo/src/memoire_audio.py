@@ -12,11 +12,6 @@ def pose(b, t, x, g=1.0, pan=0.0, rev=0.0):
     x = x[: N - i]; p = (np.clip(pan, -1, 1) + 1) * np.pi / 4; st = np.stack([x * np.cos(p), x * np.sin(p)], 1) * 1.414 * g
     bus[b][i:i + len(x)] += st
     if rev: bus["reverb"][i:i + len(x)] += st * rev
-def pince(n, d=.5, c=2600):                          # corde pincée douce
-    t = T(d); f = midi(n); x = sum(np.sin(2 * np.pi * f * h * t + h) / h ** 1.15 for h in range(1, 9)); return filt(x, c) * np.exp(-t * 9) * np.minimum(1, t / .003) * np.minimum(1, (d - t) / .05)
-def verre(n, d=2.4): t = T(d); f = midi(n); return (np.sin(2 * np.pi * f * t) * np.exp(-t * 2.4) + .35 * np.sin(2 * np.pi * f * 2.756 * t) * np.exp(-t * 7) + .16 * np.sin(2 * np.pi * f * 5.4 * t) * np.exp(-t * 14)) * np.minimum(1, t / .002) * np.minimum(1, (d - t) / .2)
-def charley(d=.05, k=95): return filt(rng.standard_normal(int(d * SR)), 7500, "high") * np.exp(-T(d) * k)
-def claque(): t = T(.16); return filt(rng.standard_normal(len(t)), [900, 5200], "band") * (np.exp(-t * 45) + .6 * np.exp(-np.abs(t - .012) * 300))
 MOTIF = (76, 80, 83); B = "bruit"; GAMME = (64, 68, 71, 73, 76, 80, 83, 85, 88, 92)
 for s in I["sons"]:
     t, y, i = s["t"], s["type"], s.get("i", 0); p = (i % 3 - 1) * .45

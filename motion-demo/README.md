@@ -5,6 +5,7 @@ Films en motion design (60 i/s) entièrement écrits en code : image, voix, musi
 - **La démo** : 27 s, en horizontal (1920×1080) et en vertical pour TikTok (1080×1920).
 - **« Pourquoi tu scrolles encore ? »** : 42 s, vertical.
 - **« Citron. Clé. Nuage. »** : vidéo explicative sur la mémoire, horizontale, 1 min 14.
+- **« Le premier domino »** : vidéo explicative sur la motivation, horizontale, 1 min 27. Une carte de dix cases se coche au fil de la vidéo ; la dernière reste au spectateur.
 
 | Fichier | Rôle |
 |---|---|
@@ -18,7 +19,11 @@ Films en motion design (60 i/s) entièrement écrits en code : image, voix, musi
 | `src/scroll_prise.py`, `src/scroll_voix.py` | Voix douce (Qwen3-TTS VoiceDesign), puis découpe, horodatage des mots et placement des silences. |
 | `src/memoire.html`, `src/memoire.js` | « Citron. Clé. Nuage. ». Même principe, scènes calées sur `assets/memoire/voix.js`. |
 | `src/objets.py` | Citron, clé, nuage et la scène du nuage qui s'ouvre (Blender Cycles). |
-| `src/memoire_prise.py`, `src/memoire_voix.py`, `src/memoire_audio.py`, `src/synthe.py` | Voix, silences (la question tombe 50 s après l'annonce), bande-son, et les instruments partagés entre les films. |
+| `src/memoire_voix.py`, `src/memoire_audio.py` | Voix, silences (la question tombe 50 s après l'annonce) et bande-son. |
+| `src/domino.html`, `src/domino.js` | « Le premier domino ». Scènes calées sur `assets/domino/voix.js`. |
+| `src/domino3d.py`, `src/domino_images.py` | Chaîne de dominos, ampoule à manivelle, petit domino (Blender Cycles), puis rangement dans `assets/domino/`. |
+| `src/domino_voix.py`, `src/domino_audio.py` | Voix et bande-son : chaque case cochée joue la note suivante de la gamme, la dernière manque. |
+| `src/explic.js`, `src/prise.py`, `src/rythme.py`, `src/synthe.py`, `src/blend.py` | Ce que partagent les deux vidéos explicatives : mise en scène, enregistrement de la voix, silences, instruments, outils 3D. |
 | `src/partition.js`, `src/scroll_audio.py` | Relève les instants des bruitages dans le film, puis fabrique la bande-son. |
 
 ## Refaire le rendu
@@ -30,9 +35,10 @@ pip install numpy scipy soundfile
 ./rendre.sh vertical            # 1080×1920 pour TikTok
 ./rendre.sh scroll              # « Pourquoi tu scrolles encore ? », environ 9 minutes
 ./rendre.sh memoire             # « Citron. Clé. Nuage. »
+./rendre.sh domino              # « Le premier domino »
 ```
 
-Le rendu de la démo prend environ 6 minutes sur 4 cœurs. Les vidéos produites (`motion-demo.mp4`, `motion-demo-vertical.mp4`, `scroll-vertical.mp4`, `memoire.mp4`) ne sont pas versionnées.
+Le rendu de la démo prend environ 6 minutes sur 4 cœurs. Les vidéos produites (`motion-demo.mp4`, `motion-demo-vertical.mp4`, `scroll-vertical.mp4`, `memoire.mp4`, `domino.mp4`) ne sont pas versionnées.
 
 Pour contrôler sans tout rendre, une planche contact à 2 images/s :
 
@@ -68,10 +74,22 @@ python src/scroll_voix.py prise.wav accroche.wav                    # --noter a.
 Pour « Citron. Clé. Nuage. », même principe : `SCRIPT` et les silences sont dans `memoire_voix.py`, qui écrit aussi `chrono.json`, le minutage de la scène 3D. Si la voix change, refaire la scène :
 
 ```bash
-python src/memoire_prise.py <dossier du modèle Qwen> prise.wav
+python src/prise.py <dossier du modèle Qwen> memoire prise.wav
 python src/memoire_voix.py prise.wav
 for k in 0 1 2 3; do python src/objets.py scene build/s $k 4 1 10 assets/memoire/chrono.json & done; wait   # environ 15 minutes
 python src/objets.py assemble build/s assets/memoire/scene.mp4
 ```
+
+Pour « Le premier domino » : `SCRIPT`, les silences entre les phrases (`BASE`) et dans les phrases (`VIDES`) sont dans `domino_voix.py`.
+
+```bash
+python src/prise.py <dossier du modèle Qwen> domino prise.wav 4
+python src/domino_voix.py prise.wav
+for o in ampoule petit faces; do python src/domino3d.py $o build/obj3d 0 1; done
+for k in 0 1 2 3; do python src/domino3d.py chaine build/chaine3d $k 4 & done; wait       # environ 30 minutes
+python src/domino_images.py build/obj3d && python src/domino_images.py build/chaine3d
+```
+
+Sources des chiffres : L. A. Whitehead, *Domino « chain reaction »*, American Journal of Physics, 1983 (un domino en renverse un autre 1,5 fois plus grand ; 5 mm × 1,5²⁸ = 426 m). J. Nunes et X. Drèze, *The Endowed Progress Effect*, Journal of Consumer Research, 2006 (300 cartes, 19 % contre 34 %).
 
 Polices : Bricolage Grotesque, JetBrains Mono et Geist (licence OFL).
