@@ -1,0 +1,6 @@
+{
+  "name": "motion-demo",
+  "private": true,
+  "scripts": { "render": "node src/render.js" },
+  "dependencies": { "sharp": "^0.35.6" }
+}

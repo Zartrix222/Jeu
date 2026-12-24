@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<meta charset="utf-8">
+<title>Motion demo</title>
+<style>
+@font-face { font-family: Brico; src: url(../assets/bricolage.woff2); font-weight: 200 800; font-stretch: 75% 100%; }
+@font-face { font-family: Mono; src: url(../assets/jetbrains-mono.woff2); font-weight: 100 800; }
+:root { --ink: #0f0d12; --verm: #ff5324; --cream: #f3ece1; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ink); }
+#stage { position: absolute; inset: 0; overflow: hidden; font-family: Brico; font-weight: 800; letter-spacing: -.035em; line-height: 1; }
+.scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; }
+.abs { position: absolute; left: 0; top: 0; }
+.txt { position: absolute; white-space: nowrap; }
+.w { display: inline-block; white-space: pre; }
+.dark { background: radial-gradient(1300px 900px at 72% 18%, #2a1a1c 0%, #17131a 45%, #0f0d12 100%); color: var(--cream); }
+.verm { background: radial-gradient(1500px 1100px at 30% 20%, #ff6e40 0%, #ff5324 48%, #ea3f12 100%); color: var(--ink); }
+.cream { background: radial-gradient(1500px 1000px at 28% 15%, #fbf6ee 0%, #f3ece1 50%, #e6d9c8 100%); color: var(--ink); }
+.arc { position: absolute; border-radius: 50%; border: 2px solid rgba(255, 190, 160, .13); will-change: transform; }
+
+#ball { position: absolute; left: -100px; top: -100px; width: 200px; height: 200px; border-radius: 50%; z-index: 50;
+  background: radial-gradient(circle at 35% 28%, #ffb08a 0%, #ff6b3c 26%, #ff5324 48%, #d7370c 82%, #b52a05 100%); }
+#ball i { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 35% 28%, #fff 0%, #f3ece1 50%, #d8c9b4 100%); }
+#ball b { position: absolute; inset: 0; color: #fff; }
+#halo { position: absolute; left: -400px; top: -400px; width: 800px; height: 800px; border-radius: 50%; z-index: 49;
+  background: radial-gradient(circle, rgba(255, 90, 40, .5) 0%, rgba(255, 90, 40, .16) 32%, rgba(255, 90, 40, 0) 68%); }
+.ring { position: absolute; border-radius: 50%; border: 6px solid var(--verm); left: -100px; top: -100px; width: 200px; height: 200px; }
+
+#bubble { position: absolute; background: linear-gradient(160deg, #302731, #1f1a22); border: 2px solid rgba(255, 225, 205, .16); box-shadow: 0 50px 120px rgba(0, 0, 0, .55), inset 0 2px 0 rgba(255, 255, 255, .07); }
+#tail { position: absolute; right: 70px; bottom: -36px; width: 70px; height: 38px; background: #1f1a22; clip-path: polygon(0 0, 100% 0, 78% 100%); }
+.tdot { position: absolute; width: 34px; height: 34px; border-radius: 50%; background: #8d7f86; left: -17px; top: -17px; }
+
+#lens { position: absolute; left: 1130px; top: 190px; width: 700px; height: 700px; }
+#panel { position: absolute; background: #131016; overflow: hidden; }
+.clip { position: absolute; border-radius: 12px; height: 74px; }
+#code { position: absolute; left: 150px; top: 400px; font: 500 35px/64px Mono; letter-spacing: 0; white-space: pre; color: #efe5da; }
+#code .c { color: #7d7078; } #code .k { color: #ff8a5f; } #code .n { color: #ffd2a8; } #code .s { color: #f7b48d; }
+.card { position: absolute; border-radius: 30px; overflow: hidden; background: #ccc center/cover; box-shadow: 0 40px 80px rgba(70, 40, 20, .28); }
+.bar { position: absolute; width: 12px; border-radius: 6px; background: var(--cream); }
+#phone { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+.layer { position: absolute; }
+#pill { position: absolute; background: #fff; border-radius: 80px; box-shadow: 0 40px 90px rgba(110, 60, 30, .24), inset 0 0 0 3px rgba(15, 13, 18, .06); }
+</style>
+<div id="stage"></div>
+<script src="film.js"></script>
+</html>
