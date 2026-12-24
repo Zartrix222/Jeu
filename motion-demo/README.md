@@ -4,7 +4,7 @@ Films en motion design (60 i/s) entièrement écrits en code : image, voix, musi
 
 - **La démo** : 27 s, en horizontal (1920×1080) et en vertical pour TikTok (1080×1920).
 - **« Pourquoi tu scrolles encore ? »** : 42 s, vertical.
-- **« Citron. Clé. Nuage. »** : vidéo explicative sur la mémoire, horizontale, environ 1 min 20.
+- **« Citron. Clé. Nuage. »** : vidéo explicative sur la mémoire, horizontale, 1 min 14.
 
 | Fichier | Rôle |
 |---|---|
