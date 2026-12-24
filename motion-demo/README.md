@@ -56,7 +56,8 @@ Pour « Pourquoi tu scrolles encore ? », rien à recaler à la main : changer `
 ```bash
 pip install qwen-tts faster-whisper
 python src/scroll_prise.py <dossier du modèle Qwen> prise.wav        # ajouter « homme » pour l'autre voix
-python src/scroll_voix.py prise.wav                                 # --noter a.wav b.wav compare des prises
+python src/scroll_prise.py <dossier du modèle Qwen> accroche.wav femme accroche   # 1re phrase, « scrolles » plus net
+python src/scroll_voix.py prise.wav accroche.wav                    # --noter a.wav b.wav compare des prises
 ```
 
 Polices : Bricolage Grotesque et JetBrains Mono (licence OFL).

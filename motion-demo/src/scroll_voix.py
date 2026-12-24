@@ -1,5 +1,5 @@
 """Voix du film « scroll » : découpe la prise en phrases, date chaque mot, place les phrases dans le temps.
-Usage : python scroll_voix.py prise.wav            (écrit assets/scroll/voix.wav, voix.json, voix.js)
+Usage : python scroll_voix.py prise.wav [accroche.wav]  (écrit assets/scroll/voix.wav, voix.json, voix.js)
         python scroll_voix.py --noter a.wav b.wav  (compare des prises)
 La prise vient de Qwen3-TTS VoiceDesign (Apache 2.0) : voix décrite par un texte, pas une personne réelle."""
 import difflib, json, os, re, sys, unicodedata
@@ -53,6 +53,13 @@ if __name__ == "__main__":
         temps += AVANT[i]; base = c0 + s0 / sr
         lignes.append(dict(texte=SCRIPT[i], t=round(temps + .05, 3), dur=round(len(seg) / sr - .19, 3), mots=[[voulu[k][1], round(max(temps + .05, temps + t[k][0] - base), 3), round(temps + t[k][1] - base, 3)] for k in ks]))
         piste.append((temps, resample_poly(seg, SR, sr))); temps += len(seg) / sr - .16
+    if len(sys.argv) > 2:                                # première phrase réenregistrée : les autres ne bougent pas
+        b, sb = lire(sys.argv[2]); db = mots_dits(m, b, sb)[: len(lignes[0]["mots"])]; eb = np.sqrt(np.convolve(b ** 2, np.ones(int(.02 * sb)) / int(.02 * sb), "same")); fin = int((db[-1][2] + .1) * sb)
+        fin = int(db[-1][2] * sb) - int(.1 * sb) + int(np.argmin(eb[int(db[-1][2] * sb) - int(.1 * sb): int((db[-1][2] + .25) * sb)])); fort = np.where(eb[:fin] > .035 * np.percentile(eb, 98))[0]
+        s0 = max(0, fort[0] - int(.05 * sb)); seg = b[s0: min(len(b), fort[-1] + int(.12 * sb))].copy(); n = int(.03 * sb); seg[:n] *= np.linspace(0, 1, n); seg[-2 * n:] *= np.linspace(1, 0, 2 * n)
+        force = lambda x: np.sqrt(np.mean(x[np.abs(x) > .02 * np.abs(x).max()] ** 2)); seg = resample_poly(seg, SR, sb); seg *= force(piste[0][1]) / force(seg)
+        t0 = min(.5, lignes[1]["t"] - .55 - len(seg) / SR); piste[0] = (t0, seg)
+        lignes[0].update(t=round(t0 + .05, 3), dur=round(len(seg) / SR - .17, 3), mots=[[w[0], round(max(t0 + .05, t0 + d[1] - s0 / sb), 3), round(t0 + d[2] - s0 / sb, 3)] for w, d in zip(lignes[0]["mots"], db)])
     tout = np.zeros(int((temps + 1) * SR))
     for t0, s in piste: j = int(t0 * SR); tout[j:j + len(s)] += s[: len(tout) - j]
     o = os.path.join(os.path.dirname(__file__), "..", "assets", "scroll"); sf.write(f"{o}/voix.wav", tout / np.abs(tout).max() * .9, SR)
