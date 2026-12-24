@@ -11,7 +11,7 @@ if os.path.exists(D + "/petit_010.png") and os.path.exists(D + "/face_7.png"):  
     def cadre(n): z = np.where((np.asarray(lire(n))[..., 3] > 128).any(1))[0]; return [z[0] / 640, (z[-1] + 1) / 640]
     open(A + "/cadres.js", "w").write("window.CADRES = " + json.dumps({"petit": cadre("petit_010.png"), **{f"f{i}": cadre(f"face_{i}.png") for i in range(8)}}) + ";\n")
 for i in range(80):
-    if os.path.exists(f"{D}/ampoule_{i:03d}.png"): lire(f"ampoule_{i:03d}.png").save(f"{A}/ampoule/{i:03d}.webp", quality=88, method=6)
+    if os.path.exists(f"{D}/ampoule_{i:03d}.png"): lire(f"ampoule_{i:03d}.png").save(f"{A}/ampoule/{i:03d}.webp", quality=88, method=4)
 if os.path.exists(D + "/chaine_014.jpg"):                 # les 14 premières images sont identiques
     ff = subprocess.Popen(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1280x720", "-r", "60", "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "slow", "-crf", "14", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", A + "/chaine.mp4"], stdin=subprocess.PIPE)
     for i in range(300): ff.stdin.write(np.asarray(Image.open(f"{D}/chaine_{max(14, i):03d}.jpg").convert("RGB")).tobytes())
