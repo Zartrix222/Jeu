@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<meta charset="utf-8">
+<title>Citron. Clé. Nuage.</title>
+<style>
+@font-face { font-family: Geist; src: url(../assets/geist.woff2); font-weight: 100 900; }
+:root { --nuit: #06110d; --vert: #10a56d; --menthe: #7cffc9; --clair: #f3f8f5; --encre: #0c2019; --citron: #ffd21f; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--nuit); }
+#stage { position: absolute; inset: 0; overflow: hidden; font-family: Geist; font-weight: 700; letter-spacing: -.045em; line-height: 1; color: #fff; }
+.scene { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; }
+.abs, .layer { position: absolute; left: 0; top: 0; }
+.txt { position: absolute; white-space: nowrap; }
+.w { display: inline-block; white-space: pre; }
+.nuit { background: radial-gradient(1500px 950px at 50% 46%, #0d2a20 0%, #081a14 48%, #050d0a 100%); }
+.clair { background: radial-gradient(900px 700px at 14% 12%, rgba(124,255,201,.30), rgba(124,255,201,0) 70%), radial-gradient(1000px 800px at 92% 88%, rgba(16,165,109,.17), rgba(16,165,109,0) 70%), linear-gradient(#f7fbf9, #e9f3ee); color: var(--encre); }
+.vert { background: radial-gradient(1500px 1100px at 50% 40%, #19c486 0%, #10a56d 52%, #0a7d52 100%); }
+.lame { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(170,220,200,0) 76%, rgba(170,220,200,.05) 86%, rgba(190,235,215,.30) 98.6%, rgba(220,255,240,.42) 99.4%, rgba(170,220,200,0) 100%); }
+.verre { position: absolute; border-radius: 40px; background: linear-gradient(155deg, #1b3a2f 0%, #0d2019 46%, #081510 100%); border: 2px solid rgba(190,255,228,.24); }
+.blanc { position: absolute; border-radius: 34px; background: linear-gradient(#fff, #f6fbf8); box-shadow: 0 2px 0 #fff inset, 0 26px 60px rgba(12,60,42,.16), 0 3px 10px rgba(12,60,42,.08); color: var(--encre); }
+.pastille { position: absolute; display: flex; align-items: center; justify-content: center; white-space: nowrap; border-radius: 99px; }
+.num { font-variant-numeric: tabular-nums; }
+.gris { color: rgba(255,255,255,.55); }
+canvas { position: absolute; left: 0; top: 0; }
+svg { position: absolute; left: 0; top: 0; overflow: visible; }
+</style>
+<div id="stage"></div>
+<script src="../assets/memoire/voix.js"></script>
+<script src="../assets/memoire/chrono.js"></script>
+<script src="outils.js"></script>
+<script src="memoire.js"></script>
+</html>

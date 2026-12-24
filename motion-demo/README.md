@@ -4,6 +4,7 @@ Films en motion design (60 i/s) entièrement écrits en code : image, voix, musi
 
 - **La démo** : 27 s, en horizontal (1920×1080) et en vertical pour TikTok (1080×1920).
 - **« Pourquoi tu scrolles encore ? »** : 42 s, vertical.
+- **« Citron. Clé. Nuage. »** : vidéo explicative sur la mémoire, horizontale, environ 1 min 20.
 
 | Fichier | Rôle |
 |---|---|
@@ -15,6 +16,9 @@ Films en motion design (60 i/s) entièrement écrits en code : image, voix, musi
 | `src/stills.py` | Les trois images 3D (Blender Cycles). |
 | `src/scroll.html`, `src/scroll.js` | « Pourquoi tu scrolles encore ? ». Les scènes se calent sur `assets/scroll/voix.js`. |
 | `src/scroll_prise.py`, `src/scroll_voix.py` | Voix douce (Qwen3-TTS VoiceDesign), puis découpe, horodatage des mots et placement des silences. |
+| `src/memoire.html`, `src/memoire.js` | « Citron. Clé. Nuage. ». Même principe, scènes calées sur `assets/memoire/voix.js`. |
+| `src/objets.py` | Citron, clé, nuage et la scène du nuage qui s'ouvre (Blender Cycles). |
+| `src/memoire_voix.py`, `src/memoire_audio.py`, `src/synthe.py` | Voix, bande-son, et les instruments partagés entre les films. |
 | `src/partition.js`, `src/scroll_audio.py` | Relève les instants des bruitages dans le film, puis fabrique la bande-son. |
 
 ## Refaire le rendu
@@ -25,9 +29,10 @@ pip install numpy scipy soundfile
 ./rendre.sh                     # horizontal ; TACHES=4 par défaut : une par cœur
 ./rendre.sh vertical            # 1080×1920 pour TikTok
 ./rendre.sh scroll              # « Pourquoi tu scrolles encore ? », environ 9 minutes
+./rendre.sh memoire             # « Citron. Clé. Nuage. »
 ```
 
-Le rendu de la démo prend environ 6 minutes sur 4 cœurs. Les vidéos produites (`motion-demo.mp4`, `motion-demo-vertical.mp4`, `scroll-vertical.mp4`) ne sont pas versionnées.
+Le rendu de la démo prend environ 6 minutes sur 4 cœurs. Les vidéos produites (`motion-demo.mp4`, `motion-demo-vertical.mp4`, `scroll-vertical.mp4`, `memoire.mp4`) ne sont pas versionnées.
 
 Pour contrôler sans tout rendre, une planche contact à 2 images/s :
 

@@ -2,27 +2,16 @@
 Les instants viennent du film lui-même (src/partition.js) : image et son ne peuvent pas se décaler."""
 import json, os, sys
 import numpy as np, soundfile as sf
-from scipy.signal import butter, sosfilt, fftconvolve
-I = json.load(open(sys.argv[1])); SR = 48000; DUR = float(I["duree"]); N = int(SR * DUR); rng = np.random.default_rng(5)
+from synthe import *
+I = json.load(open(sys.argv[1])); DUR = float(I["duree"]); N = int(SR * DUR)
 A = os.path.join(os.path.dirname(__file__), "..", "assets", "scroll")
 bus = {k: np.zeros((N, 2)) for k in ("musique", "bruit", "reverb")}
-T = lambda d: np.arange(max(1, int(d * SR))) / SR
-filt = lambda x, f, k="low", o=2: sosfilt(butter(o, f, k, fs=SR, output="sos"), x, axis=0)
-midi = lambda n: 440 * 2 ** ((n - 69) / 12)
 def pose(b, t, x, g=1.0, pan=0.0, rev=0.0):
     i = int(t * SR)
     if i >= N or i < 0: return
     x = x[: N - i]; p = (np.clip(pan, -1, 1) + 1) * np.pi / 4; st = np.stack([x * np.cos(p), x * np.sin(p)], 1) * 1.414 * g
     bus[b][i:i + len(x)] += st
     if rev: bus["reverb"][i:i + len(x)] += st * rev
-def clic(f, d=.03, k=230): t = T(d); return np.sin(2 * np.pi * f * t) * np.exp(-t * k) * .6 + filt(rng.standard_normal(len(t)), 6000) * np.exp(-t * 700) * .35
-def air(d, pic, f0, f1):
-    t = T(d); u = t / d; e = np.where(u < pic, (u / pic) ** 2, ((1 - u) / (1 - pic)) ** 1.8); n = rng.standard_normal(len(t)); out = np.zeros(len(t))
-    for i in range(6): c = i / 5; f = f0 * (f1 / f0) ** c; out += filt(n, [f * .72, f * 1.35], "band") * np.exp(-((e - c) / .28) ** 2)
-    return out * e
-def piano(n, d=3.2, doux=1.0):
-    t = T(d); f = midi(n); return sum(np.sin(2 * np.pi * f * h * (1 + .0002 * h * h) * t) * a * np.exp(-t * (1.1 + .75 * h)) for h, a in ((1, 1), (2, .42 * doux), (3, .16 * doux), (4, .07 * doux))) * np.minimum(1, t / .006) * np.minimum(1, (d - t) / .2)
-def grave(d=.8, f=44, k=6, h=90): t = T(d); return np.tanh(1.2 * np.sin(2 * np.pi * (f * t + h * (1 - np.exp(-t * 30)) / 30)) * np.exp(-t * k))
 B = "bruit"
 for s in I["sons"]:
     t, y = s["t"], s["type"]
@@ -72,12 +61,9 @@ nappe(POSE + .2, SOUF + 5.2 - POSE, [48, 55, 60, 64, 67, 74], .72, 1900, 2.2, 2.
 nappe(CHR - 1.6, DUR - CHR + .4, [48, 52, 55, 60, 67], .66, 1700, 1.4, 1.0); [pose("musique", CHR - 1.0 + x, piano(n, 4), .13, 0, 1.0) for x, n in ((0, 72), (.5, 79), (1.0, 84))]
 
 # ---------- voix douce : chaleur, sifflantes adoucies, compression légère, petite pièce ----------
-v, sr = sf.read(f"{A}/voix.wav"); assert sr == SR; v = np.pad(v, (0, max(0, N - len(v))))[:N]
-v = filt(v, 70, "high"); v = v + .28 * filt(v, [130, 320], "band"); s = filt(v, [5200, 9500], "band"); es = np.sqrt(filt(s ** 2, 60, o=1).clip(1e-10)); v = v - s * np.clip(1 - .022 / es.clip(1e-4), 0, .6)
-e = np.sqrt(filt(v ** 2, 9, o=1).clip(1e-10)); ref = np.percentile(e[e > .01], 75); v = v * np.clip((ref / e.clip(ref * .25)) ** .38, .6, 1.6); v = v / np.percentile(np.abs(v), 99.95) * .62
+v, sr = sf.read(f"{A}/voix.wav"); assert sr == SR; v = traite_voix(v, N)
 voix = np.stack([v, v], 1); bus["reverb"] += voix * .045
-t = T(1.9); ir = np.stack([rng.standard_normal(len(t)) * np.exp(-t * 3.4) for _ in range(2)], 1); ir = filt(filt(ir, 4200), 240, "high"); ir /= np.sqrt((ir ** 2).sum(0))
-rev = np.stack([fftconvolve(bus["reverb"][:, c], ir[:, c])[:N] for c in range(2)], 1)
+rev = piece(bus["reverb"], N)
 env = filt(np.abs(v), 4, o=1); duck = (1 - .62 * np.clip(env / .07, 0, 1))[:, None]
 fond = bus["musique"] * .95 * duck + bus["bruit"] * .72 * (.35 + .65 * duck) + rev * .5 * (.3 + .7 * duck); mix = fond + voix
 mix[-int(.7 * SR):] *= np.linspace(1, 0, int(.7 * SR))[:, None] ** 1.4; mix = np.tanh(mix * 1.12) * .9; sf.write(sys.argv[2], mix, SR, subtype="PCM_24")

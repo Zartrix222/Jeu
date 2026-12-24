@@ -2,3 +2,4 @@ node_modules/
 build/
 __pycache__/
 *.mp4
+!assets/**/*.mp4
