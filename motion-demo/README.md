@@ -18,6 +18,8 @@ pip install numpy scipy soundfile
 ./rendre.sh                     # TACHES=4 par défaut : une par cœur
 ```
 
+Le rendu prend environ 6 minutes sur 4 cœurs. Le résultat, `motion-demo.mp4`, n'est pas versionné (16 Mo).
+
 Pour contrôler sans tout rendre, une planche contact à 2 images/s :
 
 ```bash
