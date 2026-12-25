@@ -1,4 +1,4 @@
-// Mise en scène partagée par les vidéos explicatives (« Citron. Clé. Nuage. », « Le premier domino »).
+// Mise en scène partagée par les vidéos explicatives (« Citron. Clé. Nuage. », « Le premier domino », « Suivez la balle »).
 // Les instants viennent de voix.js : M(ligne, mot) = moment où le mot est prononcé.
 const T = VOIX.map(l => l.t), F = VOIX.map(l => l.t + l.dur), M = (i, k) => VOIX[i].mots[k][1];
 const SONS = [], son = (t, type, o = {}) => SONS.push({ t: +t.toFixed(3), type, ...o });
@@ -13,7 +13,7 @@ const D3 = e => { e.style.transformStyle = 'preserve-3d'; return e; };
 const BLOCS = [];                    // tous les textes, pour le contrôle des marges
 /* ---------- texte : chaque mot arrive quand il est dit ---------- */
 function bloc(parent, i, k, l, y, pas, taille, o = {}) {
-  const b = el(parent, 'abs'); css(b, { width: W + 'px', height: H + 'px', color: o.c || 'inherit', transformOrigin: `${o.x === undefined ? 960 : o.x + 300}px ${y + 100}px`, zIndex: o.z || 5 });
+  const b = el(parent, 'abs'); css(b, { width: W + 'px', height: H + 'px', color: o.c || 'inherit', transformOrigin: `${o.x === undefined ? CX : o.x + 300}px ${y + 100}px`, zIndex: o.z || 5 });
   const L1 = l.map((s, n) => texte(b, s, o.x ?? 0, y + n * pas, taille, o.x === undefined ? { width: W + 'px', textAlign: 'center' } : {})), m = mots(L1), quand = o.quand || m.map((_, n) => M(i, k + n));
   if (o.trait) { const e = m[m.length - 1]; e.style.position = 'relative'; b.tr = el(e, 'abs'); css(b.tr, { left: '.02em', top: 'auto', bottom: '-.14em', width: '100%', height: '.075em', borderRadius: '.05em', background: o.trait, transformOrigin: '0 50%' }); }
   const o2 = { b, m, l: l.join(' '), a: quand[0], pose(t, fin, d = .24, dy = -60) {
@@ -26,7 +26,7 @@ function scene(cls) { const s = el(stage, 'scene ' + cls); s.bord = el(stage, 'a
 function ouvre(S, t, t0, fin, r0, d = .52) {
   if (!voir(S, t > t0 && t < fin)) { S.bord.style.display = 'none'; return false; }
   const p = io3(P(t, t0, t0 + d)); S.style.opacity = P(t, t0, t0 + .13); if (p >= 1) { S.style.clipPath = 'none'; S.bord.style.display = 'none'; return true; }
-  const w = mix(r0[2], W + 60, p), h = mix(r0[3], H + 60, p), x = mix(r0[0], 960, p) - w / 2, y = mix(r0[1], 540, p) - h / 2; S.bord.style.display = 'block'; px(S.bord, x, y, w, h);
+  const w = mix(r0[2], W + 60, p), h = mix(r0[3], H + 60, p), x = mix(r0[0], CX, p) - w / 2, y = mix(r0[1], H / 2, p) - h / 2; S.bord.style.display = 'block'; px(S.bord, x, y, w, h);
   S.style.clipPath = `inset(${y}px ${W - x - w}px ${H - y - h}px ${x}px round ${mix(r0[4] ?? 40, 40, p)}px)`; return true;
 }
 /* ---------- décor ---------- */

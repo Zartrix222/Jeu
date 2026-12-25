@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr" class="v">
+<meta charset="utf-8">
+<title>Suivez la balle</title>
+<style>
+@font-face { font-family: Geist; src: url(../assets/geist.woff2); font-weight: 100 900; }
+:root { --nuit: #0b0720; --rose: #ff2d6b; --jaune: #ffc21a; --encre: #160d33; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--nuit); }
+#stage { position: absolute; inset: 0; overflow: hidden; font-family: Geist; font-weight: 700; letter-spacing: -.045em; line-height: 1; color: #fff; }
+.scene { isolation: isolate; position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+.abs, .layer { position: absolute; left: 0; top: 0; }
+.txt { position: absolute; white-space: nowrap; }
+.w { display: inline-block; white-space: pre; }
+.nuit { background: radial-gradient(1000px 1300px at 50% 42%, #2b1c63 0%, #150d38 52%, #0b0720 100%); }
+.jaune { background: radial-gradient(1000px 1400px at 50% 40%, #ffd04a 0%, #ffc21a 55%, #f7ae00 100%); color: var(--encre); }
+.pastille { position: absolute; display: flex; align-items: center; justify-content: center; white-space: nowrap; border-radius: 99px; }
+.num { font-variant-numeric: tabular-nums; }
+.tuile { position: absolute; border-radius: 44px; background: linear-gradient(155deg, #3a2a7c, #1d1247); border: 3px solid rgba(205,195,255,.22); overflow: hidden; }
+.repere { position: absolute; left: 0; top: 0; visibility: hidden; }
+canvas { position: absolute; left: 0; top: 0; }
+svg { position: absolute; left: 0; top: 0; overflow: visible; }
+</style>
+<div id="stage"></div>
+<script>window.VERTICAL = true; window.TON = { clair: '#ff9dbb', vif: '#ff2d6b', sombre: '#8f0d38' };</script>
+<script src="../assets/canard/voix.js"></script>
+<script src="../assets/canard/repere.js"></script>
+<script src="outils.js"></script>
+<script src="explic.js"></script>
+<script src="canard.js"></script>
+</html>

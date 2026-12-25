@@ -6,6 +6,7 @@ Films en motion design (60 i/s) entièrement écrits en code : image, voix, musi
 - **« Pourquoi tu scrolles encore ? »** : 42 s, vertical.
 - **« Citron. Clé. Nuage. »** : vidéo explicative sur la mémoire, horizontale, 1 min 14.
 - **« Le premier domino »** : vidéo explicative sur la motivation, horizontale, 1 min 27. Une carte de dix cases se coche au fil de la vidéo ; la dernière reste au spectateur.
+- **« Suivez la balle »** : un bonneteau piégé, vertical, un peu plus d'une minute. Pendant qu'on suit la balle, un canard traverse l'écran et le décor change ; la dernière image rejoint la première.
 
 | Fichier | Rôle |
 |---|---|
@@ -23,7 +24,10 @@ Films en motion design (60 i/s) entièrement écrits en code : image, voix, musi
 | `src/domino.html`, `src/domino.js` | « Le premier domino ». Scènes calées sur `assets/domino/voix.js`. |
 | `src/domino3d.py`, `src/domino_images.py` | Chaîne de dominos, ampoule à manivelle, petit domino (Blender Cycles), puis rangement dans `assets/domino/`. |
 | `src/domino_voix.py`, `src/domino_audio.py` | Voix et bande-son : chaque case cochée joue la note suivante de la gamme, la dernière manque. |
-| `src/explic.js`, `src/prise.py`, `src/rythme.py`, `src/synthe.py`, `src/blend.py` | Ce que partagent les deux vidéos explicatives : mise en scène, enregistrement de la voix, silences, instruments, outils 3D. |
+| `src/canard.html`, `src/canard.js` | « Suivez la balle ». Le jeu est une fonction du temps, `jeu(tj)` : la vidéo le rembobine, le ralentit et compare son début à sa fin. |
+| `src/canard3d.py`, `src/canard_images.py` | Décor en quatre versions, gobelets, balle, canard, gorille (Blender Cycles), puis rangement dans `assets/canard/`. |
+| `src/canard_voix.py`, `src/canard_audio.py` | Voix et bande-son : contrebasse en swing, aucun bruit pendant le passage du canard. |
+| `src/explic.js`, `src/prise.py`, `src/rythme.py`, `src/synthe.py`, `src/blend.py` | Ce que partagent les vidéos à voix horodatée : mise en scène, enregistrement de la voix, silences, instruments, outils 3D. |
 | `src/partition.js`, `src/scroll_audio.py` | Relève les instants des bruitages dans le film, puis fabrique la bande-son. |
 
 ## Refaire le rendu
@@ -36,9 +40,10 @@ pip install numpy scipy soundfile
 ./rendre.sh scroll              # « Pourquoi tu scrolles encore ? », environ 9 minutes
 ./rendre.sh memoire             # « Citron. Clé. Nuage. »
 ./rendre.sh domino              # « Le premier domino »
+./rendre.sh canard              # « Suivez la balle », 1080×1920
 ```
 
-Le rendu de la démo prend environ 6 minutes sur 4 cœurs. Les vidéos produites (`motion-demo.mp4`, `motion-demo-vertical.mp4`, `scroll-vertical.mp4`, `memoire.mp4`, `domino.mp4`) ne sont pas versionnées.
+Le rendu de la démo prend environ 6 minutes sur 4 cœurs. Les vidéos produites (`motion-demo.mp4`, `motion-demo-vertical.mp4`, `scroll-vertical.mp4`, `memoire.mp4`, `domino.mp4`, `canard-vertical.mp4`) ne sont pas versionnées.
 
 Pour contrôler sans tout rendre, une planche contact à 2 images/s :
 
@@ -88,6 +93,15 @@ python src/domino_voix.py prise.wav
 for o in ampoule petit faces; do python src/domino3d.py $o build/obj3d 0 1; done
 for k in 0 1 2 3; do python src/domino3d.py chaine build/chaine3d $k 4 & done; wait       # environ 30 minutes
 python src/domino_images.py build/obj3d && python src/domino_images.py build/chaine3d
+```
+
+Pour « Suivez la balle » : mêmes fichiers, préfixe `canard`. La vitesse du mélange, l'ordre des échanges et les sept changements sont en haut de `canard.js` (`LENT`, `MELANGE`).
+
+```bash
+python src/prise.py <dossier du modèle Qwen> canard prise.wav 4
+python src/canard_voix.py prise.wav
+for d in "avant bleu" "avant vert" "apres bleu" "apres vert"; do python src/canard3d.py decor build/can3d $d; done
+python src/canard3d.py objets build/can3d 0 1 && python src/canard_images.py build/can3d
 ```
 
 Sources des chiffres : L. A. Whitehead, *Domino « chain reaction »*, American Journal of Physics, 1983 (un domino en renverse un autre 1,5 fois plus grand ; 5 mm × 1,5²⁸ = 426 m). J. Nunes et X. Drèze, *The Endowed Progress Effect*, Journal of Consumer Research, 2006 (300 cartes, 19 % contre 34 %).

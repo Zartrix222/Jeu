@@ -11,7 +11,7 @@ SCRIPT = ["Pourquoi tu scrolles encore ?", "Tu voulais juste regarder l'heure.",
           "Pendant ce temps, dehors, le soleil s'est couché.", "Ce n'est pas de ta faute. C'est fait pour ça.", "Mais là, tout de suite, tu peux t'arrêter.", "Pose-le.", "Respire.", "Juste une minute."]
 # silence avant chaque phrase (s) : nerveux au début, de plus en plus d'espace ensuite
 AVANT = [.5, .75, .55, .62, .55, .5, .5, 1.05, .8, .95, 1.05, 1.7, 4.9]
-INDICE = "Pourquoi tu scrolles encore ? Pose-le. Respire."; CHIFFRES = {"1": "un", "2": "deux", "3": "trois", "4": "quatre", "5": "cinq", "8": "huit", "10": "dix", "50": "cinquante", "29e": "vingtneuvieme", "29ème": "vingtneuvieme", "mm": "millimetres"}
+INDICE = "Pourquoi tu scrolles encore ? Pose-le. Respire."; CHIFFRES = {"1": "un", "2": "deux", "3": "trois", "4": "quatre", "5": "cinq", "6": "six", "7": "sept", "7e": "septieme", "7ème": "septieme", "8": "huit", "10": "dix", "50": "cinquante", "29e": "vingtneuvieme", "29ème": "vingtneuvieme", "mm": "millimetres"}
 nu = lambda s: CHIFFRES.get(re.sub(r"\W", "", s)) or re.sub(r"[^a-z]", "", unicodedata.normalize("NFD", s.lower().replace("œ", "oe")))
 def lire(p):
     a, sr = sf.read(p); a = a.mean(1) if a.ndim > 1 else a; return a, sr
