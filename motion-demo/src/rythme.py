@@ -1,5 +1,5 @@
 """Rythme de la voix, partagé par les vidéos explicatives : silences resserrés ou allongés, mots recalés sur le son réel."""
-import json
+import json, subprocess, tempfile
 import numpy as np, soundfile as sf
 def ouvre(d): return json.load(open(f"{d}/voix.json")), *sf.read(f"{d}/voix.wav")
 def resserre(L, a, sr, dedans={}, vides={}):
@@ -22,6 +22,16 @@ def resserre(L, a, sr, dedans={}, vides={}):
             x = debut.get(k) or next((e for c, e in sil if c - .15 < x < e), max(x, g + .05)); x = nouveau(x); x = avant + .16 if x <= avant + .02 else x; avant = x; mots.append([w, x, max(nouveau(y), x + .08)])
         morceaux.append((seg, mots))
     return morceaux
+def etire(x, k, sr):
+    with tempfile.TemporaryDirectory() as d: sf.write(d + "/a.wav", x, sr, subtype="FLOAT"); subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", d + "/a.wav", "-af", f"atempo={k}", "-c:a", "pcm_f32le", d + "/b.wav"], check=True); return sf.read(d + "/b.wav")[0]
+def force(x): x = np.abs(x); return np.sqrt(np.mean(x[x > .08 * np.percentile(x, 99.5)] ** 2))
+def ralentis(m, lenteur, sr):
+    """Phrases dites trop vite : débit réduit. Un souffle long avant le premier mot est coupé."""
+    m = [(etire(x, lenteur[i], sr), [[w, u / lenteur[i], v / lenteur[i]] for w, u, v in mots]) if i in lenteur else (x, mots) for i, (x, mots) in enumerate(m)]
+    for i, (x, mots) in enumerate(m):
+        if mots[0][1] > .25: c = mots[0][1] - .06; x = x[int(c * sr):].copy(); n = int(.03 * sr); x[:n] *= np.linspace(0, 1, n); m[i] = (x, [[w, u - c, v - c] for w, u, v in mots])
+    return m
+def egalise(m): ref = np.median([force(x) for x, _ in m]); return [(x * (ref / force(x)) ** .85, mots) for x, mots in m]      # une prise baisse peu à peu : même force partout
 def place(L, morceaux, silences, sr):
     """Pose chaque phrase après son silence ; renvoie les lignes datées, la piste et l'instant de fin."""
     t, lignes, piste = 0.0, [], []

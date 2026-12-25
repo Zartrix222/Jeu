@@ -10,8 +10,6 @@ def pose(b, t, x, g=1.0, pan=0.0, rev=0.0):
     if i >= N or i < 0: return
     x = x[: N - i]; p = (np.clip(pan, -1, 1) + 1) * np.pi / 4; st = np.stack([x * np.cos(p), x * np.sin(p)], 1) * 1.414 * g; bus[b][i:i + len(x)] += st
     if rev: bus["reverb"][i:i + len(x)] += st * rev
-def bois(f, d=.12, k=38): t = T(d); return (np.sin(2 * np.pi * f * t) + .5 * np.sin(2 * np.pi * f * 2.71 * t) * np.exp(-t * 60)) * np.exp(-t * k) + filt(rng.standard_normal(len(t)), [1200, 5200], "band") * np.exp(-t * 260) * .5
-def glisse(f0, f1, d, k=7): u = T(d); return np.sin(2 * np.pi * np.cumsum(np.interp(u, [0, d], [f0, f1])) / SR) * np.exp(-u * k) * np.minimum(1, u / .004) * np.minimum(1, (d - u) / .02)
 def frotte(d, f): t = T(d); n = rng.standard_normal(len(t)); return filt(n, [f, f * 3.2], "band") * np.sin(np.pi * t / d) ** 1.4 * (1 + .25 * np.sin(2 * np.pi * 31 * t))          # gobelet qui glisse sur la nappe
 def coin(f=310, d=.24):                                                                       # le canard : anche nasillarde passée dans deux résonances
     t = T(d); u = t / d; h = f * (1.05 - .30 * u + .10 * np.exp(-u * 18)); ph = 2 * np.pi * np.cumsum(h) / SR; x = 2 * ((ph / (2 * np.pi)) % 1) - 1; x = x * (.72 + .28 * np.sign(np.sin(ph / 2))) + .10 * rng.standard_normal(len(t))
@@ -46,9 +44,6 @@ for s in I["sons"]:
     elif y == "coche": pose("motif", t, pince(MINEUR[i], .5, 3400), .15, (i % 3 - 1) * .4, .5); pose(B, t, clic(1500 + 90 * i, .03), .14)
 
 # ---------- musique : contrebasse, claquements de doigts, vibraphone ; do mineur, croches ternaires ----------
-def contre(n, d=.5): t = T(d); f = midi(n) * (1 + .012 * np.exp(-t * 40)); ph = 2 * np.pi * np.cumsum(f) / SR; x = np.sin(ph) + .45 * np.sin(2 * ph) * np.exp(-t * 6) + .20 * np.sin(3 * ph) * np.exp(-t * 11) + .10 * np.sin(5 * ph) * np.exp(-t * 20); return np.tanh(1.5 * x * np.exp(-t * 3.6)) * np.minimum(1, t / .004) * np.minimum(1, (d - t) / .04) + filt(rng.standard_normal(len(t)), [700, 2600], "band") * np.exp(-t * 170) * .10
-def doigts(): t = T(.14); return filt(rng.standard_normal(len(t)), [1500, 3600], "band") * (np.exp(-t * 62) + .5 * np.exp(-np.abs(t - .009) * 420)) * 1.3
-def vibra(n, d=1.1): t = T(d); f = midi(n); return (np.sin(2 * np.pi * f * t) + .28 * np.sin(2 * np.pi * f * 4 * t) * np.exp(-t * 18)) * np.exp(-t * 3.2) * (1 + .22 * np.sin(2 * np.pi * 5.2 * t)) * np.minimum(1, t / .003) * np.minimum(1, (d - t) / .1)
 LIGNE = [36, 39, 41, 42, 43, 46, 43, 39, 36, 34, 32, 34, 31, 35, 38, 41]; ACC = ([60, 63, 67, 70], [60, 63, 67, 70], [56, 60, 63, 67], [59, 62, 65, 68])
 def swing(t0, t1, bpm0, bpm1=None, niveau=lambda t: 1.0, k0=0, melodie=True):
     """niveau : 0 = basse seule, 1 = doigts et balais, 2 = grosse caisse et accords"""

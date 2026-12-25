@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr" class="v">
+<meta charset="utf-8">
+<title>Je vais lire dans vos pensées</title>
+<style>
+@font-face { font-family: Geist; src: url(../assets/geist.woff2); font-weight: 100 900; }
+:root { --prune: #1c0716; --or: #ffb81f; --encre: #1a1033; --sang: #e0193c; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--prune); }
+#stage { position: absolute; inset: 0; overflow: hidden; font-family: Geist; font-weight: 700; letter-spacing: -.045em; line-height: 1; color: #fff; }
+.scene { isolation: isolate; position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+.abs, .layer { position: absolute; left: 0; top: 0; }
+.txt { position: absolute; white-space: nowrap; }
+.w { display: inline-block; white-space: pre; }
+.nuit { background: radial-gradient(900px 1150px at 50% 42%, rgba(74, 8, 44, .50) 0%, rgba(40, 8, 32, .78) 55%, rgba(24, 5, 20, .93) 100%), url(../assets/lapin/decor.jpg) 50% -215px / 1760px auto; }
+.papier { background: #ffc53a; color: var(--encre); }
+.pastille { position: absolute; display: flex; align-items: center; justify-content: center; white-space: nowrap; border-radius: 99px; }
+.num { font-variant-numeric: tabular-nums; }
+.repere { position: absolute; left: 0; top: 0; visibility: hidden; }
+.carte { position: absolute; left: -112px; top: -157px; width: 224px; height: 314px; border-radius: 20px; box-shadow: 0 20px 44px rgba(45, 0, 20, .5); }
+.face { position: absolute; inset: 0; }
+canvas { position: absolute; left: 0; top: 0; }
+</style>
+<div id="stage"></div>
+<script>window.VERTICAL = true; window.TON = { clair: '#ffe39a', vif: '#ffb81f', sombre: '#a85e00' };</script>
+<script src="../assets/lapin/voix.js"></script>
+<script src="../assets/lapin/repere.js"></script>
+<script src="outils.js"></script>
+<script src="explic.js"></script>
+<script src="cartes.js"></script>
+<script src="lapin.js"></script>
+</html>

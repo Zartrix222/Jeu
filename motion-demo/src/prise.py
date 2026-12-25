@@ -1,4 +1,4 @@
-"""Enregistre une prise de voix pour un film. Usage : python prise.py <dossier Qwen3-TTS-12Hz-1.7B-VoiceDesign> memoire|domino|canard prise.wav [graine]
+"""Enregistre une prise de voix pour un film. Usage : python prise.py <dossier Qwen3-TTS-12Hz-1.7B-VoiceDesign> memoire|domino|canard|lapin prise.wav [graine]
 La voix est décrite par un texte : elle n'imite personne. Environ 7 min sur 2 cœurs. Ensuite : python <film>_voix.py prise.wav"""
 import importlib, sys
 import soundfile as sf, torch

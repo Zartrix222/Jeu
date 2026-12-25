@@ -27,3 +27,9 @@ def piece(x, N, duree=1.9, k=3.4):
     """réverbération : petite pièce stéréo"""
     t = T(duree); ir = np.stack([rng.standard_normal(len(t)) * np.exp(-t * k) for _ in range(2)], 1); ir = filt(filt(ir, 4200), 240, "high"); ir /= np.sqrt((ir ** 2).sum(0))
     return np.stack([fftconvolve(x[:, c], ir[:, c])[:N] for c in range(2)], 1)
+# ---------- percussions de bois, contrebasse, vibraphone ----------
+def bois(f, d=.12, k=38): t = T(d); return (np.sin(2 * np.pi * f * t) + .5 * np.sin(2 * np.pi * f * 2.71 * t) * np.exp(-t * 60)) * np.exp(-t * k) + filt(rng.standard_normal(len(t)), [1200, 5200], "band") * np.exp(-t * 260) * .5
+def glisse(f0, f1, d, k=7): u = T(d); return np.sin(2 * np.pi * np.cumsum(np.interp(u, [0, d], [f0, f1])) / SR) * np.exp(-u * k) * np.minimum(1, u / .004) * np.minimum(1, (d - u) / .02)
+def contre(n, d=.5): t = T(d); f = midi(n) * (1 + .012 * np.exp(-t * 40)); ph = 2 * np.pi * np.cumsum(f) / SR; x = np.sin(ph) + .45 * np.sin(2 * ph) * np.exp(-t * 6) + .20 * np.sin(3 * ph) * np.exp(-t * 11) + .10 * np.sin(5 * ph) * np.exp(-t * 20); return np.tanh(1.5 * x * np.exp(-t * 3.6)) * np.minimum(1, t / .004) * np.minimum(1, (d - t) / .04) + filt(rng.standard_normal(len(t)), [700, 2600], "band") * np.exp(-t * 170) * .10
+def doigts(): t = T(.14); return filt(rng.standard_normal(len(t)), [1500, 3600], "band") * (np.exp(-t * 62) + .5 * np.exp(-np.abs(t - .009) * 420)) * 1.3
+def vibra(n, d=1.1): t = T(d); f = midi(n); return (np.sin(2 * np.pi * f * t) + .28 * np.sin(2 * np.pi * f * 4 * t) * np.exp(-t * 18)) * np.exp(-t * 3.2) * (1 + .22 * np.sin(2 * np.pi * 5.2 * t)) * np.minimum(1, t / .003) * np.minimum(1, (d - t) / .1)
