@@ -31,6 +31,10 @@ def ralentis(m, lenteur, sr):
     for i, (x, mots) in enumerate(m):
         if mots[0][1] > .25: c = mots[0][1] - .06; x = x[int(c * sr):].copy(); n = int(.03 * sr); x[:n] *= np.linspace(0, 1, n); m[i] = (x, [[w, u - c, v - c] for w, u, v in mots])
     return m
+def suspend(ligne, k, vide, sr):
+    """Phrase laissée en suspens : coupe au creux le plus faible juste avant le mot k (idéalement un p, un t, un k) et y met un silence."""
+    x, mots = ligne; c = mots[k][1]; h = sr // 200; a, b = int((c - .09) * sr), int((c + .06) * sr); j = min(range(a, b - h, h // 2), key=lambda q: np.sqrt((x[q:q + h] ** 2).mean())) + h // 2; n = int(.012 * sr)
+    g, d = x[:j].copy(), x[j:].copy(); g[-n:] *= np.linspace(1, 0, n); d[:n // 3] *= np.linspace(0, 1, n // 3); t = j / sr; return np.concatenate([g, np.zeros(int(vide * sr)), d]), [[w, u, min(v, t)] if i < k else [w, max(u, t) + vide, v + vide] for i, (w, u, v) in enumerate(mots)]
 def egalise(m): ref = np.median([force(x) for x, _ in m]); return [(x * (ref / force(x)) ** .85, mots) for x, mots in m]      # une prise baisse peu à peu : même force partout
 def place(L, morceaux, silences, sr):
     """Pose chaque phrase après son silence ; renvoie les lignes datées, la piste et l'instant de fin."""

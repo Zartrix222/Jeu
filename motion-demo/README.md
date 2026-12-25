@@ -8,6 +8,7 @@ Films en motion design (60 i/s) entièrement écrits en code : image, voix, musi
 - **« Le premier domino »** : vidéo explicative sur la motivation, horizontale, 1 min 27. Une carte de dix cases se coche au fil de la vidéo ; la dernière reste au spectateur.
 - **« Suivez la balle »** : un bonneteau piégé, vertical, un peu plus d'une minute. Pendant qu'on suit la balle, un canard traverse l'écran et le décor change ; la dernière image rejoint la première.
 - **« Je vais lire dans vos pensées »** : un tour de cartes dont le spectateur est le cobaye, vertical, environ une minute. Le secret est expliqué ; un second tour s'est joué pendant ce temps, et la dernière image rejoint la première.
+- **« Cette vidéo va vous garder jusqu'à la fin »** : quatre procédés qui retiennent le spectateur, chacun essayé sur lui, vertical, environ une minute et demie. Le cinquième est à l'écran depuis la première image : une boîte fermée. La dernière image rejoint la première.
 
 | Fichier | Rôle |
 |---|---|
@@ -31,6 +32,9 @@ Films en motion design (60 i/s) entièrement écrits en code : image, voix, musi
 | `src/lapin.html`, `src/lapin.js`, `src/cartes.js` | « Je vais lire dans vos pensées ». Les cartes sont dessinées en SVG ; le départ du lapin est réglé par `L0`. |
 | `src/lapin3d.py`, `src/lapin_images.py` | Théâtre, avant du chapeau (le lapin passe entre les deux), lapin sous 13 angles et en plein bond (Blender Cycles). |
 | `src/lapin_voix.py`, `src/lapin_audio.py` | Voix et bande-son : valse de magicien, aucun bruit pendant le départ du lapin. |
+| `src/crochet.html`, `src/crochet.js` | « Cette vidéo va vous garder jusqu'à la fin ». La boîte est le seul élément commun à toutes les scènes (`poseBoite`) ; son anneau et les pourcentages affichent l'avancement réel. |
+| `src/crochet3d.py`, `src/crochet_images.py`, `src/crochet_vignettes.js` | Boîte, hameçon, tétine (Blender Cycles), puis rangement dans `assets/crochet/` ; vignettes tirées du film lui-même. |
+| `src/crochet_voix.py`, `src/crochet_audio.py` | Voix et bande-son : le motif de la boîte s'arrête une note trop tôt jusqu'à l'ouverture ; silence complet pendant l'arrêt sur image. |
 | `src/explic.js`, `src/prise.py`, `src/rythme.py`, `src/synthe.py`, `src/blend.py` | Ce que partagent les vidéos à voix horodatée : mise en scène, enregistrement de la voix, silences, instruments, outils 3D. |
 | `src/partition.js`, `src/scroll_audio.py` | Relève les instants des bruitages dans le film, puis fabrique la bande-son. |
 
@@ -46,9 +50,10 @@ pip install numpy scipy soundfile
 ./rendre.sh domino              # « Le premier domino »
 ./rendre.sh canard              # « Suivez la balle », 1080×1920
 ./rendre.sh lapin               # « Je vais lire dans vos pensées », 1080×1920
+./rendre.sh crochet             # « Cette vidéo va vous garder jusqu'à la fin », 1080×1920
 ```
 
-Le rendu de la démo prend environ 6 minutes sur 4 cœurs. Les vidéos produites (`motion-demo.mp4`, `motion-demo-vertical.mp4`, `scroll-vertical.mp4`, `memoire.mp4`, `domino.mp4`, `canard-vertical.mp4`, `lapin-vertical.mp4`) ne sont pas versionnées.
+Le rendu de la démo prend environ 6 minutes sur 4 cœurs. Les vidéos produites (`motion-demo.mp4`, `motion-demo-vertical.mp4`, `scroll-vertical.mp4`, `memoire.mp4`, `domino.mp4`, `canard-vertical.mp4`, `lapin-vertical.mp4`, `crochet-vertical.mp4`) ne sont pas versionnées.
 
 Pour contrôler sans tout rendre, une planche contact à 2 images/s :
 
@@ -118,10 +123,22 @@ python src/lapin3d.py decor build/lapin3d && python src/lapin3d.py devant build/
 python src/lapin3d.py lapin build/lapin3d 0 1 && python src/lapin_images.py build/lapin3d
 ```
 
+Pour « Cette vidéo va vous garder jusqu'à la fin » : mêmes fichiers, préfixe `crochet`.
+
+```bash
+python src/prise.py <dossier du modèle Qwen> crochet prise.wav 4
+python src/crochet_voix.py prise.wav
+python src/crochet3d.py boite build/crochet3d 0 21 && python src/crochet3d.py ouvre build/crochet3d 0 36
+python src/crochet3d.py crochet build/crochet3d 0 13 && python src/crochet3d.py tetine build/crochet3d 0 21
+python src/crochet_images.py build/crochet3d
+```
+
 Sources des chiffres : L. A. Whitehead, *Domino « chain reaction »*, American Journal of Physics, 1983 (un domino en renverse un autre 1,5 fois plus grand ; 5 mm × 1,5²⁸ = 426 m). J. Nunes et X. Drèze, *The Endowed Progress Effect*, Journal of Consumer Research, 2006 (300 cartes, 19 % contre 34 %).
 
 « Suivez la balle » cite D. J. Simons et C. F. Chabris, *Gorillas in our midst*, Perception, 1999 (environ la moitié des observateurs n'ont pas remarqué la personne déguisée en gorille).
 
 Le tour de « Je vais lire dans vos pensées » reprend l'idée de la carte pensée qui disparaît, attribuée à Henry Hardin (*Princess Card Trick*, vers 1905) et imprimée par T. Nelson Downs dans *The Art of Magic*, 1909. La version où toutes les cartes changent est plus récente.
+
+« Cette vidéo va vous garder jusqu'à la fin » s'appuie sur R. A. Abrams et S. E. Christ, *Motion onset captures attention*, Psychological Science, 2003 (un mouvement qui démarre attire l'attention) ; T. Farroni et coll., *Eye contact detection in humans from birth*, PNAS, 2002 (des nouveau-nés de 2 à 5 jours préfèrent un visage au regard direct) ; R. Kivetz et coll., *The Goal-Gradient Hypothesis Resurrected*, Journal of Marketing Research, 2006 (l'effort augmente à l'approche du but) ; G. Loewenstein, *The Psychology of Curiosity*, Psychological Bulletin, 1994 (la curiosité naît d'un manque d'information).
 
 Polices : Bricolage Grotesque, JetBrains Mono et Geist (licence OFL).

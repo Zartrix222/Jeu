@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr" class="v">
+<meta charset="utf-8">
+<title>Cette vidéo va vous garder jusqu’à la fin</title>
+<style>
+@font-face { font-family: Geist; src: url(../assets/geist.woff2); font-weight: 100 900; }
+:root { --nuit: #0c0710; --encre: #160b1c; --clair: #f5f1ee; --deg: linear-gradient(100deg, #ff6f2c, #ff2f6d 52%, #7d3dff); }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--nuit); }
+#stage { position: absolute; inset: 0; overflow: hidden; font-family: Geist; font-weight: 700; letter-spacing: -.045em; line-height: 1; color: #fff; }
+.scene { isolation: isolate; position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+.abs, .layer { position: absolute; left: 0; top: 0; }
+.txt { position: absolute; white-space: nowrap; }
+.w { display: inline-block; white-space: pre; }
+.deg { background: var(--deg); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .12em; margin-bottom: -.12em; }
+.nuit { background: radial-gradient(900px 1000px at 50% 58%, #34153f 0%, #1a0c22 46%, #0c0710 100%); }
+.jour { background: radial-gradient(900px 800px at 12% 12%, #ffe3d3 0%, rgba(255, 227, 211, 0) 70%), radial-gradient(1000px 900px at 96% 88%, #e2d6ff 0%, rgba(226, 214, 255, 0) 70%), #f7f3f1; color: var(--encre); }
+.pastille { position: absolute; display: flex; align-items: center; justify-content: center; white-space: nowrap; border-radius: 99px; letter-spacing: -.03em; }
+.num { font-variant-numeric: tabular-nums; }
+.repere { position: absolute; left: 0; top: 0; visibility: hidden; }
+.carton { position: absolute; border-radius: 48px; overflow: hidden; background: #fff; box-shadow: 0 40px 110px rgba(40, 10, 50, .26); }
+.sombre { background: linear-gradient(160deg, #2a1433, #150a1b); box-shadow: 0 0 0 2px rgba(255, 180, 170, .16), 0 40px 120px rgba(0, 0, 0, .5); color: #fff; }
+canvas { position: absolute; left: 0; top: 0; }
+</style>
+<div id="stage"></div>
+<script>window.VERTICAL = true; window.TON = { clair: '#ff9a62', vif: '#ff3f4f', sombre: '#7a0f3a', blanc: '#fff0e6' };</script>
+<script src="../assets/crochet/voix.js"></script>
+<script src="outils.js"></script>
+<script src="explic.js"></script>
+<script src="crochet.js"></script>
+</html>
