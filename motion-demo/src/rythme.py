@@ -7,6 +7,7 @@ def resserre(L, a, sr, dedans={}, vides={}):
     h = sr // 100; env = np.array([np.sqrt((a[k:k + h] ** 2).mean()) for k in range(0, len(a) - h, h)]); fort = env > np.percentile(env, 95) * 10 ** (-32 / 20); morceaux = []
     for i, l in enumerate(L):
         g, dr = l["t"] - .05, l["t"] + l["dur"] + .14; v = fort[int(g * 100): int(dr * 100)]; ks = np.where(v)[0]; sil = [[g + (x + 1) / 100, g + y / 100] for x, y in zip(ks, ks[1:]) if y - x > 16]
+        if len(ks) and ks[0] > 20: g += ks[0] / 100 - .05                             # silence ou souffle faible pris avec le début de la phrase
         if sil and sil[0][0] - l["t"] < .12: g = sil[0][1] - .05; sil = sil[1:]          # souffle isolé avant la phrase
         maxi = dedans.get(i, .45); voulu, debut = {}, {}
         for (li, k), d in vides.items():

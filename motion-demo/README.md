@@ -106,4 +106,6 @@ python src/canard3d.py objets build/can3d 0 1 && python src/canard_images.py bui
 
 Sources des chiffres : L. A. Whitehead, *Domino « chain reaction »*, American Journal of Physics, 1983 (un domino en renverse un autre 1,5 fois plus grand ; 5 mm × 1,5²⁸ = 426 m). J. Nunes et X. Drèze, *The Endowed Progress Effect*, Journal of Consumer Research, 2006 (300 cartes, 19 % contre 34 %).
 
+« Suivez la balle » cite D. J. Simons et C. F. Chabris, *Gorillas in our midst*, Perception, 1999 (environ la moitié des observateurs n'ont pas remarqué la personne déguisée en gorille).
+
 Polices : Bricolage Grotesque, JetBrains Mono et Geist (licence OFL).
