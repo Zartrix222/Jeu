@@ -7,6 +7,10 @@ sv.SCRIPT = ["Retenez ces trois mots.", "Citron. Clé. Nuage.", "Dans cinquante 
              "Un. L'image.", "Un citron, avec une clé, ouvre un nuage.", "C'est absurde. Donc ça reste.", "Deux. Les paquets.", "Dix chiffres d'un coup, c'est trop. Deux par deux, ça passe.",
              "Trois. Les rappels.", "Demain. Dans trois jours. Dans une semaine.", "À chaque fois, la courbe remonte.", "Quatre. Le test.", "Relire, ça rassure. Chercher, ça muscle.",
              "Alors. Ces trois mots ?", "Citron. Clé. Nuage.", "Vous les aviez ? C'est l'image qui a travaillé.", "Envoyez cette vidéo à quelqu'un qui oublie tout.", "Et demain, redemandez-lui."]
+# une idée = une prise à part, avec sa consigne de jeu (première phrase, dernière phrase, intention)
+GROUPES = [(0, 2, "elle lance un défi, complice, et détache bien les trois mots"), (3, 4, "taquine, un petit sourire en coin"), (5, 7, "elle raconte un fait étonnant, vivante, un peu grave"), (8, 11, "enjouée, elle s'amuse et partage une astuce"),
+           (12, 13, "vive et claire, elle montre quelque chose de simple"), (14, 16, "posée, rassurante, elle explique"), (17, 18, "affirmée et complice"), (19, 21, "suspense, puis chaleureuse et contente"), (22, 23, "chaleureuse et malicieuse")]
+IDEES = [g[0] for g in GROUPES]
 sv.AVANT = [.35] + [.5] * 23                     # premier découpage, refait par rythme()
 # silence avant chaque phrase, puis part du temps à ajouter pour que la question tombe exactement 50 s après l'annonce :
 # il va là où l'image a besoin d'être regardée (citron qui arrive, porte qui s'ouvre, dix chiffres, courbes)
