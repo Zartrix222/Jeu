@@ -14,7 +14,7 @@ IDEES = [g[0] for g in GROUPES]
 sv.AVANT = [.35] + [.5] * 23                     # premier découpage, refait par rythme()
 # silence avant chaque phrase, puis part du temps à ajouter pour que la question tombe exactement 50 s après l'annonce :
 # il va là où l'image a besoin d'être regardée (citron qui arrive, porte qui s'ouvre, dix chiffres, courbes)
-BASE = [.30, .45, .5, .45, .45, .45, .42, .45, .45, .45, 1.35, .8, .5, .5, .45, .42, .42, .5, .42, .6, 2.9, .55, .55, 1.4]
+BASE = [.30, .45, .5, .45, .45, .45, .42, .45, .45, .45, 1.35, .8, .5, .5, .45, .42, .42, .5, .42, .6, 2.9, .55, .55, 1.2]
 PART = [0, 0, 0, .3, .8, .8, .6, 1, .7, 1, .3, 1, 1, 1.2, .8, .7, .8, 1, .8, 1.2, 0, 0, 0, 0]
 DEDANS = {1: .52, 7: .55, 11: .55, 13: .62, 15: .55, 20: .62}; ATTENTE = 50.0; AVANCE = .95                          # silences internes les plus longs admis (.45 ailleurs)
 sv.INDICE = "Retenez ces trois mots. Citron. Clé. Nuage. L'image. Les paquets. Les rappels. Le test."

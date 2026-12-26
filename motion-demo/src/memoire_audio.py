@@ -74,7 +74,7 @@ nappe(X["reponse"], X["travail"] - X["reponse"], [40, 52, 59, 64, 68, 71], .75, 
 nappe(X["demain"], DUR - X["demain"] - .4, [45, 57, 61, 64, 71], .75, 1300, .4, 1.0)
 
 # ---------- mixage ----------
-v, sr = sf.read(f"{A}/voix.wav"); assert sr == SR; v = traite_voix(v, N); voix = np.stack([v, v], 1); bus["reverb"] += voix * .03
+v, sr = sf.read(f"{A}/voix.wav"); assert sr == SR; v = traite_voix(filt(v, 85, "high", o=4), N); voix = np.stack([v, v], 1); bus["reverb"] += voix * .03
 rev = piece(bus["reverb"], N, 1.6, 4.2); env = filt(np.abs(v), 5, o=1); duck = (1 - .58 * np.clip(env / .07, 0, 1))[:, None]
 fond = bus["musique"] * .92 * duck + (bus["bruit"] * .72 + bus["motif"] * .85) * (.42 + .58 * duck) + rev * .42 * (.35 + .65 * duck); mix = fond + voix
 mix[-int(.5 * SR):] *= np.linspace(1, 0, int(.5 * SR))[:, None] ** 1.4; mix = np.tanh(mix * 1.12) * .9; sf.write(sys.argv[2], mix, SR, subtype="PCM_24")

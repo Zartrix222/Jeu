@@ -47,8 +47,8 @@ def caler(prise, accroche=None, dossier="scroll"):
         p0 = t[ks[0] - 1][1] if ks[0] else 0; n1 = t[ks[-1] + 1][0] if ks[-1] + 1 < len(t) else len(a) / sr
         milieu = lambda u, v: (int(u * sr) + int(np.argmin(env[int(u * sr): max(int(u * sr) + 1, int(v * sr))]))) / sr     # coupe au plus calme
         c0 = milieu(max(0, p0 - .05), d0 + .06) if i else 0; c1 = milieu(d1 - .06, n1 + .05) if i < len(SCRIPT) - 1 else len(a) / sr
-        if exact: c0, c1 = exact[i]; seuil = .014 * np.percentile(env, 98); t.__setitem__(slice(ks[0], ks[-1] + 1), [[min(max(x, c0), c1 - .1), min(max(y, c0 + .1), c1)] for x, y in t[ks[0]: ks[-1] + 1]])
-        seg = a[int(c0 * sr): int(c1 * sr)]; fort = np.where(env[int(c0 * sr): int(c1 * sr)] > seuil)[0]
+        if exact: c0, c1 = exact[i]; t.__setitem__(slice(ks[0], ks[-1] + 1), [[min(max(x, c0), c1 - .1), min(max(y, c0 + .1), c1)] for x, y in t[ks[0]: ks[-1] + 1]])
+        seg = a[int(c0 * sr): int(c1 * sr)]; e = env[int(c0 * sr): int(c1 * sr)]; fort = np.where(e > seuil)[0]; fort[-1] = np.where(e > seuil * (.4 if exact else 1))[0][-1]      # limites connues : on garde les fins de mots les plus douces
         s0 = max(0, fort[0] - int(.05 * sr)); s1 = min(len(seg), fort[-1] + int(.16 * sr)); seg = seg[s0:s1].copy(); n = int(.03 * sr); seg[:n] *= np.linspace(0, 1, n); seg[-2 * n:] *= np.linspace(1, 0, 2 * n)
         temps += AVANT[i]; base = c0 + s0 / sr
         lignes.append(dict(texte=SCRIPT[i], t=round(temps + .05, 3), dur=round(len(seg) / sr - .19, 3), mots=[[voulu[k][1], round(max(temps + .05, temps + t[k][0] - base), 3), round(temps + t[k][1] - base, 3)] for k in ks]))

@@ -1,5 +1,5 @@
 """Monte une prise à partir de plusieurs, phrase par phrase, comme en studio.
-Usage : python montage_voix.py <film> sortie.wav prise1.wav prise2.wav ...   (ACCENT=<dossier wav2vec2 français> pour juger la prononciation)
+Usage : python montage_voix.py <film> sortie.wav prise1.wav prise2.wav ...   (ACCENT=<dossier wav2vec2 français> pour juger la prononciation ; SANS=15:6 écarte la phrase 15 de la prise 6)
 Une phrase est notée sur sa prononciation, sa mélodie, son débit et sa hauteur par rapport aux autres prises ; changer de prise au milieu d'une idée coûte des points."""
 import importlib, json, os, pickle, re, sys
 import numpy as np, soundfile as sf, librosa
@@ -45,18 +45,22 @@ if __name__ == "__main__":
             for i, l in enumerate(L):
                 if l: x = a[l[0]:l[1]]; m[i] = mesure(x, sr) | dict(zip(("son", "pire", "ou"), w[1](x, sr, sv.SCRIPT[i]))) | dict(mots=l[2] == [sv.nu(q) for q in sv.SCRIPT[i].split() if sv.nu(q)], dit=" ".join(l[2]))
             pickle.dump((L, r, m), open(memo, "wb"))
-        L, r, m = pickle.load(open(memo, "rb")); a, sr = sv.lire(p); R.append((a, sr, L, r)); M.append(m); print(f"{os.path.basename(p)} : {len(a) / sr:.1f} s, mots justes {100 * r:.0f} %", flush=True)
+        L, r, m = pickle.load(open(memo, "rb")); a, sr = sv.lire(p); R.append((a, sr, L, r)); c = int(.012 * sr); niveau = lambda x: float(np.sqrt(np.mean(x ** 2) + 1e-12))
+        for i, l in enumerate(L):                        # coupe : niveau du son là où la phrase est coupée (dB sous sa force) ; près de 0, on coupe en pleine voix
+            if l: x = a[l[0]:l[1]]; m[i]["coupe"] = 20 * np.log10(max(niveau(x[:c]), niveau(x[-c:])) / niveau(x))
+        M.append(m); print(f"{os.path.basename(p)} : {len(a) / sr:.1f} s, mots justes {100 * r:.0f} %", flush=True)
+    son = lambda q: re.sub(r"\b[cs]a\b", "sa", q); memes = lambda dit, t: son(dit) == son(" ".join(sv.nu(q) for q in t.split() if sv.nu(q)))      # « ça » et « sa » : même son
     base = np.nanmedian([m["haut"] for l in M for m in l if m]); N = np.full((len(P), n), -99.0)
     for i in range(n):
         d = np.median([l[i]["duree"] for l in M if l[i]]); car = len(sv.SCRIPT[i])
         for j in range(len(P)):
             m = M[j][i]
             if not m: continue
-            debit = car / max(m["duree"], .2); N[j, i] = .16 * min(m["etendue"], 13) + 4 * max(m["son"], -.6) + .25 * max(m["pire"], -6) - 2.2 * abs(np.log(m["duree"] / d)) - .24 * max(0, debit - 17) - .16 * max(0, abs((m["haut"] if m["haut"] == m["haut"] else base) - base) - 2.5) - (0 if m["mots"] else 1.2)
+            debit = car / max(m["duree"], .2); N[j, i] = .16 * min(m["etendue"], 13) + 4 * max(m["son"], -.6) + .25 * max(m["pire"], -6) - 2.2 * abs(np.log(m["duree"] / d)) - .24 * max(0, debit - 17) - .34 * max(0, abs((m["haut"] if m["haut"] == m["haut"] else base) - base) - 2.5) - (0 if memes(m["dit"], sv.SCRIPT[i]) else 1.2) - .12 * max(0, m["coupe"] + 24) - 99 * (f"{i}:{os.path.basename(P[j])[6:-4]}" in os.environ.get("SANS", "").split(","))
     if os.environ.get("DETAIL"):
         for i in map(int, os.environ["DETAIL"].split(",")):
             print(f"\n{i} {sv.SCRIPT[i]}")
-            for j in range(len(P)): m = M[j][i]; print(f"   {os.path.basename(P[j])[6:-4]:>3s}", "absente" if not m else f"note {N[j, i]:5.2f}  {m['duree']:.1f} s  son {m['son']:6.3f}  pire {m['pire']:6.2f} {m['ou']:14s} étendue {m['etendue']:4.1f}  hauteur {m['haut'] - base:+.1f}  entendu : {m['dit']}")
+            for j in range(len(P)): m = M[j][i]; print(f"   {os.path.basename(P[j])[6:-4]:>3s}", "absente" if not m else f"note {N[j, i]:5.2f}  {m['duree']:.1f} s  son {m['son']:6.3f}  pire {m['pire']:6.2f} {m['ou']:14s} étendue {m['etendue']:4.1f}  hauteur {m['haut'] - base:+.1f}  coupe {m['coupe']:.0f} dB  entendu : {m['dit']}")
     lien = getattr(film, "IDEES", [i for i in range(n) if len(sv.SCRIPT[i]) < 18]); cout = [0 if i in lien else .55 for i in range(n)]       # changer de prise est gratuit au début d'une idée
     S, D = N[:, 0].copy(), []
     for i in range(1, n): g = S[:, None] - cout[i] * (1 - np.eye(len(P))); D.append(g.argmax(0)); S = g.max(0) + N[:, i]
@@ -65,6 +69,6 @@ if __name__ == "__main__":
     ch = ch[::-1]; sr = R[0][1]; out = []; force = lambda x: np.sqrt(np.mean(x[np.abs(x) > .08 * np.percentile(np.abs(x), 99.5)] ** 2)); ref = np.median([force(R[j][0][R[j][2][i][0]:R[j][2][i][1]]) for i, j in enumerate(ch)])
     for i, j in enumerate(ch):
         a, _, L, _ = R[j]; x = a[L[i][0]:L[i][1]].copy(); x *= (ref / force(x)) ** .7; k = int(.015 * sr); x[:k] *= np.linspace(0, 1, k); x[-k:] *= np.linspace(1, 0, k); out += [x, np.zeros(int(.45 * sr))]; m = M[j][i]
-        print(f"{i:2d} prise {os.path.basename(P[j])[6:-4]:>3s}  {m['duree']:4.1f} s {len(sv.SCRIPT[i]) / m['duree']:4.1f} car/s  étendue {m['etendue']:4.1f}  hauteur {m['haut'] - base:+4.1f}  son {m['son']:6.3f} pire {m['pire']:5.2f}{'' if m['mots'] else '  (mots à vérifier)'}  {sv.SCRIPT[i][:44]}")
+        print(f"{i:2d} prise {os.path.basename(P[j])[6:-4]:>3s}  {m['duree']:4.1f} s {len(sv.SCRIPT[i]) / m['duree']:4.1f} car/s  étendue {m['etendue']:4.1f}  hauteur {m['haut'] - base:+4.1f}  coupe {m['coupe']:4.0f}  son {m['son']:6.3f} pire {m['pire']:5.2f}{'' if memes(m['dit'], sv.SCRIPT[i]) else '  (mots à vérifier)'}  {sv.SCRIPT[i][:44]}")
     k = np.cumsum([0] + [len(q) for q in out]) / sr; json.dump([[k[2 * i], k[2 * i + 1]] for i in range(n)], open(sys.argv[2][:-4] + ".json", "w"))      # limites exactes de chaque phrase, relues par scroll_voix.caler
     x = np.concatenate(out); sf.write(sys.argv[2], x / np.abs(x).max() * .9, sr); print(f"{sys.argv[2]} : {len(x) / sr:.1f} s, prises utilisées {sorted(set(os.path.basename(P[j]) for j in ch))}")
