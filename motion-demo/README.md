@@ -35,6 +35,7 @@ Films en motion design (60 i/s) entièrement écrits en code : image, voix, musi
 | `src/crochet.html`, `src/crochet.js` | « Cette vidéo va vous garder jusqu'à la fin ». La boîte est le seul élément commun à toutes les scènes (`poseBoite`) ; son anneau et les pourcentages affichent l'avancement réel. |
 | `src/crochet3d.py`, `src/crochet_images.py`, `src/crochet_vignettes.js` | Boîte, hameçon, tétine (Blender Cycles), puis rangement dans `assets/crochet/` ; vignettes tirées du film lui-même. |
 | `src/crochet_voix.py`, `src/crochet_audio.py` | Voix et bande-son : le motif de la boîte s'arrête une note trop tôt jusqu'à l'ouverture ; silence complet pendant l'arrêt sur image. |
+| `src/prise_vox.py`, `src/montage_voix.py` | Voix plus vivante (VoxCPM2) : plusieurs prises dirigées, puis montage de la meilleure version de chaque phrase. Sert à « Citron. Clé. Nuage. ». |
 | `src/explic.js`, `src/prise.py`, `src/rythme.py`, `src/synthe.py`, `src/blend.py` | Ce que partagent les vidéos à voix horodatée : mise en scène, enregistrement de la voix, silences, instruments, outils 3D. |
 | `src/partition.js`, `src/scroll_audio.py` | Relève les instants des bruitages dans le film, puis fabrique la bande-son. |
 
@@ -88,9 +89,13 @@ python src/scroll_voix.py prise.wav accroche.wav                    # --noter a.
 
 Pour « Citron. Clé. Nuage. », même principe : `SCRIPT` et les silences sont dans `memoire_voix.py`, qui écrit aussi `chrono.json`, le minutage de la scène 3D. Si la voix change, refaire la scène :
 
+La voix vient de VoxCPM2 (48 kHz) et non plus de Qwen3-TTS. C'est une voix inventée, décrite par un texte ; `assets/voix/reference.wav` en garde le timbre, à réutiliser pour un autre film. Le texte est dit idée par idée, chacune avec sa consigne de jeu (`GROUPES`), en plusieurs prises. `montage_voix.py` note chaque phrase de chaque prise (prononciation, mélodie, débit) et garde la meilleure.
+
 ```bash
-python src/prise.py <dossier du modèle Qwen> memoire prise.wav
-python src/memoire_voix.py prise.wav
+pip install voxcpm faster-whisper librosa torchaudio
+python src/prise_vox.py film <dossier VoxCPM2> memoire assets/voix/reference.wav prises 1 2 3 4 5 6      # environ 4 minutes par prise
+ACCENT=<dossier wav2vec2 français> python src/montage_voix.py memoire montee.wav prises/prise_*.wav      # montee.json : limites exactes des phrases
+python src/memoire_voix.py montee.wav
 for k in 0 1 2 3; do python src/objets.py scene build/s $k 4 1 10 assets/memoire/chrono.json & done; wait   # environ 15 minutes
 python src/objets.py assemble build/s assets/memoire/scene.mp4
 ```

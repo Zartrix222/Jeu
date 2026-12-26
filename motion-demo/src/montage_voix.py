@@ -8,12 +8,17 @@ film = importlib.import_module(sys.argv[1] + "_voix"); import scroll_voix as sv
 def phrases(p, w):
     """découpe une prise : une phrase = (son, début, fin) ; None si des mots manquent"""
     a, sr = sv.lire(p); d = sv.mots_dits(w, a, sr); voulu, t, r = sv.aligner(d); env = np.sqrt(np.convolve(a ** 2, np.ones(int(.02 * sr)) / int(.02 * sr), "same")); L = []
+    bornes, t0 = {}, 0                                   # chaque idée est un fichier à part (prise_vox.py) : ses limites sont connues, rien à deviner
+    for g0, g1, _ in getattr(film, "GROUPES", []):
+        f = p.replace("prise_", "idee_")[:-4] + f"_{g0:02d}.wav"
+        if os.path.exists(f): k = len(np.trim_zeros(sf.read(f)[0])); bornes[g0] = (t0, None); bornes[g1] = (bornes.get(g1, (None,))[0], t0 + k); t0 += k + int(.6 * sr)
     for i in range(len(sv.SCRIPT)):
         ks = [k for k, (l, _) in enumerate(voulu) if l == i]
         if any(t[k] is None for k in ks): L.append(None); continue
         d0, d1 = t[ks[0]][0], t[ks[-1]][1]; p0 = next((t[k][1] for k in range(ks[0] - 1, -1, -1) if t[k]), 0); n1 = next((t[k][0] for k in range(ks[-1] + 1, len(t)) if t[k]), len(a) / sr)
         calme = lambda u, v: int(u * sr) + int(np.argmin(env[int(u * sr): max(int(u * sr) + 1, int(v * sr))]))
         L.append((calme(max(0, p0 - .05), d0 + .06) if i else 0, calme(d1 - .06, n1 + .05) if i < len(sv.SCRIPT) - 1 else len(a), [sv.nu(x[0]) for x in d if d0 - .01 <= x[1] < d1 - .02]))
+        g, h = bornes.get(i, (None, None)); L[-1] = (L[-1][0] if g is None else g, L[-1][1] if h is None else h, L[-1][2])
     return a, sr, L, r
 def mesure(x, sr):
     y = resample_poly(x, 16000, sr); y = y / (np.abs(y).max() + 1e-9) * .7; f, _, _ = librosa.pyin(y, fmin=80, fmax=480, sr=16000, frame_length=1024, hop_length=160); v = f[~np.isnan(f)]
@@ -61,4 +66,5 @@ if __name__ == "__main__":
     for i, j in enumerate(ch):
         a, _, L, _ = R[j]; x = a[L[i][0]:L[i][1]].copy(); x *= (ref / force(x)) ** .7; k = int(.015 * sr); x[:k] *= np.linspace(0, 1, k); x[-k:] *= np.linspace(1, 0, k); out += [x, np.zeros(int(.45 * sr))]; m = M[j][i]
         print(f"{i:2d} prise {os.path.basename(P[j])[6:-4]:>3s}  {m['duree']:4.1f} s {len(sv.SCRIPT[i]) / m['duree']:4.1f} car/s  étendue {m['etendue']:4.1f}  hauteur {m['haut'] - base:+4.1f}  son {m['son']:6.3f} pire {m['pire']:5.2f}{'' if m['mots'] else '  (mots à vérifier)'}  {sv.SCRIPT[i][:44]}")
+    k = np.cumsum([0] + [len(q) for q in out]) / sr; json.dump([[k[2 * i], k[2 * i + 1]] for i in range(n)], open(sys.argv[2][:-4] + ".json", "w"))      # limites exactes de chaque phrase, relues par scroll_voix.caler
     x = np.concatenate(out); sf.write(sys.argv[2], x / np.abs(x).max() * .9, sr); print(f"{sys.argv[2]} : {len(x) / sr:.1f} s, prises utilisées {sorted(set(os.path.basename(P[j]) for j in ch))}")

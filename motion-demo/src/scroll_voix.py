@@ -41,12 +41,13 @@ def noter(prises):
 def caler(prise, accroche=None, dossier="scroll"):
     m = modele(); a, sr = lire(prise); d = mots_dits(m, a, sr); voulu, t, r = aligner(d); assert None not in t, [w for w, x in zip(voulu, t) if x is None]
     env = np.sqrt(np.convolve(a ** 2, np.ones(int(.02 * sr)) / int(.02 * sr), "same")); seuil = .035 * np.percentile(env, 98)
-    SR = 48000; piste, lignes, temps = [], [], 0.0
+    SR = 48000; piste, lignes, temps = [], [], 0.0; exact = prise[:-4] + ".json"; exact = json.load(open(exact)) if os.path.exists(exact) else None      # limites écrites par montage_voix.py
     for i in range(len(SCRIPT)):
         ks = [k for k, (l, _) in enumerate(voulu) if l == i]; d0, d1 = t[ks[0]][0], t[ks[-1]][1]
         p0 = t[ks[0] - 1][1] if ks[0] else 0; n1 = t[ks[-1] + 1][0] if ks[-1] + 1 < len(t) else len(a) / sr
         milieu = lambda u, v: (int(u * sr) + int(np.argmin(env[int(u * sr): max(int(u * sr) + 1, int(v * sr))]))) / sr     # coupe au plus calme
         c0 = milieu(max(0, p0 - .05), d0 + .06) if i else 0; c1 = milieu(d1 - .06, n1 + .05) if i < len(SCRIPT) - 1 else len(a) / sr
+        if exact: c0, c1 = exact[i]; seuil = .014 * np.percentile(env, 98); t.__setitem__(slice(ks[0], ks[-1] + 1), [[min(max(x, c0), c1 - .1), min(max(y, c0 + .1), c1)] for x, y in t[ks[0]: ks[-1] + 1]])
         seg = a[int(c0 * sr): int(c1 * sr)]; fort = np.where(env[int(c0 * sr): int(c1 * sr)] > seuil)[0]
         s0 = max(0, fort[0] - int(.05 * sr)); s1 = min(len(seg), fort[-1] + int(.16 * sr)); seg = seg[s0:s1].copy(); n = int(.03 * sr); seg[:n] *= np.linspace(0, 1, n); seg[-2 * n:] *= np.linspace(1, 0, 2 * n)
         temps += AVANT[i]; base = c0 + s0 / sr
