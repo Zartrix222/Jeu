@@ -5,7 +5,6 @@ La prise vient de Qwen3-TTS VoiceDesign (Apache 2.0) : voix décrite par un text
 import difflib, json, os, re, sys, unicodedata
 import numpy as np, soundfile as sf
 from scipy.signal import resample_poly
-from faster_whisper import WhisperModel
 SCRIPT = ["Pourquoi tu scrolles encore ?", "Tu voulais juste regarder l'heure.", "Et puis, une notification.", "Une vidéo. Puis une autre. Et encore une autre.",
           "Ton pouce bouge tout seul.", "C'est un peu comme une machine à sous : tu ne sais jamais ce qui vient après.", "Alors tu restes. Au cas où.",
           "Pendant ce temps, dehors, le soleil s'est couché.", "Ce n'est pas de ta faute. C'est fait pour ça.", "Mais là, tout de suite, tu peux t'arrêter.", "Pose-le.", "Respire.", "Juste une minute."]
@@ -30,7 +29,7 @@ def aligner(dits):
         if op == "equal" or op == "replace":
             for k in range(a0, a1): j = b0 + min(b1 - b0 - 1, (k - a0) * (b1 - b0) // (a1 - a0)); t[k] = [dits[j][1], dits[j][2]]
     return voulu, t, difflib.SequenceMatcher(None, A, B, autojunk=False).ratio()
-def modele(): return WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=2)
+def modele(): from faster_whisper import WhisperModel; return WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=2)
 def noter(prises):
         global INDICE; INDICE = None; m = modele(); import librosa; from speechmos import dnsmos
         for p in prises:
