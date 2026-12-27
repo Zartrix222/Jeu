@@ -12,6 +12,7 @@ Films en motion design (60 i/s) entièrement écrits en code : image, voix, musi
 - **« Ne pensez pas à un ours blanc »** : pourquoi une pensée revient dès qu'on essaie de la chasser, vertical, un peu plus d'une minute. Trente secondes au chronomètre, un ours caché dans chaque scène et un compteur qui les additionne ; puis une voiture rouge prend sa place. La dernière image rejoint la première.
 - **« Vous allez abandonner cette vidéo »** : pourquoi la motivation s'effondre au milieu, horizontal, environ une minute et demie. L'abandon est annoncé pour dans quarante secondes ; ces quarante secondes finissent au milieu exact de la vidéo. La barre du bas a la forme d'une vallée et montre la vraie position de lecture.
 - **« On est demain ! »** : engueulade pour ceux qui remettent tout à demain, horizontal et vertical, environ une minute et quart. Un réveil furieux, dont les aiguilles sont les sourcils, démonte les excuses une par une. Il donne « une minute » : le compte à rebours affiché dure exactement 60 secondes, puis il met le spectateur dehors.
+- **« Décolle ! »** : motivation criée, vertical, environ une minute, en vraie 3D (WebGL). Une fusée brûle les trois quarts de son carburant rien que pour le départ ; un bonhomme orange, lui, recompte « trois, deux, un… » et trouve chaque fois une excuse pour ne pas appuyer. La fin (flammes) enchaîne sur la première image (allumage).
 
 | Fichier | Rôle |
 |---|---|
@@ -47,6 +48,9 @@ Films en motion design (60 i/s) entièrement écrits en code : image, voix, musi
 | `src/demain.html`, `src/demain.js`, `src/reveil.js` | « On est demain ! ». Un seul personnage traverse tout le film : `va()` pose ses étapes, `reveil.js` le dessine (corps en 3D, visage, bras souples). La fonction `L(horizontal, vertical)` donne la mise en page des deux formats. |
 | `src/demain3d.py`, `src/demain_images.py` | Réveil sous 21 angles, jaune et rouge, gants, lit, abribus, bus, rideau (Blender Cycles), puis rangement dans `assets/demain/`. |
 | `src/demain_voix.py`, `src/demain_bouche.py`, `src/demain_audio.py` | Voix (choix des prises, « Trois » 60 s après « une minute »), lèvres (lettre par lettre), bande-son qui monte d'un demi-ton à chaque excuse et s'arrête pour la phrase calme. |
+| `src/decolle.html`, `src/decolle.js` | « Décolle ! ». Un décor 3D par plan ; `cam()` pose les étapes de la caméra, `PLANS` enchaîne les plans, tout est calé sur les mots de `voix.js`. |
+| `src/neon.js`, `src/fusee.js`, `src/lib/three.js` | Petit moteur 3D des films « néon » : flou de mouvement et profondeur de champ (6 à 30 sous-images additionnées), halo, textes nets, bonhomme articulé, sol quadrillé ; fusée réaliste ou en néon, flammes, fumée, salle bleue. `three.js` (licence MIT) est regroupé en un seul fichier. |
+| `src/decolle_voix.py`, `src/decolle_audio.py` | Voix (choix des prises, silences) et bande-son (moteur de fusée, bips, musique). |
 | `src/alignement.py` | Instant exact de chaque lettre dans un enregistrement (alignement forcé). |
 | `src/prise_vox.py`, `src/montage_voix.py` | Voix plus vivante (VoxCPM2) : plusieurs prises dirigées, puis montage de la meilleure version de chaque phrase. Sert à « Citron. Clé. Nuage. », à « Ne pensez pas à un ours blanc » et à « Vous allez abandonner cette vidéo ». |
 | `src/explic.js`, `src/prise.py`, `src/rythme.py`, `src/synthe.py`, `src/blend.py` | Ce que partagent les vidéos à voix horodatée : mise en scène, enregistrement de la voix, silences, instruments, outils 3D. |
@@ -69,9 +73,10 @@ pip install numpy scipy soundfile
 ./rendre.sh milieu              # « Vous allez abandonner cette vidéo », 1920×1080
 ./rendre.sh demain              # « On est demain ! », 1920×1080
 ./rendre.sh demain vertical     # la même, 1080×1920
+./rendre.sh decolle             # « Décolle ! », 1080×1920
 ```
 
-Le rendu de la démo prend environ 6 minutes sur 4 cœurs. Les vidéos produites (`motion-demo.mp4`, `motion-demo-vertical.mp4`, `scroll-vertical.mp4`, `memoire.mp4`, `domino.mp4`, `canard-vertical.mp4`, `lapin-vertical.mp4`, `crochet-vertical.mp4`, `ours-vertical.mp4`, `milieu.mp4`, `demain.mp4`, `demain-vertical.mp4`) ne sont pas versionnées.
+Le rendu de la démo prend environ 6 minutes sur 4 cœurs. Les vidéos produites (`motion-demo.mp4`, `motion-demo-vertical.mp4`, `scroll-vertical.mp4`, `memoire.mp4`, `domino.mp4`, `canard-vertical.mp4`, `lapin-vertical.mp4`, `crochet-vertical.mp4`, `ours-vertical.mp4`, `milieu.mp4`, `demain.mp4`, `demain-vertical.mp4`, `decolle-vertical.mp4`) ne sont pas versionnées.
 
 Pour contrôler sans tout rendre, une planche contact à 2 images/s :
 
@@ -184,6 +189,13 @@ python src/demain_bouche.py <dossier wav2vec2 français>
 cd src && python demain3d.py ../build/demain3d 0 1 && python demain_images.py ../build/demain3d
 ```
 
+Pour « Décolle ! » : préfixe `decolle`, mêmes étapes, même voix en colère ; `decolle_voix.py` découpe les prises (`CHOIX`) et règle les silences. Les images viennent du navigateur (WebGL), sans Blender. `src/lib/three.js` se refait avec `npx esbuild` (format `iife`, nom global `THREE`) à partir de `three` et de ses modules `LineSegments2`, `LineSegmentsGeometry`, `LineMaterial`, `RoundedBoxGeometry` et `mergeGeometries`.
+
+```bash
+python src/prise_vox.py film <dossier VoxCPM2> decolle assets/voix/colere.wav prises 1 2 3 4 5
+ACCENT=<dossier wav2vec2 français> python src/decolle_voix.py prises
+```
+
 Sources des chiffres : L. A. Whitehead, *Domino « chain reaction »*, American Journal of Physics, 1983 (un domino en renverse un autre 1,5 fois plus grand ; 5 mm × 1,5²⁸ = 426 m). J. Nunes et X. Drèze, *The Endowed Progress Effect*, Journal of Consumer Research, 2006 (300 cartes, 19 % contre 34 %).
 
 « Suivez la balle » cite D. J. Simons et C. F. Chabris, *Gorillas in our midst*, Perception, 1999 (environ la moitié des observateurs n'ont pas remarqué la personne déguisée en gorille).
@@ -199,3 +211,5 @@ Le tour de « Je vais lire dans vos pensées » reprend l'idée de la carte pens
 Polices : Bricolage Grotesque, JetBrains Mono et Geist (licence OFL).
 
 « On est demain ! » reprend deux idées : agir d'abord, l'envie suit souvent (principe de l'activation comportementale, étudiée surtout chez des personnes dépressives : [université du Michigan](https://medicine.umich.edu/sites/default/files/content/downloads/Behavioral-Activation-for-Depression.pdf)) ; et on imagine volontiers son « moi de demain » comme quelqu'un d'autre ([UCLA](https://newsroom.ucla.edu/stories/the-stranger-within-connecting-with-our-future-selves)). Les « quatre heures de téléphone » et l'heure affichée sont des exemples, pas des statistiques.
+
+« Décolle ! » : le premier étage de la Saturn V emportait 2 077 t des 2 627 t d'ergols de la fusée ([S-IC](https://en.wikipedia.org/wiki/S-IC), [masses au sol, NASA](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_18-19_Ground_Ignition_Weights.htm)), soit environ 79 %, brûlés en 168 secondes ([Saturn V](https://en.wikipedia.org/wiki/Saturn_V)) : « les trois quarts en moins de trois minutes ». Vingt minutes par jour pendant un an font 121,7 heures, arrondies à 120.

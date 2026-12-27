@@ -3,6 +3,7 @@ Usage : IDEES=… python prise_vox.py film <VoxCPM2> demain ../assets/voix/coler
         ACCENT=<dossier wav2vec2 français> python demain_voix.py <prises>"""
 import json, os, sys
 import numpy as np, soundfile as sf, rythme as ry, scroll_voix as sv
+from alignement import monte, precise
 sv.SCRIPT = ["Toi. Oui, toi !", "T'as dit : je commence demain !", "On est demain !", "Je te donne une minute. Après, je te vire de cette vidéo !",
              "La fatigue ? T'as scrollé jusqu'à deux heures du matin !", "T'as pas le temps ? Quatre heures de téléphone, hier ! Quatre heures !",
              "Tu commences lundi ? Lequel ? Y en a cinquante-deux par an !", "Et t'attends quoi ? La motivation ? Elle passera pas te chercher !", "Elle arrive pas avant. Elle arrive pendant !",
@@ -25,18 +26,6 @@ VIDES = {(0, 1): .35, (3, 5): .45, (4, 2): .45, (5, 4): .40, (5, 9): .55, (6, 3)
 SUSPEND = {(11, 4): .28, (11, 2): .28, (17, 1): .24}         # phrases enchaînées : petit silence ajouté à l'endroit le plus faible (dernier mot d'abord)
 LENTEUR, DEDANS = {}, {i: .30 for i in range(18)}
 CHOIX = {0: 2, 3: 4, 4: 2, 6: 8, 7: 7, 9: 4, 10: 4, 11: 2, 13: 6, 16: 4}                       # la meilleure prise de chaque idée : mots justes d'abord, colère ensuite
-def monte(prises, sortie):                                # découpe les prises choisies au plus calme entre deux phrases, à force égale
-    from alignement import Aligneur; al = Aligneur(os.environ["ACCENT"]); tout, bornes, t = [], [], 0
-    for g0, g1, _ in GROUPES:
-        x, sr = sf.read(f"{prises}/idee_{CHOIX[g0]}_{g0:02d}.wav"); M = [(i, m) for i in range(g0, g1 + 1) for m in sv.SCRIPT[i].split() if sv.nu(m)]; r = al.mots(x, sr, [m for _, m in M]); h = int(.02 * sr); env = np.sqrt(np.convolve(x ** 2, np.ones(h) / h, "same")); c = [0]
-        for i in range(g0, g1): u = max(q[1] for q, (j, _) in zip(r, M) if j == i) - .02; v = min(q[0] for q, (j, _) in zip(r, M) if j == i + 1) + .03; a, b = int(u * sr), max(int(v * sr), int(u * sr) + h); c.append(a + int(np.argmin(env[a:b])))
-        c.append(len(x)); morceaux = [x[a:b] for a, b in zip(c, c[1:])]
-        for y in morceaux: tout.append(y); bornes.append((t, t + len(y) / sr)); t += len(y) / sr + .3
-    f = [ry.force(y) for y in tout]; ref = np.median(f); tout = [np.concatenate([y * (ref / k) ** .85 * (.72 if i == 10 else 1), np.zeros(int(.3 * sr))]) for i, (y, k) in enumerate(zip(tout, f))]; y = np.concatenate(tout); sf.write(sortie, y / np.abs(y).max() * .9, sr); json.dump(bornes, open(sortie[:-4] + ".json", "w"))
-def precise(L, a, sr):                                     # il crie vite : les instants des mots sont repris lettre par lettre
-    from alignement import Aligneur; al = Aligneur(os.environ["ACCENT"])
-    for l in L:
-        g = max(0, l["t"] - .05); x = a[int(g * sr): int((l["t"] + l["dur"] + .14) * sr)]; r = al.mots(x, sr, [w[0] for w in l["mots"]]); l["mots"] = [[w[0], g + t0, g + t1] for w, (t0, t1) in zip(l["mots"], r)]
 def rythme():
     d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "demain"); L, a, sr = ry.ouvre(d); vides = {}; precise(L, a, sr)
     for k, v in VIDES.items():                             # deux phrases enchaînées sans respirer : on n'invente pas de silence
@@ -50,4 +39,4 @@ def rythme():
 if __name__ == "__main__":
     os.makedirs(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "demain"), exist_ok=True)
     if sys.argv[1] == "--noter": sv.noter(sys.argv[2:])
-    else: monte(sys.argv[1], sys.argv[1] + "/montee.wav"); sv.caler(sys.argv[1] + "/montee.wav", None, "demain"); print("-----"); rythme()
+    else: monte(sys.argv[1], sys.argv[1] + "/montee.wav", GROUPES, CHOIX, {10: .72}); sv.caler(sys.argv[1] + "/montee.wav", None, "demain"); print("-----"); rythme()

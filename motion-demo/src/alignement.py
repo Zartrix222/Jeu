@@ -1,5 +1,5 @@
 """Alignement précis : à quel instant chaque lettre est prononcée (wav2vec2 français, alignement forcé)."""
-import json, re, warnings; warnings.filterwarnings("ignore")
+import json, os, re, warnings; warnings.filterwarnings("ignore")
 import torch, torchaudio.functional as AF
 from scipy.signal import resample_poly
 class Aligneur:
@@ -19,3 +19,15 @@ class Aligneur:
         L = s.lettres(x, sr, mots); r = []
         for i in range(len(mots)): z = [q for q in L if q[0] == i]; r.append((max(0, z[0][2] - .02), z[-1][3] + .03))
         return r
+def monte(prises, sortie, groupes, choix, doux={}):        # voix criées : découpe les prises choisies au plus calme entre deux phrases, à force égale (doux : phrases moins fortes)
+    import numpy as np, soundfile as sf, rythme as ry, scroll_voix as sv; al = Aligneur(os.environ["ACCENT"]); tout, bornes, t = [], [], 0
+    for g0, g1, _ in groupes:
+        x, sr = sf.read(f"{prises}/idee_{choix[g0]}_{g0:02d}.wav"); M = [(i, m) for i in range(g0, g1 + 1) for m in sv.SCRIPT[i].split() if sv.nu(m)]; r = al.mots(x, sr, [m for _, m in M]); h = int(.02 * sr); env = np.sqrt(np.convolve(x ** 2, np.ones(h) / h, "same")); c = [0]
+        for i in range(g0, g1): u = max(q[1] for q, (j, _) in zip(r, M) if j == i) - .02; v = min(q[0] for q, (j, _) in zip(r, M) if j == i + 1) + .03; a, b = int(u * sr), max(int(v * sr), int(u * sr) + h); c.append(a + int(np.argmin(env[a:b])))
+        c.append(len(x)); morceaux = [x[a:b] for a, b in zip(c, c[1:])]
+        for y in morceaux: tout.append(y); bornes.append((t, t + len(y) / sr)); t += len(y) / sr + .3
+    f = [ry.force(y) for y in tout]; ref = np.median(f); tout = [np.concatenate([y * (ref / k) ** .85 * doux.get(i, 1), np.zeros(int(.3 * sr))]) for i, (y, k) in enumerate(zip(tout, f))]; y = np.concatenate(tout); sf.write(sortie, y / np.abs(y).max() * .9, sr); json.dump(bornes, open(sortie[:-4] + ".json", "w"))
+def precise(L, a, sr):                                     # une voix qui crie va vite : les instants des mots sont repris lettre par lettre
+    al = Aligneur(os.environ["ACCENT"])
+    for l in L:
+        g = max(0, l["t"] - .05); x = a[int(g * sr): int((l["t"] + l["dur"] + .14) * sr)]; r = al.mots(x, sr, [w[0] for w in l["mots"]]); l["mots"] = [[w[0], g + t0, g + t1] for w, (t0, t1) in zip(l["mots"], r)]
