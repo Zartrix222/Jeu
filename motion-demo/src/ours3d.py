@@ -152,7 +152,7 @@ def lit(ferme):
     for v in c.data.vertices: x, y = v.co.x, v.co.y; v.co.z = .52 * math.exp(-(x / 1.05) ** 2) * (1 if y > -.6 else math.exp(-((y + .6) / 1.3) ** 2)) + .07 * math.sin(x * 2.1 + y * 1.3) * math.exp(-(x / 3) ** 2) + .035 * math.sin(x * 5.2 - y * 2.4) - .9 * max(0, abs(x) - 2.55)
     r_ = grille(5.72, .62, 90, (0, .60, 1.06), oreiller); [setattr(v.co, "z", .52 * math.exp(-(v.co.x / 1.05) ** 2) + .07 * math.sin(v.co.x * 2.1 + 2.6) * math.exp(-(v.co.x / 3) ** 2) + .035 * math.sin(v.co.x * 5.2 - 5.2)) for v in r_.data.vertices]; so = r_.modifiers.new("so", "SOLIDIFY"); so.thickness = .10
 # ---------- liste des images : nom -> (largeur, hauteur, transparent, échantillons, montage) ----------
-def pose(f, larg=2.9, pente=9, cz=1.0, sol=False): return lambda: (eclairage(), ortho((0, 0, cz), larg, pente), f())
+def pose(f, larg=2.9, pente=9, cz=1.0): return lambda: (eclairage(), ortho((0, 0, cz) if cz else (0, -.0608, .6158), larg, pente), f())
 def tourne(a, **k): g, t, b = ours_assis(**k); g.rotation_euler = (0, 0, rad(a)); return g, t, b
 def tete_seule(a): g, t, b = ours_assis(); t.rotation_euler = (0, 0, rad(a)); [setattr(o, "hide_render", True) for o in g.children if o.type == "MESH"]; [setattr(o, "hide_render", True) for q in b for o in q.children]
 def pattes(): [poils(soude([ovale((s * .44, -.50, 1.06), .17, (1, .9, .95)), ovale((s * .44, -.52, .96), .15, (1.05, .8, 1.0))]), 9000) for s in (-1, 1)]; [ovale((s * .44 + dx, -.655, .905 + dz), .030, (1, .5, 1), creme) for s in (-1, 1) for dx, dz in ((-.075, 0), (0, -.018), (.075, 0))]
@@ -165,6 +165,7 @@ for i in range(13): L[f"assis_{i:02d}"] = (900, 900, 1, 24, pose(lambda i=i: tou
 for i in range(6): L[f"coucou_{i}"] = (900, 900, 1, 24, pose(lambda i=i: tourne(6, leve=(4, 100 + 11 * i))))
 for i in range(3): L[f"lunettes_{i}"] = (900, 900, 1, 24, pose(lambda i=i: tourne(-14 + 14 * i, lunettes=True))); L[f"cravate_{i}"] = (900, 900, 1, 24, pose(lambda i=i: tourne(0, cravate=True)[1].__setattr__("rotation_euler", (0, 0, rad(-20 + 20 * i))))); L[f"cache_{i}"] = (900, 900, 1, 24, pose(lambda i=i: tete_seule(-24 + 24 * i)))
 L["clin"] = (900, 900, 1, 24, pose(lambda: tourne(0, ferme=1))); L["pattes"] = (900, 900, 1, 24, pose(pattes)); L["glisse"] = (1100, 700, 1, 24, pose(lambda: glisse(48), 3.6, 9, .62)); L["gros"] = (2000, 2000, 1, 20, pose(lambda: tourne(6)))
+L["macro"] = (1080, 1920, 1, 16, pose(lambda: tourne(6), .651, 9, None))                 # la fourrure de « gros », vue 9,5 fois plus près : première image du film
 L["place_0"] = (900, 900, 1, 24, pose(lambda: tourne(4), 2.9, 32, .9)); L["place_1"] = (900, 900, 1, 24, pose(lambda: tourne(-16, leve=(118, 118)), 2.9, 32, .9))
 O = {f"gateau_{k}": (900, 900, 1, 24, pose(lambda k=k: gateau(k / 6), 2.7, 12, 1.05)) for k in range(7)}
 O.update(chocolat=(700, 700, 1, 24, pose(chocolat, 2.5)), coeur=(700, 700, 1, 24, pose(coeur, 2.5)), bulle=(700, 700, 1, 24, pose(bulle, 2.5)), jante=(300, 300, 1, 24, pose(jante, .60)), nuage=(900, 700, 1, 20, pose(nuage_ours, 3.2)), voiture=(1500, 1000, 1, 32, pose(voiture, 4.5, 9, 1.05)), voiture_p=(1500, 1000, 1, 32, pose(voiture, 4.5, 32, .8)))

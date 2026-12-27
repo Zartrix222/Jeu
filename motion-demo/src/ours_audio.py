@@ -55,7 +55,7 @@ for s in I["sons"]:
     elif y == "surprise": signature(t, .25, -.1)
     elif y == "arrive": pose(B, t, moteur(1.0, .2), .16, -.5); pose(B, t, air(.6, .7, 300, 3000), .16, -.5)
     elif y == "freine": u = T(.30); pose(B, t, np.sin(2 * np.pi * np.cumsum(1150 - 500 * u + 25 * np.sin(2 * np.pi * 38 * u)) / SR) * np.minimum(1, u / .03) * np.minimum(1, (.30 - u) / .06), .035, .1, .3)
-    elif y == "garee": pose(B, t, grave(.4, 58, 11, 70), .46, 0, .2); [pose(B, t + .16 + .16 * k, tuba(n, .11) * .5 + .4 * pince(n + 12, .12, 3000), .13, 0, .3) for k, n in enumerate((65, 65))]
+    elif y == "garee": pose(B, t, grave(.4, 58, 11, 70), .46, 0, .2); [pose(B, t + .16 + .16 * k, tuba(n, .12) * .5 + .4 * pince(n + 12, .12, 3000), .13, 0, .3) for k, n in enumerate((65, 65))]
     elif y == "envoi": pose(B, t, glisse(420, 1300, .20, 7), .13, .2, .4); pose(B, t + .16, clic(1900, .04, 110), .14, .2)
     elif y == "ecrit": [pose(B, t + .10 * k, clic(1300 + 200 * (k % 2), .02, 170), .07, -.3, .1) for k in range(4)]
     elif y == "reponse": [pose("motif", t + .09 * k, verre(n, .9), .11, -.3, .5) for k, n in enumerate((76, 72))]
@@ -113,6 +113,6 @@ nappe(X["lit"], DUR - .30, [36, 48, 55, 59, 64], .72, 620, .3, .25); [pose("musi
 # ---------- mixage ----------
 v, sr = sf.read(f"{A}/voix.wav"); assert sr == SR; v = traite_voix(filt(v, 85, "high", o=4), N); voix = np.stack([v, v], 1); bus["reverb"] += voix * .03
 rev = piece(bus["reverb"], N, 1.7, 3.9); env = filt(np.abs(v), 5, o=1); duck = (1 - .55 * np.clip(env / .07, 0, 1))[:, None]
-fond = bus["musique"] * .92 * duck + (bus["bruit"] * .74 + bus["motif"] * .85) * (.42 + .58 * duck) + rev * .43 * (.35 + .65 * duck); mix = fond + voix
+fond = bus["musique"] * .84 * duck + (bus["bruit"] * .74 + bus["motif"] * .85) * (.42 + .58 * duck) + rev * .43 * (.35 + .65 * duck); mix = fond + voix
 mix[-int(.05 * SR):] *= np.linspace(1, 0, int(.05 * SR))[:, None]; mix = np.tanh(mix * 1.12) * .9; sf.write(sys.argv[2], mix, SR, subtype="PCM_24")
 m = env > .035; db = lambda x: 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9); print(f"{DUR:.2f} s | crête {np.abs(mix).max():.2f} | voix {db(voix[m]):.1f} dB, fond {db(fond[m]):.1f} dB pendant la voix")

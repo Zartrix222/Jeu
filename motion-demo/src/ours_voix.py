@@ -21,13 +21,14 @@ sv.INDICE = "Ne pensez pas à un ours blanc. Raté. Votre ex. Remplacez-le. Une 
 BASE = [.22, 1.05, .75, .50, .45, .55, .75, .50, .50, .55, .60, .55, 1.30, .45, .80, .85, .70, .95, .85, .65, .55]
 PART = [0, 0, 0, .5, .7, .7, 1.0, .7, .8, .6, 1.0, .9] + [0] * 9; ATTENTE = 30.0
 VIDES = {(2, 2): .55, (5, 2): .90, (5, 4): .90, (6, 3): .50, (10, 5): .55, (10, 8): .55, (11, 1): .85, (14, 5): .60, (16, 2): .80, (16, 4): .80, (16, 6): .70, (16, 8): .70, (17, 2): .70, (17, 3): .55, (18, 6): .60, (20, 6): .60}      # silence exact avant ce mot
+LENTEUR = {7: .94, 13: .92, 19: .93}                      # phrases dites un peu vite
 DEDANS = {0: .20, 2: .30, 7: .30, 10: .30, 12: .30}
 def rythme():
     d = os.path.join(os.path.dirname(__file__), "..", "assets", "ours"); L, a, sr = ry.ouvre(d); vides = {}
     for k, v in VIDES.items():                             # deux phrases enchaînées sans respirer : on n'invente pas de silence
         try: ry.resserre(L, a, sr, DEDANS, {k: v}); vides[k] = v
         except AssertionError as e: print(e)
-    m = ry.resserre(L, a, sr, DEDANS, vides); duree = lambda i: len(m[i][0]) / sr - .19
+    m = ry.ralentis(ry.resserre(L, a, sr, DEDANS, vides), LENTEUR, sr); duree = lambda i: len(m[i][0]) / sr - .19
     manque = ATTENTE - sum(b + .03 for b in BASE[3:12]) - sum(duree(i) for i in range(3, 11)); print(f"temps à répartir : {manque:.2f} s"); av = [b + manque * p / sum(PART) for b, p in zip(BASE, PART)]; assert min(av[3:12]) > .25, "phrases trop longues pour tenir en 30 s"
     lignes, piste, t = ry.place(L, m, av, sr); ry.ecrit(d, lignes, piste, t, sr); print("silences", [round(x, 2) for x in av]); print(f"{lignes[11]['t'] - lignes[2]['t'] - lignes[2]['dur']:.3f} s entre la consigne et « Stop », fin de la voix à {lignes[-1]['t'] + lignes[-1]['dur']:.2f} s")
 if __name__ == "__main__":
