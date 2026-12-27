@@ -76,7 +76,7 @@ const creux = t => (t < A.S4 ? io3(P(t, M(3, 4) - .12, M(3, 4) + .85)) : 1), dec
 /* l'escargot court vers l'arrivée ; ses bonds de semaine en semaine */
 const X5 = t => mix(7.9, 9.3, P(t, A.S5 + .3, M(5, 6))) + 4.6 * P(t, M(5, 6) + .05, A.S6 + .10) ** 2.1, H0 = M(14, 7) - .06, HD = Math.min(.40, (A.S15 + .12 - H0) / 4), CRETE = k => -12 + 6 * k + (k === 0 ? .5 : k === 4 ? -.4 : 0);
 function monde(t, u) {
-  Object.assign(CAM, camera(t)); const a = creux(t), q = decoupe(t), monte = io3(P(t, A.S3, A.S3 + .6)), k = CAM.k, choc = secoue(t, MI, 16, .5); CAM.dy = t < A.S4 ? 760 * (1 - monte) : 0; SM.style.transform = choc ? `translate(0,${choc}px)` : 'none';
+  const a = creux(t), q = decoupe(t), k = CAM.k, choc = secoue(t, MI, 16, .5); SM.style.transform = choc ? `translate(0,${choc}px)` : 'none';
   const sc = (k / 80) ** .5, tx = 2880 - (.5 + CAM.x / 12 * .32) * 5760 * sc; css(ciel, { transformOrigin: '0 0', transform: `translateX(${tx}px) scaleX(${sc})` }); const pr = P(k, 80, 228), f = mix(.85, .5, pr); astre.style.transform = `translate(${960 + (13.2 - CAM.x) * k * f}px,${540 - (5.1 - CAM.v) * k * f}px) scale(${mix(1, 1.5, pr) * (1 + .02 * Math.sin(t * 2))})`; etoiles.style.opacity = .85 * a * (1 - P(Math.abs(CAM.x), 2, 6));
   NU.forEach((e, i) => { const [x, v, l] = e.q; e.vue().pose(960 + (x + .12 * (t % 60) * (i % 2 ? .5 : .8) * .3 - CAM.x) * k * .8, 540 - (v - CAM.v) * k * .8, l * (k / 80) ** .75, 0, 1, 1, mix(.24, .92, P(k, 100, 200))); });
   const pose = (e, X, V, L, o = 1) => e.pose(960 + (X - CAM.x) * k, 540 - (V - CAM.v) * k + CAM.dy, L * k, 0, 1, 1, o); pose(q > 0 ? terre.vue(17 * q, COUPE) : terre.vue(13 * a, CREUSE), 0, 0, 30); PRES.forEach(e => { const o = a === 1 && q === 0 && Math.abs(e.X - CAM.x) * k < 2500 ? P(k, 135, 205) : 0; if (o > .01) e.vue(); pose(e, e.X, e.V, e.L, o); });
@@ -93,7 +93,7 @@ function monde(t, u) {
   else if (t < A.S8 + .6) { x = -1.75 + .035 * (t - A.S6); s = .60; vue = [t * 3, LAS, 1]; op = P(t, A.S6 + .62, A.S6 + .70); }
   else if (t >= A.S13 && t < A.S15 + .6) { x = CRETE(0); s = .95; op = P(t, T[13] + 1.28, T[13] + 1.32); vue = [5 * io3(P(t, T[14] - .25, T[14] + .05)) * (1 - P(t, M(14, 5) - .1, M(14, 5) + .1)), BAS]; if (t < T[13] + 1.62) { vue = [11 * (1 - ressort(t, T[13] + 1.30, 1.4, 9)), RENTRE]; } for (let i = 0; i < 4; i++) { const p = P(t, H0 + HD * i, H0 + HD * (i + 1)); if (p > 0) { x = mix(CRETE(i), CRETE(i + 1), p); z = mix(sol(CRETE(i), 1, 1), sol(CRETE(i + 1), 1, 1), p) + saut(p, 1.25); rot = p < 1 ? mix(-16, 14, p) : 0; const e = Math.min(p, 1 - p) * HD; dx = 1 - .10 * Math.sin(PI * p) + .10 * Math.exp(-e * 40); dy = 1 + .10 * Math.sin(PI * p) - .16 * Math.exp(-e * 40); vue = p < 1 ? [2, JOIE] : [1.5 + 1.5 * Math.sin(t * 9), JOIE]; } } }
   else if (t >= A.S20 - .2) { x = u * UX; s = .80; vue = [t * 16, MARCHE, 1]; if (k < 150) s = mix(.95, .80, P(k, 80, 150)); }
-  if (x === null) op = 0; else { const zz = z ?? sol(x, a, q), [ex, ey] = ecran(x, zz), [, so] = ecran(x, sol(x, a, q)), r = rot ?? pente(x, a, q), L = LE * s * k; if (op > .01) E.vue(...vue); E.pose(ex, ey, L, r, dx, dy, op); oE.pose(ex, so + 2, L * .72, op * (1 - Math.min(.8, (so - ey) / (2.4 * k))), r); }
+  if (x === null) { op = 0; E.pose(0, 0, 1, 0, 1, 1, 0); } else { const zz = z ?? sol(x, a, q), [ex, ey] = ecran(x, zz), [, so] = ecran(x, sol(x, a, q)), r = rot ?? pente(x, a, q), L = LE * s * k; if (op > .01) E.vue(...vue); E.pose(ex, ey, L, r, dx, dy, op); oE.pose(ex, so + 2, L * .72, op * (1 - Math.min(.8, (so - ey) / (2.4 * k))), r); }
   if (op <= .01) oE.pose(0, 0, 1, 0); if (!(t > A.S4 + .30 && t < A.S5 + .7)) neuf3.pose(0);
   VIT.forEach((e, i) => { const q2 = vit * (t < A.S6 + .4 ? 1 : 0); if (!voir(e, q2 > .02)) return; const [ex, ey] = ecran(x, sol(x)), ph = (t * 3.2 + alea(i * 3)) % 1; css(e, { opacity: q2 * Math.sin(PI * ph), transform: `translate(${ex - 330 - 460 * ph}px,${ey - 30 - 210 * alea(i * 7) + 220 * ph}px) rotate(${pente(x)}deg)` }); });
   /* au milieu : personne */
@@ -127,7 +127,7 @@ function poseBarre(t, u) {
   const [cx0, cy0] = pt(1); CONF.forEach((e, i) => { const q = t - (DUREE - .75) - .10 * alea(i), an = -PI / 2 - .25 + (alea(i * 3) - .72) * 1.9, v = 620 + 720 * alea(i * 5); if (voir(e, q > 0)) css(e, { transform: `translate(${cx0 + Math.cos(an) * v * q}px,${cy0 - 70 + Math.sin(an) * v * q + 900 * q * q}px) rotate(${q * 800 * (i % 2 ? 1 : -1)}deg)` }); });
 }
 function seek(t) {
-  const u = uDe(t);
+  const u = uDe(t); Object.assign(CAM, camera(t), { dy: t < A.S4 ? 760 * (1 - io3(P(t, A.S3, A.S3 + .6))) : 0 }); poseBarre(t, u);      // la caméra et la bille d'abord : les scènes s'en servent
   /* 1 */
   const adieu = io3(P(t, A.S3, A.S3 + .5));
   if (voir(S1, t < A.S3 + .52)) { S1.style.opacity = 1 - adieu; const tr = M(0, 2) + .06, z0 = io3(P(t, .05, M(0, 2) - .12)), z = mix(2.35, 1, z0), X = mix(860, 1445, z0), Y = mix(1610, 880, z0), part = io3(P(t, M(2, 6) - .42, M(2, 6) + .12)), ou = ressort(t, T[2] + .10, 1.6, 9);
@@ -146,7 +146,6 @@ function seek(t) {
   if (ouvre(SR, t, A.RUE, A.S16 + .56, [1110, 640, 420, 420, 60])) { const zp = io3(P(t, M(15, 9) - .35, M(15, 9) + .45)), z = mix(.46, 1, zp), al = M(15, 11) + .02, x = 330 + 190 * (t - A.RUE) + 330 * io3(P(t, M(15, 9), al)), pasL = 760, cxr = mix(0, x - 800, zp); rg.style.transform = `translate(${-cxr * z + 60 * (1 - zp)}px,0) scale(${z})`; LP.forEach((l, i) => { const lx = 300 + pasL * i, on = i === 0 ? 1 : i === 1 ? P(t, al - .30, al - .24) * (t > al - .20 && t < al - .14 ? .25 : 1) : 0; l.a.vue().pose(lx, 905, 285); l.b.vue().pose(lx, 905, 285, 0, 1, 1, on); css(l.h, { opacity: on, transform: `translate(${lx}px,${905 - .811 * 684}px) scale(${1 + .04 * Math.sin(t * 7 + i)})` }); css(l.c, { opacity: on, transform: `translate(${lx}px,914px)` }); }); oR.pose(x - 10, 910, 300); eR.vue(t * 15, MARCHE, 1).pose(x, 908, 470); km.pose(ressort(t, M(15, 8) + .05, 1.6, 8) * (1 - zp), 'translate(1600px,520px) rotate(4deg)'); x15c.pose(t, M(15, 9) - .22); x15d.pose(t, A.S16 + .3); }
   /* 5 */
   const fe = io3(P(t, A.S20, A.S20 + .46)); if (ouvre(S16, t, A.S16, A.S20 + .48, [960, 760, 700, 260, 50])) { if (fe) S16.style.clipPath = `circle(${mix(1200, 0, fe)}px at 1500px 760px)`; blocs(t); }
-  poseBarre(t, u);
 }
 const FAIT = t => { const l = [[M(17, 7) + .02, 3], ...[0, 1, 2, 3, 4].map(i => [M(18, 0) + .02 + .12 * i, 4 + i]), [M(19, 10), 9]]; let n = 2; for (const [q, v] of l) if (t >= q) n = v; return { n, l }; };
 function blocs(t) {
