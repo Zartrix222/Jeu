@@ -11,6 +11,7 @@ Films en motion design (60 i/s) entièrement écrits en code : image, voix, musi
 - **« Cette vidéo va vous garder jusqu'à la fin »** : quatre procédés qui retiennent le spectateur, chacun essayé sur lui, vertical, environ une minute et demie. Le cinquième est à l'écran depuis la première image : une boîte fermée. La dernière image rejoint la première.
 - **« Ne pensez pas à un ours blanc »** : pourquoi une pensée revient dès qu'on essaie de la chasser, vertical, un peu plus d'une minute. Trente secondes au chronomètre, un ours caché dans chaque scène et un compteur qui les additionne ; puis une voiture rouge prend sa place. La dernière image rejoint la première.
 - **« Vous allez abandonner cette vidéo »** : pourquoi la motivation s'effondre au milieu, horizontal, environ une minute et demie. L'abandon est annoncé pour dans quarante secondes ; ces quarante secondes finissent au milieu exact de la vidéo. La barre du bas a la forme d'une vallée et montre la vraie position de lecture.
+- **« On est demain ! »** : engueulade pour ceux qui remettent tout à demain, horizontal et vertical, environ une minute et quart. Un réveil furieux, dont les aiguilles sont les sourcils, démonte les excuses une par une. Il donne « une minute » : le compte à rebours affiché dure exactement 60 secondes, puis il met le spectateur dehors.
 
 | Fichier | Rôle |
 |---|---|
@@ -43,6 +44,10 @@ Films en motion design (60 i/s) entièrement écrits en code : image, voix, musi
 | `src/milieu.html`, `src/milieu.js` | « Vous allez abandonner cette vidéo ». Un seul paysage 3D que la caméra parcourt ; `sol()` en donne la hauteur, avec la même formule que `milieu3d.py`. |
 | `src/milieu3d.py`, `src/milieu_images.py` | Escargot sous toutes ses poses, vallée qui se creuse puis se découpe, objets (Blender Cycles), puis rangement dans `assets/milieu/`. |
 | `src/milieu_voix.py`, `src/milieu_audio.py` | Voix (« Vous y êtes » au milieu exact, « dix » dix secondes avant la fin) et bande-son : vive au départ, presque vide au milieu, elle remonte ensuite. |
+| `src/demain.html`, `src/demain.js`, `src/reveil.js` | « On est demain ! ». Un seul personnage traverse tout le film : `va()` pose ses étapes, `reveil.js` le dessine (corps en 3D, visage, bras souples). La fonction `L(horizontal, vertical)` donne la mise en page des deux formats. |
+| `src/demain3d.py`, `src/demain_images.py` | Réveil sous 21 angles, jaune et rouge, gants, lit, abribus, bus, rideau (Blender Cycles), puis rangement dans `assets/demain/`. |
+| `src/demain_voix.py`, `src/demain_bouche.py`, `src/demain_audio.py` | Voix (choix des prises, « Trois » 60 s après « une minute »), lèvres (lettre par lettre), bande-son qui monte d'un demi-ton à chaque excuse et s'arrête pour la phrase calme. |
+| `src/alignement.py` | Instant exact de chaque lettre dans un enregistrement (alignement forcé). |
 | `src/prise_vox.py`, `src/montage_voix.py` | Voix plus vivante (VoxCPM2) : plusieurs prises dirigées, puis montage de la meilleure version de chaque phrase. Sert à « Citron. Clé. Nuage. », à « Ne pensez pas à un ours blanc » et à « Vous allez abandonner cette vidéo ». |
 | `src/explic.js`, `src/prise.py`, `src/rythme.py`, `src/synthe.py`, `src/blend.py` | Ce que partagent les vidéos à voix horodatée : mise en scène, enregistrement de la voix, silences, instruments, outils 3D. |
 | `src/partition.js`, `src/scroll_audio.py` | Relève les instants des bruitages dans le film, puis fabrique la bande-son. |
@@ -62,9 +67,11 @@ pip install numpy scipy soundfile
 ./rendre.sh crochet             # « Cette vidéo va vous garder jusqu'à la fin », 1080×1920
 ./rendre.sh ours                # « Ne pensez pas à un ours blanc », 1080×1920
 ./rendre.sh milieu              # « Vous allez abandonner cette vidéo », 1920×1080
+./rendre.sh demain              # « On est demain ! », 1920×1080
+./rendre.sh demain vertical     # la même, 1080×1920
 ```
 
-Le rendu de la démo prend environ 6 minutes sur 4 cœurs. Les vidéos produites (`motion-demo.mp4`, `motion-demo-vertical.mp4`, `scroll-vertical.mp4`, `memoire.mp4`, `domino.mp4`, `canard-vertical.mp4`, `lapin-vertical.mp4`, `crochet-vertical.mp4`, `ours-vertical.mp4`, `milieu.mp4`) ne sont pas versionnées.
+Le rendu de la démo prend environ 6 minutes sur 4 cœurs. Les vidéos produites (`motion-demo.mp4`, `motion-demo-vertical.mp4`, `scroll-vertical.mp4`, `memoire.mp4`, `domino.mp4`, `canard-vertical.mp4`, `lapin-vertical.mp4`, `crochet-vertical.mp4`, `ours-vertical.mp4`, `milieu.mp4`, `demain.mp4`, `demain-vertical.mp4`) ne sont pas versionnées.
 
 Pour contrôler sans tout rendre, une planche contact à 2 images/s :
 
@@ -168,6 +175,15 @@ for g in escargot objets vallee; do for k in 0 1 2 3; do python src/milieu3d.py 
 python src/milieu_images.py build/milieu3d
 ```
 
+Pour « On est demain ! » : préfixe `demain`. La voix est la même, en colère : `assets/voix/colere.wav` est un enregistrement de synthèse fait à partir de `reference.wav` avec une consigne de cri, et sert de modèle aux prises ; seule la phrase calme repart de la voix douce (`REFS`). `demain_voix.py` découpe les prises retenues (`CHOIX`), puis répartit les silences pour que la minute soit exacte.
+
+```bash
+python src/prise_vox.py film <dossier VoxCPM2> demain assets/voix/colere.wav prises 1 2 3 4 6 7 8
+ACCENT=<dossier wav2vec2 français> python src/demain_voix.py prises
+python src/demain_bouche.py <dossier wav2vec2 français>
+cd src && python demain3d.py ../build/demain3d 0 1 && python demain_images.py ../build/demain3d
+```
+
 Sources des chiffres : L. A. Whitehead, *Domino « chain reaction »*, American Journal of Physics, 1983 (un domino en renverse un autre 1,5 fois plus grand ; 5 mm × 1,5²⁸ = 426 m). J. Nunes et X. Drèze, *The Endowed Progress Effect*, Journal of Consumer Research, 2006 (300 cartes, 19 % contre 34 %).
 
 « Suivez la balle » cite D. J. Simons et C. F. Chabris, *Gorillas in our midst*, Perception, 1999 (environ la moitié des observateurs n'ont pas remarqué la personne déguisée en gorille).
@@ -181,3 +197,5 @@ Le tour de « Je vais lire dans vos pensées » reprend l'idée de la carte pens
 « Vous allez abandonner cette vidéo » s'appuie sur A. Bonezzi, C. M. Brendl et M. De Angelis, *Stuck in the Middle: The Psychophysics of Goal Pursuit*, Psychological Science, 2011 (la motivation baisse au milieu d'un effort) ; M. Touré-Tillery et A. Fishbach, *The End Justifies the Means, but Only in the Middle*, Journal of Experimental Psychology: General, 2012 (cinq formes à découper : la première et la dernière sont plus soignées que celles du milieu) ; M. Koo et A. Fishbach, *The Small-Area Hypothesis*, Journal of Consumer Research, 2012 (regarder la plus petite part, faite ou restante, motive davantage). Les étoiles et leurs pointes coupées sont une illustration, pas les formes de l'étude.
 
 Polices : Bricolage Grotesque, JetBrains Mono et Geist (licence OFL).
+
+« On est demain ! » reprend deux idées : agir d'abord, l'envie suit souvent (principe de l'activation comportementale, étudiée surtout chez des personnes dépressives : [université du Michigan](https://medicine.umich.edu/sites/default/files/content/downloads/Behavioral-Activation-for-Depression.pdf)) ; et on imagine volontiers son « moi de demain » comme quelqu'un d'autre ([UCLA](https://newsroom.ucla.edu/stories/the-stranger-within-connecting-with-our-future-selves)). Les « quatre heures de téléphone » et l'heure affichée sont des exemples, pas des statistiques.

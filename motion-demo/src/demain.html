@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<meta charset="utf-8">
+<title>On est demain !</title>
+<style>
+@font-face { font-family: Geist; src: url(../assets/geist.woff2); font-weight: 100 900; }
+:root { --encre: #23101f; --rouge: #ee2a14; --jaune: #ffc91f; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+html.v, .v body { width: 1080px; height: 1920px; }
+#stage { position: absolute; inset: 0; overflow: hidden; font-family: Geist; font-weight: 800; letter-spacing: -.045em; line-height: 1; color: #fff; }
+.plein { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.scene { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; }
+.abs { position: absolute; left: 0; top: 0; }
+.txt { position: absolute; white-space: nowrap; }
+.w { display: inline-block; white-space: pre; }
+.bleu { background: radial-gradient(circle at 60% 55%, #3f74ff 0%, #1c45ea 45%, #0f249f 100%); }
+.jaune { background: radial-gradient(circle at 60% 55%, #ffe06a 0%, #ffc91f 55%, #ffab00 100%); color: var(--encre); }
+.nuit { background: linear-gradient(#1a1650, #2b2370 74%); }
+.soleil { background: radial-gradient(circle at 65% 50%, #ffdf80 0%, #ffbe2e 60%, #ff9d14 100%); color: var(--encre); }
+.sarcelle { background: radial-gradient(circle at 40% 35%, #26c9b5 0%, #0fa598 55%, #077b7c 100%); }
+.soir { background: linear-gradient(#2c2a80 0%, #7a3f9a 42%, #ff7d63 74%, #ffb06a 84%); }
+.theatre { background: radial-gradient(circle at 50% 60%, #5c1030 0%, #2b0618 60%, #12020b 100%); }
+.calme { background: radial-gradient(circle at 60% 55%, #34409a 0%, #1a1f5c 45%, #0b0c2c 100%); }
+.papier { background: radial-gradient(circle at 45% 45%, #d9ccff 0%, #b9a2fb 65%, #9a7df2 100%); color: var(--encre); }
+.turquoise { background: radial-gradient(circle at 60% 55%, #5fe6dc 0%, #17bdbd 60%, #078a96 100%); }
+.rouge { background: radial-gradient(circle at 50% 50%, #ff5a35 0%, #ee2a14 50%, #a80d08 100%); }
+.pastille { position: absolute; display: flex; align-items: center; justify-content: center; white-space: nowrap; border-radius: 999px; }
+.num { font-variant-numeric: tabular-nums; }
+.rayons { position: absolute; border-radius: 50%; }
+canvas, img { position: absolute; left: 0; top: 0; }
+</style>
+<div id="stage"></div>
+<script src="../assets/demain/voix.js"></script>
+<script src="../assets/demain/bouche.js"></script>
+<script src="outils.js"></script>
+<script src="explic.js"></script>
+<script src="reveil.js"></script>
+<script src="demain.js"></script>
+</html>

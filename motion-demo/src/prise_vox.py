@@ -14,10 +14,11 @@ if __name__ == "__main__":
     torch.set_num_threads(int(os.environ.get("FILS", 4))); mode, modele = sys.argv[1:3]; m = VoxCPM(voxcpm_model_path=modele, enable_denoiser=False, optimize=False, device="cpu")
     if mode == "essai": dit(m, f"({sys.argv[4]}){ESSAI}", sys.argv[3], int(sys.argv[5]))
     else:
-        film = importlib.import_module(sys.argv[3] + "_voix"); import scroll_voix as sv; ref, d = sys.argv[4:6]; os.makedirs(d, exist_ok=True)
+        film = importlib.import_module(sys.argv[3] + "_voix"); import scroll_voix as sv; ref, d = sys.argv[4:6]; os.makedirs(d, exist_ok=True); style, refs = getattr(film, "STYLE", STYLE + ", "), getattr(film, "REFS", {})      # un film peut avoir sa consigne et changer de voix de référence selon l'idée
         for g in map(int, sys.argv[6:]):                      # graine négative : la voix de référence continue sur sa lancée (plus fidèle, moins dirigée)
             fidele = dict(prompt_wav_path=ref, prompt_text=ESSAI) if g < 0 else {}; tout = []
             for a, b, jeu in film.GROUPES:
-                f = f"{d}/idee_{g}_{a:02d}.wav"; dit(m, ("" if g < 0 else f"({STYLE}, {jeu})") + " ".join(sv.SCRIPT[a:b + 1]), f, abs(g) * 100 + a, reference_wav_path=ref, pas=int(os.environ.get("PAS", 14)), **fidele)
+                if os.environ.get("IDEES") and str(a) not in os.environ["IDEES"].split(","): continue      # IDEES=6,13 : ne redit que ces idées
+                f = f"{d}/idee_{g}_{a:02d}.wav"; dit(m, ("" if g < 0 else f"({style}{jeu})") + " ".join(sv.SCRIPT[a:b + 1]), f, abs(g) * 100 + a, reference_wav_path=refs.get(a, ref), pas=int(os.environ.get("PAS", 14)), **fidele)
                 x, sr = sf.read(f); x = np.trim_zeros(x); tout += [x, np.zeros(int(.6 * sr))]
             sf.write(f"{d}/prise_{g}.wav", np.concatenate(tout), sr)
