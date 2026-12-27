@@ -1,5 +1,5 @@
 """Objets 3D du film « ours » (Blender Cycles). Tout est rendu en images fixes à caméra orthographique : le film les déplace sans fausser la perspective.
-  python ours3d.py ours dossier part parts [noms]      l'ours : assis sous 13 angles, coucou, caché, glissade, cravate, lunettes
+  python ours3d.py ours dossier part parts [noms]      l'ours : assis sous 25 angles, coucou, caché, glissade, cravate, lunettes
   python ours3d.py objets dossier part parts [noms]    gâteau qui devient ours, chocolat, cœur, bulle, voiture (avec et sans passager), jante, collines
   python ours3d.py lieux dossier part parts [noms]     plage, parasol, lit
 Ensuite : python ours_images.py dossier"""
@@ -161,7 +161,8 @@ def glisse(a):                                                                 #
     for s in (-1, 1): p = soude([ovale((.80, s * .42, .34), .19, (1.5, .9, .85)), ovale((1.08, s * .47, .26), .175, (1.4, 1, .8))]); poils(p, 12000)
     t = tete(None); t.location = (.98, -.04, .86); t.rotation_euler = (rad(-4), rad(-6), rad(a))
 L = {}
-for i in range(13): L[f"assis_{i:02d}"] = (900, 900, 1, 24, pose(lambda i=i: tourne(-42 + 7 * i)))
+for i in range(25): L[f"assis_{i:02d}"] = (900, 900, 1, 24, pose(lambda i=i: tourne(-42 + 3.5 * i)))
+for i in range(4): L[f"leve_{i}"] = (900, 900, 1, 24, pose(lambda i=i: tourne(6, leve=(4, (14, 34, 56, 79)[i]))))
 for i in range(6): L[f"coucou_{i}"] = (900, 900, 1, 24, pose(lambda i=i: tourne(6, leve=(4, 100 + 11 * i))))
 for i in range(9): L[f"lunettes_{i}"] = (900, 900, 1, 24, pose(lambda i=i: tourne(-14 + 3.5 * i, lunettes=True))); L[f"cravate_{i}"] = (900, 900, 1, 24, pose(lambda i=i: tourne(0, cravate=True)[1].__setattr__("rotation_euler", (0, 0, rad(-20 + 5 * i))))); L[f"cache_{i}"] = (900, 900, 1, 24, pose(lambda i=i: tete_seule(-24 + 6 * i)))
 L["clin"] = (900, 900, 1, 24, pose(lambda: tourne(0, ferme=1))); L["pattes"] = (900, 900, 1, 24, pose(pattes)); L["glisse"] = (1100, 700, 1, 24, pose(lambda: glisse(48), 3.6, 9, .62)); L["gros"] = (2000, 2000, 1, 20, pose(lambda: tourne(6)))
