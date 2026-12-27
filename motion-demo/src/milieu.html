@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<meta charset="utf-8">
+<title>Vous allez abandonner cette vidéo</title>
+<style>
+@font-face { font-family: Geist; src: url(../assets/geist.woff2); font-weight: 100 900; }
+:root { --encre: #2a0f38; --corail: #f5421c; --jaune: #ffc233; --menthe: #0fb3c2; --creme: #fff3e2; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: #ffb98a; }
+#stage { position: absolute; inset: 0; overflow: hidden; font-family: Geist; font-weight: 700; letter-spacing: -.045em; line-height: 1; color: var(--encre); }
+.scene { isolation: isolate; position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; }
+.abs, .layer { position: absolute; left: 0; top: 0; }
+.txt { position: absolute; white-space: nowrap; }
+.w { display: inline-block; white-space: pre; }
+.aube { background: radial-gradient(1100px 900px at 70% 62%, #ffe3b8 0%, rgba(255, 227, 184, 0) 72%), linear-gradient(120deg, #ff9d6b, #ffb98a 45%, #ff9f8f); }
+.monde { background: #5b62d6; }
+.papier { background: radial-gradient(1300px 900px at 50% 45%, #fffaf0 0%, #ffeccf 70%, #ffdcb0 100%); }
+.soleil { background: radial-gradient(1100px 900px at 72% 55%, #fff0bd 0%, #ffd25e 60%, #ffbd3a 100%); }
+.rue { background: radial-gradient(1500px 700px at 50% 100%, #6b3a86 0%, rgba(107, 58, 134, 0) 70%), linear-gradient(#160a36, #351a5c 75%); color: #fff; }
+.menthe { background: radial-gradient(1200px 900px at 50% 60%, #d6fbf4 0%, #9be9e2 65%, #6fd6d6 100%); }
+.pastille { position: absolute; display: flex; align-items: center; justify-content: center; white-space: nowrap; border-radius: 99px; letter-spacing: -.03em; }
+.num { font-variant-numeric: tabular-nums; }
+.carton { position: absolute; border-radius: 36px; overflow: hidden; background: #fff; box-shadow: 0 30px 80px rgba(90, 40, 20, .18); }
+canvas { position: absolute; left: 0; top: 0; }
+</style>
+<div id="stage"></div>
+<script>window.TON = { clair: '#ffd98a', vif: '#f5421c', sombre: '#8f1f08', blanc: '#fff6e6' };</script>
+<script src="../assets/milieu/voix.js"></script>
+<script src="outils.js"></script>
+<script src="explic.js"></script>
+<script src="milieu.js"></script>
+</html>

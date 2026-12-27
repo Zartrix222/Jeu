@@ -10,6 +10,7 @@ Films en motion design (60 i/s) entièrement écrits en code : image, voix, musi
 - **« Je vais lire dans vos pensées »** : un tour de cartes dont le spectateur est le cobaye, vertical, environ une minute. Le secret est expliqué ; un second tour s'est joué pendant ce temps, et la dernière image rejoint la première.
 - **« Cette vidéo va vous garder jusqu'à la fin »** : quatre procédés qui retiennent le spectateur, chacun essayé sur lui, vertical, environ une minute et demie. Le cinquième est à l'écran depuis la première image : une boîte fermée. La dernière image rejoint la première.
 - **« Ne pensez pas à un ours blanc »** : pourquoi une pensée revient dès qu'on essaie de la chasser, vertical, un peu plus d'une minute. Trente secondes au chronomètre, un ours caché dans chaque scène et un compteur qui les additionne ; puis une voiture rouge prend sa place. La dernière image rejoint la première.
+- **« Vous allez abandonner cette vidéo »** : pourquoi la motivation s'effondre au milieu, horizontal, environ une minute et demie. L'abandon est annoncé pour dans quarante secondes ; ces quarante secondes finissent au milieu exact de la vidéo. La barre du bas a la forme d'une vallée et montre la vraie position de lecture.
 
 | Fichier | Rôle |
 |---|---|
@@ -39,7 +40,10 @@ Films en motion design (60 i/s) entièrement écrits en code : image, voix, musi
 | `src/ours.html`, `src/ours.js` | « Ne pensez pas à un ours blanc ». `OURS` liste les apparitions de l'ours : le compteur, les « +1 » et le total affiché en sortent, ils ne peuvent pas se contredire. |
 | `src/ours3d.py`, `src/ours_images.py` | Ours en peluche sous toutes ses poses, gâteau, voiture, plage, route, lit (Blender Cycles), puis rangement dans `assets/ours/`. |
 | `src/ours_voix.py`, `src/ours_audio.py` | Voix (« Stop » tombe exactement 30 s après la consigne) et bande-son : l'ours a sa signature de deux notes, la dernière du film appelle la première. |
-| `src/prise_vox.py`, `src/montage_voix.py` | Voix plus vivante (VoxCPM2) : plusieurs prises dirigées, puis montage de la meilleure version de chaque phrase. Sert à « Citron. Clé. Nuage. » et à « Ne pensez pas à un ours blanc ». |
+| `src/milieu.html`, `src/milieu.js` | « Vous allez abandonner cette vidéo ». Un seul paysage 3D que la caméra parcourt ; `sol()` en donne la hauteur, avec la même formule que `milieu3d.py`. |
+| `src/milieu3d.py`, `src/milieu_images.py` | Escargot sous toutes ses poses, vallée qui se creuse puis se découpe, objets (Blender Cycles), puis rangement dans `assets/milieu/`. |
+| `src/milieu_voix.py`, `src/milieu_audio.py` | Voix (« Vous y êtes » au milieu exact, « dix » dix secondes avant la fin) et bande-son : vive au départ, presque vide au milieu, elle remonte ensuite. |
+| `src/prise_vox.py`, `src/montage_voix.py` | Voix plus vivante (VoxCPM2) : plusieurs prises dirigées, puis montage de la meilleure version de chaque phrase. Sert à « Citron. Clé. Nuage. », à « Ne pensez pas à un ours blanc » et à « Vous allez abandonner cette vidéo ». |
 | `src/explic.js`, `src/prise.py`, `src/rythme.py`, `src/synthe.py`, `src/blend.py` | Ce que partagent les vidéos à voix horodatée : mise en scène, enregistrement de la voix, silences, instruments, outils 3D. |
 | `src/partition.js`, `src/scroll_audio.py` | Relève les instants des bruitages dans le film, puis fabrique la bande-son. |
 
@@ -57,9 +61,10 @@ pip install numpy scipy soundfile
 ./rendre.sh lapin               # « Je vais lire dans vos pensées », 1080×1920
 ./rendre.sh crochet             # « Cette vidéo va vous garder jusqu'à la fin », 1080×1920
 ./rendre.sh ours                # « Ne pensez pas à un ours blanc », 1080×1920
+./rendre.sh milieu              # « Vous allez abandonner cette vidéo », 1920×1080
 ```
 
-Le rendu de la démo prend environ 6 minutes sur 4 cœurs. Les vidéos produites (`motion-demo.mp4`, `motion-demo-vertical.mp4`, `scroll-vertical.mp4`, `memoire.mp4`, `domino.mp4`, `canard-vertical.mp4`, `lapin-vertical.mp4`, `crochet-vertical.mp4`, `ours-vertical.mp4`) ne sont pas versionnées.
+Le rendu de la démo prend environ 6 minutes sur 4 cœurs. Les vidéos produites (`motion-demo.mp4`, `motion-demo-vertical.mp4`, `scroll-vertical.mp4`, `memoire.mp4`, `domino.mp4`, `canard-vertical.mp4`, `lapin-vertical.mp4`, `crochet-vertical.mp4`, `ours-vertical.mp4`, `milieu.mp4`) ne sont pas versionnées.
 
 Pour contrôler sans tout rendre, une planche contact à 2 images/s :
 
@@ -153,6 +158,16 @@ for g in ours objets lieux; do for k in 0 1 2 3; do python src/ours3d.py $g buil
 python src/ours_images.py build/ours3d
 ```
 
+Pour « Vous allez abandonner cette vidéo » : préfixe `milieu`, même voix. `milieu_voix.py` répartit les silences pour que la phrase 11 (« Vous y êtes ») tombe 40 s après l'annonce ; la durée du film en découle : deux fois cet instant.
+
+```bash
+python src/prise_vox.py film <dossier VoxCPM2> milieu assets/voix/reference.wav prises 1 -1 2 3
+ACCENT=<dossier wav2vec2 français> python src/montage_voix.py milieu montee.wav prises/prise_*.wav
+python src/milieu_voix.py montee.wav
+for g in escargot objets vallee; do for k in 0 1 2 3; do python src/milieu3d.py $g build/milieu3d $k 4 & done; wait; done
+python src/milieu_images.py build/milieu3d
+```
+
 Sources des chiffres : L. A. Whitehead, *Domino « chain reaction »*, American Journal of Physics, 1983 (un domino en renverse un autre 1,5 fois plus grand ; 5 mm × 1,5²⁸ = 426 m). J. Nunes et X. Drèze, *The Endowed Progress Effect*, Journal of Consumer Research, 2006 (300 cartes, 19 % contre 34 %).
 
 « Suivez la balle » cite D. J. Simons et C. F. Chabris, *Gorillas in our midst*, Perception, 1999 (environ la moitié des observateurs n'ont pas remarqué la personne déguisée en gorille).
@@ -162,5 +177,7 @@ Le tour de « Je vais lire dans vos pensées » reprend l'idée de la carte pens
 « Cette vidéo va vous garder jusqu'à la fin » s'appuie sur R. A. Abrams et S. E. Christ, *Motion onset captures attention*, Psychological Science, 2003 (un mouvement qui démarre attire l'attention) ; T. Farroni et coll., *Eye contact detection in humans from birth*, PNAS, 2002 (des nouveau-nés de 2 à 5 jours préfèrent un visage au regard direct) ; R. Kivetz et coll., *The Goal-Gradient Hypothesis Resurrected*, Journal of Marketing Research, 2006 (l'effort augmente à l'approche du but) ; G. Loewenstein, *The Psychology of Curiosity*, Psychological Bulletin, 1994 (la curiosité naît d'un manque d'information).
 
 « Ne pensez pas à un ours blanc » s'appuie sur D. M. Wegner et coll., *Paradoxical effects of thought suppression*, Journal of Personality and Social Psychology, 1987 (cinq minutes, une cloche à chaque ours : plus d'une fois par minute en moyenne ; se rabattre sur une voiture rouge réduisait le retour de la pensée) et D. M. Wegner, *Ironic processes of mental control*, Psychological Review, 1994 (chasser une pensée oblige à la surveiller). La position des ours sur la frise des cinq minutes est une illustration.
+
+« Vous allez abandonner cette vidéo » s'appuie sur A. Bonezzi, C. M. Brendl et M. De Angelis, *Stuck in the Middle: The Psychophysics of Goal Pursuit*, Psychological Science, 2011 (la motivation baisse au milieu d'un effort) ; M. Touré-Tillery et A. Fishbach, *The End Justifies the Means, but Only in the Middle*, Journal of Experimental Psychology: General, 2012 (cinq formes à découper : la première et la dernière sont plus soignées que celles du milieu) ; M. Koo et A. Fishbach, *The Small-Area Hypothesis*, Journal of Consumer Research, 2012 (regarder la plus petite part, faite ou restante, motive davantage). Les étoiles et leurs pointes coupées sont une illustration, pas les formes de l'étude.
 
 Polices : Bricolage Grotesque, JetBrains Mono et Geist (licence OFL).
