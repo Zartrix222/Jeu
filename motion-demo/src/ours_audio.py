@@ -31,7 +31,7 @@ for s in I["sons"]:
     elif y == "depart": pose(B, t, cloche(76, 1.2), .10, 0, .5); pose(B, t, clic(1700, .05, 90), .26, 0, .2)
     elif y == "range": pose(B, t, air(.5, .5, 300, 3800), .16, .1, .1)
     elif y == "tic": f = s.get("fin"); pose(B, t, bois((1180 if i % 2 else 940) * (1.12 if f else 1), .06, 70), .115 if f else .062, .25 if i % 2 else -.25, .15); f and pose("motif", t, verre(72 + (i - 24), .8), .035, 0, .5)
-    elif y == "ours": signature(t, .17, .55 * np.sin(i * 2.1), 0); pose(B, t + .02, cloche(88, .5), .045, .3, .4)
+    elif y == "ours": signature(t, .11 if X["chasse"] < t < X["pareil"] else .17, .55 * np.sin(i * 2.1), 0); pose(B, t + .02, cloche(88, .5), .045, .3, .4)
     elif y == "fenetre": pose(B, t, air(.62, .55, 180, 3000), .22, 0, .2); pose(B, t + .44, grave(.4, 52, 12, 60), .22, 0, .1)
     elif y == "volet": pose(B, t, air(.46, .6, 260, 4000), .22, 0, .1); pose(B, t + .40, grave(.3, 60, 14, 60), .22)
     elif y == "sable": pose(B, t, neige(.5, 3000), .22, 0, .1)
@@ -42,7 +42,7 @@ for s in I["sons"]:
     elif y == "etoile": pose("motif", t, verre((79, 81, 84, 86, 88, 91, 93)[i], 1.8), .055, -.5 + .16 * i, 1.0)
     elif y == "trouve": pose(B, t, grave(.9, 46, 6, 90), .60, 0, .3); [pose("motif", t, pince(n, .5, 3800), .14, 0, .4) for n in (60, 66)]
     elif y == "chasse": pose(B, t - .1, air(.42, .4, 500, 5200), .30, -.3, .1); pose(B, t, claque(), .16, -.2, .2)
-    elif y == "glisse": pose(B, t, air(.85, .5, 380, 3400), .15, 0, .1); pose(B, t + .05, neige(.7, 2600), .10, .6 * s["s"], .1); pose("motif", t, glisse(300 + 40 * i, 620 + 40 * i, .5, 4), .035, 0, .3)
+    elif y == "glisse": pose(B, t, air(.85, .5, 380, 3400), .085, 0, .1); pose(B, t + .05, neige(.7, 2600), .06, .6 * s["s"], .1); pose("motif", t, glisse(300 + 40 * i, 620 + 40 * i, .5, 4), .035, 0, .3)
     elif y == "carte": pose(B, t, air(.3, .5, 600, 4200), .13, .5 - .5 * i); pose(B, t + .16, clic(900 + 120 * i, .04, 100), .16, 0, .2)
     elif y == "stop": pose(B, t, grave(1.0, 46, 6, 110), .85, 0, .3); pose(B, t, claque(), .26, 0, .3); [pose("motif", t, cloche(n, 1.4), .07, 0, .6) for n in (67, 72)]
     elif y == "compte": pose(B, t, bois(700 + 45 * i, .06, 70), .15, -.4, .1)

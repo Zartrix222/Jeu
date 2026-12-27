@@ -163,7 +163,7 @@ def glisse(a):                                                                 #
 L = {}
 for i in range(13): L[f"assis_{i:02d}"] = (900, 900, 1, 24, pose(lambda i=i: tourne(-42 + 7 * i)))
 for i in range(6): L[f"coucou_{i}"] = (900, 900, 1, 24, pose(lambda i=i: tourne(6, leve=(4, 100 + 11 * i))))
-for i in range(3): L[f"lunettes_{i}"] = (900, 900, 1, 24, pose(lambda i=i: tourne(-14 + 14 * i, lunettes=True))); L[f"cravate_{i}"] = (900, 900, 1, 24, pose(lambda i=i: tourne(0, cravate=True)[1].__setattr__("rotation_euler", (0, 0, rad(-20 + 20 * i))))); L[f"cache_{i}"] = (900, 900, 1, 24, pose(lambda i=i: tete_seule(-24 + 24 * i)))
+for i in range(9): L[f"lunettes_{i}"] = (900, 900, 1, 24, pose(lambda i=i: tourne(-14 + 3.5 * i, lunettes=True))); L[f"cravate_{i}"] = (900, 900, 1, 24, pose(lambda i=i: tourne(0, cravate=True)[1].__setattr__("rotation_euler", (0, 0, rad(-20 + 5 * i))))); L[f"cache_{i}"] = (900, 900, 1, 24, pose(lambda i=i: tete_seule(-24 + 6 * i)))
 L["clin"] = (900, 900, 1, 24, pose(lambda: tourne(0, ferme=1))); L["pattes"] = (900, 900, 1, 24, pose(pattes)); L["glisse"] = (1100, 700, 1, 24, pose(lambda: glisse(48), 3.6, 9, .62)); L["gros"] = (2000, 2000, 1, 20, pose(lambda: tourne(6)))
 L["macro"] = (1080, 1920, 1, 16, pose(lambda: tourne(6), .651, 9, None))                 # la fourrure de « gros », vue 9,5 fois plus près : première image du film
 L["place_0"] = (900, 900, 1, 24, pose(lambda: tourne(4), 2.9, 32, .9)); L["place_1"] = (900, 900, 1, 24, pose(lambda: tourne(-16, leve=(118, 118)), 2.9, 32, .9))
