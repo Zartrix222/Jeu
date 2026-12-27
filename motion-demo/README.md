@@ -12,7 +12,7 @@ Films en motion design (60 i/s) entièrement écrits en code : image, voix, musi
 - **« Ne pensez pas à un ours blanc »** : pourquoi une pensée revient dès qu'on essaie de la chasser, vertical, un peu plus d'une minute. Trente secondes au chronomètre, un ours caché dans chaque scène et un compteur qui les additionne ; puis une voiture rouge prend sa place. La dernière image rejoint la première.
 - **« Vous allez abandonner cette vidéo »** : pourquoi la motivation s'effondre au milieu, horizontal, environ une minute et demie. L'abandon est annoncé pour dans quarante secondes ; ces quarante secondes finissent au milieu exact de la vidéo. La barre du bas a la forme d'une vallée et montre la vraie position de lecture.
 - **« On est demain ! »** : engueulade pour ceux qui remettent tout à demain, horizontal et vertical, environ une minute et quart. Un réveil furieux, dont les aiguilles sont les sourcils, démonte les excuses une par une. Il donne « une minute » : le compte à rebours affiché dure exactement 60 secondes, puis il met le spectateur dehors.
-- **« Décolle ! »** : motivation criée, vertical, environ une minute, en vraie 3D (WebGL). Une fusée brûle les trois quarts de son carburant rien que pour le départ ; un bonhomme orange, lui, recompte « trois, deux, un… » et trouve chaque fois une excuse pour ne pas appuyer. La fin (flammes) enchaîne sur la première image (allumage).
+- **« Décolle ! »** : motivation criée, horizontal ou vertical, environ une minute, en vraie 3D (WebGL). Une fusée brûle les trois quarts de son carburant rien que pour le départ ; un bonhomme orange, lui, recompte « trois, deux, un… » et trouve chaque fois une excuse pour ne pas appuyer. La fin (flammes) enchaîne sur la première image (allumage).
 
 | Fichier | Rôle |
 |---|---|
@@ -48,7 +48,7 @@ Films en motion design (60 i/s) entièrement écrits en code : image, voix, musi
 | `src/demain.html`, `src/demain.js`, `src/reveil.js` | « On est demain ! ». Un seul personnage traverse tout le film : `va()` pose ses étapes, `reveil.js` le dessine (corps en 3D, visage, bras souples). La fonction `L(horizontal, vertical)` donne la mise en page des deux formats. |
 | `src/demain3d.py`, `src/demain_images.py` | Réveil sous 21 angles, jaune et rouge, gants, lit, abribus, bus, rideau (Blender Cycles), puis rangement dans `assets/demain/`. |
 | `src/demain_voix.py`, `src/demain_bouche.py`, `src/demain_audio.py` | Voix (choix des prises, « Trois » 60 s après « une minute »), lèvres (lettre par lettre), bande-son qui monte d'un demi-ton à chaque excuse et s'arrête pour la phrase calme. |
-| `src/decolle.html`, `src/decolle.js` | « Décolle ! ». Un décor 3D par plan ; `cam()` pose les étapes de la caméra, `PLANS` enchaîne les plans, tout est calé sur les mots de `voix.js`. |
+| `src/decolle.html`, `src/decolle.js` | « Décolle ! ». Un décor 3D par plan ; `cam()` pose les étapes de la caméra, `PLANS` enchaîne les plans, tout est calé sur les mots de `voix.js`. En large, `CADRE` décale le sujet et `LV(large, debout)` donne la valeur de chaque format. |
 | `src/neon.js`, `src/fusee.js`, `src/lib/three.js` | Petit moteur 3D des films « néon » : flou de mouvement et profondeur de champ (6 à 30 sous-images additionnées), halo, textes nets, bonhomme articulé, sol quadrillé ; fusée réaliste ou en néon, flammes, fumée, salle bleue. `three.js` (licence MIT) est regroupé en un seul fichier. |
 | `src/decolle_voix.py`, `src/decolle_audio.py` | Voix (choix des prises, silences) et bande-son (moteur de fusée, bips, musique). |
 | `src/alignement.py` | Instant exact de chaque lettre dans un enregistrement (alignement forcé). |
@@ -73,10 +73,11 @@ pip install numpy scipy soundfile
 ./rendre.sh milieu              # « Vous allez abandonner cette vidéo », 1920×1080
 ./rendre.sh demain              # « On est demain ! », 1920×1080
 ./rendre.sh demain vertical     # la même, 1080×1920
-./rendre.sh decolle             # « Décolle ! », 1080×1920
+./rendre.sh decolle             # « Décolle ! », 1920×1080
+./rendre.sh decolle vertical    # la même en 1080×1920
 ```
 
-Le rendu de la démo prend environ 6 minutes sur 4 cœurs. Les vidéos produites (`motion-demo.mp4`, `motion-demo-vertical.mp4`, `scroll-vertical.mp4`, `memoire.mp4`, `domino.mp4`, `canard-vertical.mp4`, `lapin-vertical.mp4`, `crochet-vertical.mp4`, `ours-vertical.mp4`, `milieu.mp4`, `demain.mp4`, `demain-vertical.mp4`, `decolle-vertical.mp4`) ne sont pas versionnées.
+Le rendu de la démo prend environ 6 minutes sur 4 cœurs. Les vidéos produites (`motion-demo.mp4`, `motion-demo-vertical.mp4`, `scroll-vertical.mp4`, `memoire.mp4`, `domino.mp4`, `canard-vertical.mp4`, `lapin-vertical.mp4`, `crochet-vertical.mp4`, `ours-vertical.mp4`, `milieu.mp4`, `demain.mp4`, `demain-vertical.mp4`, `decolle.mp4`, `decolle-vertical.mp4`) ne sont pas versionnées.
 
 Pour contrôler sans tout rendre, une planche contact à 2 images/s :
 
