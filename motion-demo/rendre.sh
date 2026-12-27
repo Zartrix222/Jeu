@@ -8,6 +8,7 @@
 #   ./rendre.sh canard     1080×1920  ->  canard-vertical.mp4 (« Suivez la balle »)
 #   ./rendre.sh lapin      1080×1920  ->  lapin-vertical.mp4 (« Je vais lire dans vos pensées »)
 #   ./rendre.sh crochet    1080×1920  ->  crochet-vertical.mp4 (« Cette vidéo va vous garder jusqu'à la fin »)
+#   ./rendre.sh ours       1080×1920  ->  ours-vertical.mp4 (« Ne pensez pas à un ours blanc »)
 set -euo pipefail
 cd "$(dirname "$0")"; mkdir -p build
 SORTIE=motion-demo; if [ "${1:-}" = vertical ]; then export VERTICAL=1; SORTIE=motion-demo-vertical; fi
@@ -22,7 +23,7 @@ case "${1:-}" in memoire|domino)
   if [ "$1" = memoire ]; then images assets/memoire/scene.mp4 scene; else images assets/domino/chaine.mp4 chaine; fi
   node src/partition.js "build/$1.json"; DUREE=$(node -p "require('./build/$1.json').duree"); python3 "src/$1_audio.py" "build/$1.json" $SON
 esac
-case "${1:-}" in canard|lapin|crochet)
+case "${1:-}" in canard|lapin|crochet|ours)
   export VERTICAL=1 FILM=$1; SORTIE=$1-vertical; SON=build/$1.wav
   if [ "$1" = crochet ]; then node src/crochet_vignettes.js; fi      # le film montre ses propres images
   node src/partition.js "build/$1.json"; DUREE=$(node -p "require('./build/$1.json').duree"); python3 "src/$1_audio.py" "build/$1.json" $SON

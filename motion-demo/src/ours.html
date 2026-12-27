@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr" class="v">
+<meta charset="utf-8">
+<title>Ne pensez pas à un ours blanc</title>
+<style>
+@font-face { font-family: Geist; src: url(../assets/geist.woff2); font-weight: 100 900; }
+:root { --nuit: #050d22; --encre: #0a1c44; --rouge: #e3141c; --jaune: #ffc52e; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #fff; }
+#stage { position: absolute; inset: 0; overflow: hidden; font-family: Geist; font-weight: 700; letter-spacing: -.045em; line-height: 1; color: #fff; }
+.scene { isolation: isolate; position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+.abs, .layer { position: absolute; left: 0; top: 0; }
+.txt { position: absolute; white-space: nowrap; }
+.w { display: inline-block; white-space: pre; }
+.ciel { background: radial-gradient(900px 760px at 50% 52%, #c9e9ff 0%, rgba(201, 233, 255, 0) 70%), linear-gradient(#79c1ff, #57a9f8 60%, #8fcbff); color: var(--encre); }
+.glace { background: radial-gradient(900px 800px at 14% 10%, #ffffff 0%, rgba(255, 255, 255, 0) 70%), radial-gradient(1000px 900px at 94% 90%, #b5dbff 0%, rgba(181, 219, 255, 0) 70%), #e6f3ff; color: var(--encre); }
+.nuit { background: radial-gradient(1000px 1100px at 50% 56%, #17346f 0%, #0a1a40 50%, #050d22 100%); }
+.creme { background: radial-gradient(900px 800px at 50% 55%, #fff3c9 0%, #ffd873 70%, #ffca4d 100%); color: var(--encre); }
+.ete { background: linear-gradient(#ffd9a0 0%, #ffe9c4 30%, #fff4de 53%); color: var(--encre); }
+.sol { background: linear-gradient(#3f8df0, #2f78e0); }
+.pastille { position: absolute; display: flex; align-items: center; justify-content: center; white-space: nowrap; border-radius: 99px; letter-spacing: -.03em; }
+.num { font-variant-numeric: tabular-nums; }
+.carton { position: absolute; border-radius: 48px; overflow: hidden; background: #fff; box-shadow: 0 40px 110px rgba(10, 40, 100, .22); }
+canvas { position: absolute; left: 0; top: 0; }
+</style>
+<div id="stage"></div>
+<script>window.VERTICAL = true; window.TON = { clair: '#9fd6ff', vif: '#2f86f0', sombre: '#0b3f99', blanc: '#f4fbff' };</script>
+<script src="../assets/ours/voix.js"></script>
+<script src="outils.js"></script>
+<script src="explic.js"></script>
+<script src="ours.js"></script>
+</html>
