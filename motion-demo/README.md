@@ -15,6 +15,7 @@ Films en motion design (60 i/s) entièrement écrits en code : image, voix, musi
 - **« Décolle ! »** : motivation criée, horizontal ou vertical, environ une minute, en vraie 3D (WebGL). Une fusée brûle les trois quarts de son carburant rien que pour le départ ; un bonhomme orange, lui, recompte « trois, deux, un… » et trouve chaque fois une excuse pour ne pas appuyer. La fin (flammes) enchaîne sur la première image (allumage).
 - **« Lâche rien ! »** : persévérance et business, horizontal ou vertical, environ une minute, même style que « Décolle ! ». Le film se fait d'abord passer pour une vidéo « vingt mille euros par mois sans rien faire » : tout est coupé net à « Étape une… ». Ensuite, un bonhomme creuse dix trous d'un mètre alors que l'or était à dix mètres ; la vraie « étape une » n'arrive qu'à la fin.
 - **« Personne te regarde ! »** : la peur du regard des autres, horizontal ou vertical, environ une minute, même style. Le film commence comme un film d'horreur (des dizaines d'yeux géants, « Bouge pas. Tout le monde te regarde. ») et s'arrête net : les yeux étaient des ballons. Il raconte ensuite une vraie expérience de psychologie (Gilovich, Medvec et Savitsky, « The spotlight effect in social judgment », *Journal of Personality and Social Psychology*, 2000) : des étudiants portant un t-shirt gênant croyaient que presque la moitié des autres l'avaient remarqué ; en réalité, moins d'un quart.
+- **« Recharge ! »** : le manque de sommeil, horizontal ou vertical, environ une minute, même style. Le film imite une alerte de téléphone (« Batterie faible. Il te reste trois pour cent. ») et s'arrête net : c'est toi qui es à trois pour cent. Le personnage est en verre et sa charge se voit dans son corps. Il raconte une vraie expérience (Van Dongen, Maislin, Mullington et Dinges, « The cumulative cost of additional wakefulness », *Sleep*, 2003) : deux semaines à six heures au lit par nuit ou moins, et des performances comparables à celles d'une ou deux nuits blanches, sans que les participants s'en rendent vraiment compte.
 
 | Fichier | Rôle |
 |---|---|
@@ -60,7 +61,10 @@ Films en motion design (60 i/s) entièrement écrits en code : image, voix, musi
 | `src/theatre.js` | Son décor : yeux réalistes ou en néon, théâtre et foule de 171 spectateurs (un seul modèle répété, qui passe d'une pose à l'autre), miroirs, micro, téléphone, plongeoir, t-shirt. |
 | `src/film_neon.js` | Outils communs aux films « néon » parlés : instants des mots, caméra, légendes, gros mots, montage. |
 | `src/regard_voix.py`, `src/regard_audio.py` | Voix et bande-son. |
-| `src/sons_neon.py` | Instruments communs aux bandes-son de « Décolle ! », « Lâche rien ! » et « Personne te regarde ! ». |
+| `src/batterie.html`, `src/batterie.js` | « Recharge ! », construit comme les trois précédents. |
+| `src/chambre.js` | Son décor : bonhomme de verre avec son niveau de charge, téléphone, prise, lit qui devient une batterie, réveil, horloge, tasse, pompe, écrans, mur. |
+| `src/batterie_voix.py`, `src/batterie_audio.py` | Voix et bande-son. |
+| `src/sons_neon.py` | Instruments communs aux bandes-son de « Décolle ! », « Lâche rien ! », « Personne te regarde ! » et « Recharge ! ». |
 | `src/alignement.py` | Instant exact de chaque lettre dans un enregistrement (alignement forcé). |
 | `src/prise_vox.py`, `src/montage_voix.py` | Voix plus vivante (VoxCPM2) : plusieurs prises dirigées, puis montage de la meilleure version de chaque phrase. Sert à « Citron. Clé. Nuage. », à « Ne pensez pas à un ours blanc » et à « Vous allez abandonner cette vidéo ». |
 | `src/explic.js`, `src/prise.py`, `src/rythme.py`, `src/synthe.py`, `src/blend.py` | Ce que partagent les vidéos à voix horodatée : mise en scène, enregistrement de la voix, silences, instruments, outils 3D. |
@@ -89,9 +93,11 @@ pip install numpy scipy soundfile
 ./rendre.sh creuse vertical     # la même en 1080×1920
 ./rendre.sh regard              # « Personne te regarde ! », 1920×1080
 ./rendre.sh regard vertical     # la même en 1080×1920
+./rendre.sh batterie            # « Recharge ! », 1920×1080
+./rendre.sh batterie vertical   # la même en 1080×1920
 ```
 
-Le rendu de la démo prend environ 6 minutes sur 4 cœurs. Les vidéos produites (`motion-demo.mp4`, `motion-demo-vertical.mp4`, `scroll-vertical.mp4`, `memoire.mp4`, `domino.mp4`, `canard-vertical.mp4`, `lapin-vertical.mp4`, `crochet-vertical.mp4`, `ours-vertical.mp4`, `milieu.mp4`, `demain.mp4`, `demain-vertical.mp4`, `decolle.mp4`, `decolle-vertical.mp4`, `creuse.mp4`, `creuse-vertical.mp4`, `regard.mp4`, `regard-vertical.mp4`) ne sont pas versionnées.
+Le rendu de la démo prend environ 6 minutes sur 4 cœurs. Les vidéos produites (`motion-demo.mp4`, `motion-demo-vertical.mp4`, `scroll-vertical.mp4`, `memoire.mp4`, `domino.mp4`, `canard-vertical.mp4`, `lapin-vertical.mp4`, `crochet-vertical.mp4`, `ours-vertical.mp4`, `milieu.mp4`, `demain.mp4`, `demain-vertical.mp4`, `decolle.mp4`, `decolle-vertical.mp4`, `creuse.mp4`, `creuse-vertical.mp4`, `regard.mp4`, `regard-vertical.mp4`, `batterie.mp4`, `batterie-vertical.mp4`) ne sont pas versionnées.
 
 Pour contrôler sans tout rendre, une planche contact à 2 images/s :
 
@@ -204,7 +210,7 @@ python src/demain_bouche.py <dossier wav2vec2 français>
 cd src && python demain3d.py ../build/demain3d 0 1 && python demain_images.py ../build/demain3d
 ```
 
-Pour « Décolle ! » : préfixe `decolle`, mêmes étapes. La voix est celle d'un homme qui crie, très vite : `assets/voix/homme_crie.wav` a été inventée par VoxCPM2 à partir d'une simple description (aucun enregistrement en modèle), `homme_pose.wav` est la même voix sans cri, pour l'introduction et la phrase calme (`REFS`). `decolle_voix.py` découpe les prises (`CHOIX`, `AUTRES`) et règle les silences. La musique (`decolle_audio.py`) est originale : un synthé en doubles croches qui ne s'arrête qu'avant « Écoute-moi », une basse tenue, presque pas de batterie ; `PISTES=chemin` écrit musique, voix et fond séparément. Les images viennent du navigateur (WebGL), sans Blender. `src/lib/three.js` se refait avec `npx esbuild` (format `iife`, nom global `THREE`) à partir de `three` et de ses modules `LineSegments2`, `LineSegmentsGeometry`, `LineMaterial`, `RoundedBoxGeometry` et `mergeGeometries`. « Lâche rien ! » (préfixe `creuse`) et « Personne te regarde ! » (préfixe `regard`) reprennent cette voix et ces étapes.
+Pour « Décolle ! » : préfixe `decolle`, mêmes étapes. La voix est celle d'un homme qui crie, très vite : `assets/voix/homme_crie.wav` a été inventée par VoxCPM2 à partir d'une simple description (aucun enregistrement en modèle), `homme_pose.wav` est la même voix sans cri, pour l'introduction et la phrase calme (`REFS`). `decolle_voix.py` découpe les prises (`CHOIX`, `AUTRES`) et règle les silences. La musique (`decolle_audio.py`) est originale : un synthé en doubles croches qui ne s'arrête qu'avant « Écoute-moi », une basse tenue, presque pas de batterie ; `PISTES=chemin` écrit musique, voix et fond séparément. Les images viennent du navigateur (WebGL), sans Blender. `src/lib/three.js` se refait avec `npx esbuild` (format `iife`, nom global `THREE`) à partir de `three` et de ses modules `LineSegments2`, `LineSegmentsGeometry`, `LineMaterial`, `RoundedBoxGeometry` et `mergeGeometries`. « Lâche rien ! » (préfixe `creuse`), « Personne te regarde ! » (préfixe `regard`) et « Recharge ! » (préfixe `batterie`) reprennent cette voix et ces étapes.
 
 ```bash
 python src/prise_vox.py film <dossier VoxCPM2> decolle assets/voix/homme_crie.wav prises 1 2 3 4
@@ -228,3 +234,5 @@ Polices : Bricolage Grotesque, JetBrains Mono et Geist (licence OFL).
 « On est demain ! » reprend deux idées : agir d'abord, l'envie suit souvent (principe de l'activation comportementale, étudiée surtout chez des personnes dépressives : [université du Michigan](https://medicine.umich.edu/sites/default/files/content/downloads/Behavioral-Activation-for-Depression.pdf)) ; et on imagine volontiers son « moi de demain » comme quelqu'un d'autre ([UCLA](https://newsroom.ucla.edu/stories/the-stranger-within-connecting-with-our-future-selves)). Les « quatre heures de téléphone » et l'heure affichée sont des exemples, pas des statistiques.
 
 « Décolle ! » : le premier étage de la Saturn V emportait 2 077 t des 2 627 t d'ergols de la fusée ([S-IC](https://en.wikipedia.org/wiki/S-IC), [masses au sol, NASA](https://www.nasa.gov/wp-content/uploads/static/history/SP-4029/Apollo_18-19_Ground_Ignition_Weights.htm)), soit environ 79 %, brûlés en 168 secondes ([Saturn V](https://en.wikipedia.org/wiki/Saturn_V)) : « les trois quarts en moins de trois minutes ». Vingt minutes par jour pendant un an font 121,7 heures, arrondies à 120.
+
+« Recharge ! » s'appuie sur H. P. A. Van Dongen et coll., *The cumulative cost of additional wakefulness*, Sleep, 2003, 26(2):117-126 ([résumé](https://pubmed.ncbi.nlm.nih.gov/12683469/)) : quatre, six ou huit heures au lit pendant quatorze jours ; à six heures ou moins, les déficits atteignaient ceux de une à deux nuits sans dormir, et les participants en avaient peu conscience. Seul le résumé a été lu, d'où la formule prudente « comme après une nuit blanche ». « Trois pour cent », les mois qui passent et la foule sont des images, pas des mesures.
