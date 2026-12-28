@@ -1,0 +1,22 @@
+// Ce que partagent les films néon parlés : instants des mots, bruitages, caméra, légendes et gros mots. À charger après neon.js, et après voix.js.
+const VX = window.VOIX, M = (i, k = 0) => VX[i].mots[k][1], FM = (i, k) => VX[i].mots[k][2], X = {}, SONS = [], son = (t, nom, o = {}) => SONS.push({ t: Math.max(0, t), nom, ...o });
+const arrondis = () => { for (const k in X) X[k] = Math.round(X[k] * 60) / 60; };      // une coupe tombe toujours entre deux images
+/* caméra : étapes [instant, position, regard, focale, allure], plus une main qui bouge un peu ; choc : [instant, force] */
+function cam(t, l, { main = 1, choc = [], ease = io2, roulis = 0 } = {}) {
+  let i = 0; while (i < l.length - 2 && t >= l[i + 1][0]) i++; const a = l[i], b = l[Math.min(i + 1, l.length - 1)], p = a === b ? 0 : (b[4] || ease)(P(t, a[0], b[0])), q = k => a[k].map((x, j) => mix(x, b[k][j], p)), pos = q(1), vue = q(2), d = Math.min(12, Math.hypot(pos[0] - vue[0], pos[1] - vue[1], pos[2] - vue[2])) * .006 * main;
+  let s = 0; for (const [c, f] of choc) if (t >= c && t < c + .9) s += f * Math.exp(-6 * (t - c)); const j = k => bruit(t * 1.1, k) * d + s * d * 2.2 * bruit(t * 23, k + 5);
+  E.cam.up.set(0, 1, 0); E.cam.position.set(pos[0] + j(1), pos[1] + j(2), pos[2] + j(3)); E.cam.lookAt(vue[0] + j(4) + s * d * bruit(t * 27, 21), vue[1] + j(5) + s * d * bruit(t * 25, 22), vue[2]); E.cam.fov = mix(a[3], b[3], p); if (roulis) E.cam.rotateZ(roulis); E.lentille = 0;
+}
+const NEON = { film: 0, halo: .42, seuil: .30, expo: 1, vign: .55, sat: 1.05, min: 8 }, BLEU = { film: 1, halo: .20, seuil: 1.0, expo: 1.0, vign: .35, sat: 1.08, min: 8 }, lin = x => x, ROUGE = C3('#ff2408'), CLAIR = C3('#fff3e6'), DORE = C3('#ffe2a0');
+/* textes : ST, légendes [ligne, mot de début, mot de fin exclu, retour à la ligne, hauteur] ; GR, gros mots */
+const typo = s => s.replace(/'/g, '’').replace(/ ([?!:])/g, '\u00a0$1'), TX = LV(1345, 540), TY = y => LV(y * .97 + 124, y);      // en large, tous les textes tiennent dans une colonne à droite
+const ST = [], GR = []; function legendes(l) { const brut = VX.map(l => { const r = []; for (const w of typo(l.texte).split(' ')) if (/[a-zàâéèêëîïôûùçœ0-9]/i.test(w)) r.push(w); else r[r.length - 1] += ' ' + w; return r; }); for (const [i, a, b, c, y = 285] of l) { const m = brut[i].slice(a, b), q = c ? [m.slice(0, c).join(' '), m.slice(c).join(' ')] : [m.join(' ')]; ST.push({ i, a, b, y, t0: M(i, a) - .06, t1: FM(i, b - 1), m: affiche(q, 78, { ombre: 'douce', esp: -.035, contour: '#120400' }) }); } ST.forEach((s, k) => { const n = ST[k + 1]; s.t1 = n && n.t0 - s.t1 < .45 ? n.t0 : s.t1 + .22; }); }
+const gros = (t0, t1, l, s, o = {}) => GR.push({ t0, t1, m: affiche(l, s, { ombre: o.or ? '#7a3a00' : o.bleu ? '#0a2c7a' : o.rouge ? '#5a0800' : '#c24300', esp: -.05, g: 900, inter: 1.06, contour: o.bleu ? '#0a2c7a' : '#1a0600', coul: o.or ? '#ffc22e' : o.rouge ? '#ff3a1a' : '#fff', ...o }), y: 455, k: 1.75, ...o }), chasse = () => { for (const s of ST) for (const g of GR) if (g.t0 > s.t0 && g.t0 < s.t1) s.t1 = g.t0 + .03; };      // un gros mot chasse la légende
+function textes(t) {
+  hud.children.forEach(m => m.visible = false); for (const s of ST) if (t >= s.t0 && t < s.t1) { const p = out(P(t, s.t0, s.t0 + .13)); s.m.met(TX, (DEBOUT ? s.y : TY(285)) + 14 * (1 - p), mix(.94, 1, p), 0, p * (1 - P(t, s.t1 - .05, s.t1))); }
+  for (const g of GR) if (t >= g.t0 && t < g.t1) { const p = P(t, g.t0, g.t0 + .20), q = g.k === 1 ? out(P(t, g.t0, g.t0 + .5)) : dos(p), j = g.k === 1 ? 0 : 12 * Math.exp(-14 * (t - g.t0)); g.m.met(TX + j * Math.sin(91 * t), (LV(g.yl, 0) || TY(g.y)) + j * Math.cos(77 * t) + (g.k === 1 ? 20 * (1 - q) : 0), mix(g.k, 1, q) * (1 + .018 * (t - g.t0)), 0, P(t, g.t0, g.t0 + (g.k === 1 ? .35 : .07)) * (1 - P(t, g.t1 - .06, g.t1))); }
+}
+let apres = null;      // ce qui doit être calculé une fois la caméra placée (fumée, mots face à la caméra)
+/* montage : PLANS [[instant, plan]…] ; CADRE [[instant, x, y, grossissement]…] décale le sujet dans le format large */
+function monteFilm(plans, cadres, duree, avant = () => {}) { window.PLANS = plans; poser = t => { t = borne(t, 0, duree - 1e-4); if (!DEBOUT) { let c = cadres[0]; for (const k of cadres) if (t >= k[0]) c = k; E.dx = c[1]; E.dy = c[2] || 0; E.zoom = c[3] || 1; } E.flash = 0; E.noir = 0; E.fcoul = BLANC; let k = 0; while (k + 1 < plans.length && t >= plans[k + 1][0]) k++; avant(t); plans[k][1](t); if (apres) { apres(); apres = null; } textes(t); }; }
+const seek = (t, n) => photographie(t, n), echantillons = () => 1;
