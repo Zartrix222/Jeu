@@ -1,0 +1,67 @@
+"""Montage d'une voix qui sonne vraie : on garde les prises continues, avec leurs respirations, leurs silences et leurs écarts de force.
+Rien n'est recollé mot à mot ni nivelé. On ajoute seulement : une pause là où l'image en a besoin (remplie du bruit de la pièce, jamais de silence absolu), et une reprise de souffle entre deux idées.
+Texte à dire : « *mot » = mot dit mais absent des sous-titres ; « _mot » = mot des sous-titres que la voix avale (« Il y a » dit « y a »)."""
+import json, os, re
+import numpy as np, soundfile as sf
+from scipy.signal import butter, sosfiltfilt, resample_poly
+from alignement import Aligneur
+def dit(l): s = " ".join(m.lstrip("*") for m in l.split() if m[0] != "_"); return re.sub(r"([.!?] )([a-zà-ÿ])", lambda z: z[1] + z[2].upper(), s)
+def fond(a, b, n):                                        # raccord en fondu croisé de n échantillons
+    if len(a) < n or len(b) < n: return np.concatenate([a, b])
+    k = np.linspace(0, np.pi / 2, n); return np.concatenate([a[:-n], a[-n:] * np.cos(k) + b[:n] * np.sin(k), b[n:]])
+def niveau(x, sr, ms=10): h = int(sr * ms / 1000); n = len(x) // h; return 20 * np.log10(np.sqrt((x[:n * h].reshape(n, h) ** 2).mean(1)) + 1e-9), h
+def retouche(x, mots, plan, sr):
+    """plan : (instant, secondes ajoutées, secondes retirées, mot) ; on coupe au plus calme et on raccorde en fondu"""
+    f = int(.012 * sr); mots = [list(m) for m in mots]
+    for c, plus, moins, p in sorted(plan, reverse=True):
+        j = int(c * sr); d = plus - moins; g, q = (x[:j], x[j:]) if plus else (x[:int((c - moins / 2) * sr)], x[int((c + moins / 2) * sr):]); g = fond(g, np.zeros(int(plus * sr) + f), f) if plus else g; x = fond(g, q, f)
+        for m in mots[p:]: m[0] += d - f / sr; m[1] += d - f / sr
+    return x, mots
+def souffles(x, sr, mots):
+    """les respirations de la prise : du bruit d'air, plus faible que la voix, entre deux mots"""
+    d, h = niveau(x, sr); ref = np.percentile(d, 95); r = []
+    for u, v in [(0, mots[0][0])] + [(p[1], q[0]) for p, q in zip(mots, mots[1:])]:
+        a, b = int(u * sr / h) + 2, int(v * sr / h) - 2; k = [i for i in range(a, b) if ref - 48 < d[i] < ref - 17]
+        if len(k) < 14: continue
+        s = max(np.split(np.array(k), np.where(np.diff(k) > 2)[0] + 1), key=len)
+        if len(s) < 14: continue
+        y = x[s[0] * h:(s[-1] + 1) * h]; S = np.abs(np.fft.rfft(y * np.hanning(len(y)))) ** 2; f = np.fft.rfftfreq(len(y), 1 / sr); air = S[f > 700].sum() / S.sum()
+        if air > .45: r.append((s[0] * h / sr, (s[-1] + 1) * h / sr, float(d[s].max() - ref), float(air)))
+    return r
+def assemble(prises, script, groupes, choix, ecarts, pauses={}, serre={}, gains={}, sortie=None, maxi=.75):
+    """prises/idee_<graine>_<gg>.wav : une prise continue par groupe. ecarts : silence avant chaque groupe ; pauses : (ligne, mot) -> secondes ajoutées avant ce mot ; serre : (ligne, mot) -> silence le plus long admis avant ce mot"""
+    al = Aligneur(os.environ["ACCENT"]); lignes, piste, t, reserve = [], [], 0., []; lus = []
+    for g0, g1, *_ in groupes:
+        x, sr = sf.read(f"{prises}/idee_{choix[g0]}_{g0:02d}.wav"); x = x if x.ndim == 1 else x.mean(1); M = [(i, m) for i in range(g0, g1 + 1) for m in script[i].split() if m[0] != "_" and any(c.isalnum() for c in m)]
+        r = al.mots(x, sr, [m.lstrip("*") for _, m in M]); s = souffles(x, sr, r); lus.append((x, sr, M, r, s)); reserve += [(x[int(a * sr):int(b * sr)], b - a, n) for a, b, n, _ in s if .16 < b - a < .55 and n > -40]
+    reserve.sort(key=lambda q: -q[2]); print(len(reserve), "respirations dans les prises :", " ".join(f"{q[1]:.2f}s/{q[2]:.0f}dB" for q in reserve[:12]))
+    for n, ((g0, g1, *_), (x, sr, M, r, s)) in enumerate(zip(groupes, lus)):
+        deb = next((a for a, b, *_ in s if b < r[0][0] + .02), None); c0 = max(0, (deb if deb is not None else r[0][0]) - .06); c1 = min(len(x) / sr, r[-1][1] + .30); y = x[int(c0 * sr):int(c1 * sr)].copy(); w = [[a - c0, b - c0] for a, b in r]
+        k = int(.02 * sr); y[:k] *= np.linspace(0, 1, k); k = min(len(y), int(.16 * sr)); y[-k:] *= np.linspace(1, 0, k) ** 1.5; d, h = niveau(y, sr, 5); rang = {}
+        for q, (i, m) in enumerate(M): rang.setdefault(i, []).append(q)
+        plan = []                                          # retouches de durée, de la fin vers le début
+        for i, qs in rang.items():
+            vus = [q for q in qs if M[q][1][0] != "*"]; noms = script[i].split(); idx = [j for j, m in enumerate([m for m in noms if m[0] != "*" and any(c.isalnum() for c in m)]) if m[0] != "_"]
+            for j, q in zip(idx, vus):
+                p = q - 1 if q and M[q - 1][1][0] == "*" and M[q - 1][0] == i else q; dp = pauses.get((i, j), 0); lim = serre.get((i, j), maxi)
+                if p == 0: continue
+                u, v = w[p - 1][1], w[p][0]; vide = v - u
+                if dp > 0 or vide > lim: a, b = int((u - .04) * sr / h), max(int((v + .02) * sr / h), int((u - .04) * sr / h) + 1); c = (a + int(np.argmin(np.convolve(d, np.ones(3) / 3, "same")[a:b]))) * h / sr; plan.append((c, dp if dp > 0 else 0, max(0, vide - lim) if dp <= 0 else 0, p))
+        y, w = retouche(x[int(c0 * sr):int(c1 * sr)].copy(), [[a - c0, b - c0] for a, b in r], plan, sr); k = int(.02 * sr); y[:k] *= np.linspace(0, 1, k); k = min(len(y), int(.16 * sr)); y[-k:] *= np.linspace(1, 0, k) ** 1.5; y *= gains.get(g0, 1)
+        t += ecarts[g0]
+        if deb is None and n and reserve and ecarts[g0] > .38: z, dz, _ = reserve[(n * 3) % min(6, len(reserve))]; k = int(.03 * sr); z = z.copy() * gains.get(g0, 1) * .85; z[:k] *= np.linspace(0, 1, k); z[-k:] *= np.linspace(1, 0, k); piste.append((max(0, t - dz - .02), z))
+        piste.append((t, y))
+        for i, qs in rang.items():
+            vus = [q for q in qs if M[q][1][0] != "*"]; noms = [m for m in script[i].split() if m[0] != "*" and any(c.isalnum() for c in m)]; mots, it = [], iter(vus); parle = [next(it) if m[0] != "_" else None for m in noms]
+            for j, m in enumerate(noms):
+                q = parle[j]
+                if q is None: s_ = next(z for z in parle[j:] if z is not None); a, b = w[s_][0] - .04, w[s_][0]
+                else: a, b = w[q]
+                mots.append([m.lstrip("_"), round(t + a, 3), round(t + max(b, a + .06), 3)])
+            lignes.append(dict(texte=" ".join(z[0] for z in mots), t=mots[0][1], dur=round(mots[-1][2] - mots[0][1], 3), mots=mots))
+        t += len(y) / sr - .30
+    tout = np.zeros(int((t + 1.2) * sr))
+    for u, y in piste: j = int(u * sr); tout[j:j + len(y)] += y[:len(tout) - j]
+    # bruit de la pièce : même couleur que le fond des prises, très bas, sans trou
+    rng = np.random.default_rng(3); b = rng.standard_normal(len(tout)); b = sosfiltfilt(butter(1, [90, 2600], "band", fs=sr, output="sos"), b); ref = np.sqrt((tout[np.abs(tout) > .05 * np.abs(tout).max()] ** 2).mean()); tout += b / b.std() * ref * 10 ** (-50 / 20)
+    return lignes, tout / np.abs(tout).max() * .9, sr
