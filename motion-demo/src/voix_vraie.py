@@ -45,7 +45,7 @@ def assemble(prises, script, groupes, choix, ecarts, pauses={}, serre={}, gains=
             for j, q in zip(idx, vus):
                 p = q - 1 if q and M[q - 1][1][0] == "*" and M[q - 1][0] == i else q; dp = pauses.get((i, j), 0); lim = serre.get((i, j), maxi)
                 if p == 0: continue
-                u, v = w[p - 1][1], w[p][0]; vide = v - u
+                u, v = w[p - 1][1], w[p][0]; vide = v - u; v = min([v] + [a_ - c0 + .02 for a_, *_ in s if u - .05 < a_ - c0 < v])      # on coupe avant la reprise de souffle, qui reste collée au mot suivant
                 if dp > 0 or vide > lim: a, b = int((u - .04) * sr / h), max(int((v + .02) * sr / h), int((u - .04) * sr / h) + 1); c = (a + int(np.argmin(np.convolve(d, np.ones(3) / 3, "same")[a:b]))) * h / sr; plan.append((c, dp if dp > 0 else 0, max(0, vide - lim) if dp <= 0 else 0, p))
         y, w = retouche(x[int(c0 * sr):int(c1 * sr)].copy(), [[a - c0, b - c0] for a, b in r], plan, sr); k = int(.02 * sr); y[:k] *= np.linspace(0, 1, k); k = min(len(y), int(.16 * sr)); y[-k:] *= np.linspace(1, 0, k) ** 1.5; y *= gains.get(g0, 1)
         t += ecarts[g0]

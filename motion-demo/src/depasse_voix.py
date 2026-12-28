@@ -11,12 +11,14 @@ DIRE = ["Voici comment avoir une vie parfaite. Et ça prend dix secondes.", "Tu 
 GROUPES = [(0, 1, "Homme détendu, il parle à la caméra comme à un ami, sourire en coin, ton posé et naturel"),
            (2, 5, "Il s'emballe d'un coup, il secoue un ami, moqueur, spontané, puis amusé en racontant, puis stupéfait, comme dans une vraie conversation, on l'entend respirer"),
            (6, 9, "Il s'indigne avec le sourire, il démonte les mensonges un par un, il ralentit et il accélère, naturel, comme entre amis, on l'entend respirer"),
-           (10, 11, "Moqueur, puis très motivant, il pousse un ami à se concentrer, voix pleine, convaincu, sans théâtre"),
-           (12, 13, "Voix basse, tout près du micro, sincère, touché, il prend son temps, il respire entre les phrases"),
+           (10, 11, "Moqueur, puis motivant, il parle à un ami, il prend son temps, il articule bien, il appuie sur les mots importants, voix pleine, naturel"),
+           (12, 13, "Voix basse et douce, tout près du micro, sincère, touché, débit lent, il laisse des silences, il articule bien, il respire entre les phrases"),
            (14, 17, "Intense, il encourage un ami de tout son coeur, essoufflé, la voix monte peu à peu, il finit par crier de joie, éraillé, vrai")]
-STYLE = ""; CHOIX = {g[0]: 1 for g in GROUPES}
+STYLE = ""; CHOIX = {0: 2, 2: 1, 6: 1, 10: 1, 12: 1, 14: 1}
 ECARTS = {0: .30, 2: .62, 6: .50, 10: .55, 12: 1.30, 14: .95}      # silence avant chaque passage
-PAUSES, SERRE, GAINS = {}, {}, {}
+# le temps de voir : (ligne, mot) -> secondes ajoutées avant ce mot, le reste du rythme est celui de la prise
+PAUSES = {(3, 0): .30, (4, 0): .30, (5, 0): .30, (7, 0): .10, (8, 0): .35, (8, 2): .08, (8, 3): .28, (8, 6): .30, (9, 0): .30, (10, 8): .12, (11, 0): .35, (13, 10): .95, (15, 0): .25, (16, 0): .45, (16, 1): .30, (16, 2): .33, (17, 0): .28, (17, 1): 1.35}
+SERRE, GAINS = {}, {0: .9, 12: .72}
 if __name__ == "__main__":
     import voix_vraie as vv; d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "depasse"); L, x, sr = vv.assemble(sys.argv[1], DIRE, GROUPES, CHOIX, ECARTS, PAUSES, SERRE, GAINS)
     sf.write(d + "/voix.wav", x, sr); json.dump(L, open(d + "/voix.json", "w"), ensure_ascii=False, indent=1); open(d + "/voix.js", "w").write("window.VOIX = " + json.dumps(L, ensure_ascii=False) + ";\n")
