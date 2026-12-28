@@ -108,8 +108,8 @@ for k in range(int((DUR - X["go"]) / b) + 1):
 v, sr = sf.read(f"{A}/voix.wav"); assert sr == SR; calme = np.zeros(N); a, b = int((X["calme"] + .2) * SR), int((X["recompte"] - .1) * SR); calme[a:b] = 1; calme = np.clip(filt(calme, 6, o=1), 0, 1); v = traite_voix(filt(v, 95, "high", o=4), N); crie = np.tanh(2.1 * (v + .35 * filt(v, [2200, 5200], "band"))) * .60; v = v * calme * .92 + crie * (1 - calme)      # quand il crie : voix plus dense et plus tranchante
 voix = np.stack([v, v], 1); bus["reverb"] += voix * .05; rev = piece(bus["reverb"], N, 1.6, 4.0); env = filt(np.abs(v), 5, o=1); duck = (1 - .62 * np.clip(env / .08, 0, 1))[:, None]; vide = np.ones(N); vide[int((X["calme"] + .02) * SR):int((X["bord"] - .1) * SR)] = .55; vide[int((X["t2"] + .05) * SR):int((X["t1"] + .45) * SR)] = .8; vide[int((X["go"] + .03) * SR):int((X["go"] + .72) * SR)] = .60      # la voix passe devant
 bus[MU] += .35 * filt(bus[MU], 2600, "high", 1)
-fond = (bus[MU] * 1.30 * (1 - .55 * (1 - duck)) + (bus[B] * .72 + bus[Q] * .9) * (.42 + .58 * duck) + rev * .42 * (.35 + .65 * duck)) * filt(vide, 20, o=1)[:, None].clip(0, 1); f0 = filt(fond, 26, "high"); fond = f0; mix = fond + voix * 1.08
-mix[-int(.03 * SR):] *= np.linspace(1, .3, int(.03 * SR))[:, None]; mix = np.tanh(mix * 1.10) * .9; sf.write(sys.argv[2], mix, SR, subtype="PCM_24")
+fond = (bus[MU] * 1.14 * (1 - .55 * (1 - duck)) + (bus[B] * .72 + bus[Q] * .9) * (.42 + .58 * duck) + rev * .42 * (.35 + .65 * duck)) * filt(vide, 20, o=1)[:, None].clip(0, 1); f0 = filt(fond, 26, "high"); fond = f0; mix = fond + voix * 1.08
+mix[-int(.03 * SR):] *= np.linspace(1, .3, int(.03 * SR))[:, None]; mix = np.tanh(mix * .88) * .9; sf.write(sys.argv[2], mix, SR, subtype="PCM_24")
 if os.environ.get("PISTES"): [sf.write(f"{os.environ['PISTES']}_{k}.wav", x, SR) for k, x in (("musique", bus[MU] * .5), ("voix", voix * 1.08), ("fond", fond))]      # pistes séparées, pour les mesurer
 m = env > .035; db = lambda x: 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9); print(f"{DUR:.2f} s | crête {np.abs(mix).max():.2f} | voix {db(voix[m]):.1f} dB, fond {db(fond[m]):.1f} dB pendant la voix")
 if os.environ.get("NIVEAUX"):

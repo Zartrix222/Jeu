@@ -15,6 +15,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"; mkdir -p build
 SORTIE=motion-demo; if [ "${1:-}" = vertical ]; then export VERTICAL=1; SORTIE=motion-demo-vertical; fi
+AAC=(-c:a aac -b:a 320k -aac_tns 0 -aac_is 0 -aac_pns 0)      # sans ces outils : l'encodeur d'ffmpeg fabriquait un claquement
 IPS=60; DUREE=27; TACHES=${TACHES:-4}; SON=build/mix.wav
 if [ "${1:-}" = scroll ]; then                      # durée et bruitages viennent du film lui-même
   export VERTICAL=1 FILM=scroll; SORTIE=scroll-vertical; SON=build/scroll.wav
@@ -37,5 +38,5 @@ for i in $(seq -f %02g 0 $((DUREE - 1))); do echo "file 'seg_$i.mp4'"; done > bu
 [ -f $SON ] || python3 src/audio.py $SON
 ffmpeg -v error -y -f concat -safe 0 -i build/liste.txt -i $SON \
   -vf "noise=alls=3:allf=t,format=yuv420p" -c:v libx264 -preset medium -crf 18 -colorspace bt709 -color_primaries bt709 -color_trc bt709 \
-  -af "alimiter=limit=0.75:level=false" -c:a aac -b:a 192k -movflags +faststart -shortest "$SORTIE.mp4"
+  -af "alimiter=limit=0.75:level=false" "${AAC[@]}" -movflags +faststart -shortest "$SORTIE.mp4"
 echo "$SORTIE.mp4 prêt"
