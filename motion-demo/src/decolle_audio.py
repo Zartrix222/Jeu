@@ -64,50 +64,52 @@ for s in I["sons"]:
         while a < d - .05: pose(MU, t + a, claque(), .05 + .20 * (a / d) ** 1.5, .15 * (-1) ** k, .1); a += .235 * (1 - .62 * a / d); k += 1
     elif y == "depart": pose(B, t, explose(3.0), .92, 0, .2); pose(B, t, moteur(d, 1, .05, .06, 5200), .42)
     elif y == "passage": x = moteur(.62, 1, .5, .02, 7000); pose(B, t, x * np.linspace(.1, 1, len(x))[:, None] ** 1.6, .62); pose(B, t, air(.62, .85, 240, 5200), .55)
-# ---------- musique : 126 à la noire, basse qui pompe, arpège, cuivres ----------
+# ---------- musique : synthé en doubles croches qui ne s'arrête jamais, basse tenue, presque pas de batterie ----------
 def scie(n, d, c, det=.06, h=14): t = T(d); return filt(sum(np.sin(2 * np.pi * midi(n + e) * k * t + 1.7 * k * e) / k for k in range(1, h) for e in (-det, det)), c)
-def basse(n, d): t = T(d); f = midi(n); return filt(np.tanh(1.6 * sum(np.sin(2 * np.pi * f * h * t) / h ** .85 for h in range(1, 14))), 700) * np.exp(-t * 6) * np.minimum(1, t / .003) * np.minimum(1, (d - t) / .015)
-def corde(n, d=.15, c=3800): t = T(d); return scie(n, d, c, .05, 10) * np.exp(-t * 17) * np.minimum(1, t / .004) * np.minimum(1, (d - t) / .03)
-def caisse(): t = T(.24); return bruit(.24, 1100, 8000) * np.exp(-t * 18) + np.sin(2 * np.pi * 188 * t) * np.exp(-t * 24) * .8
 def cuivre(n, d): t = T(d); e = np.minimum(1, t / .03) * np.minimum(1, (d - t) / .10) * (.65 + .35 * np.exp(-t * 5)); return np.tanh(1.3 * scie(n, d, 1500, .09, 12)) * e
-ARP = (0, 7, 12, 15, 12, 7, 19, 15); RUPT = (0, 0, 0, 0, 0, 0, 3, 5)
-def pousse(t0, t1, ton, niv, bpm=126, g=1.0, majeur=False):
-    """niv 0 : grosse caisse et basse ; 1 : + caisse claire ; 2 : + arpège ; 3 : + cuivres et doubles croches"""
-    if t1 - t0 < .4: return
-    n = max(1, round((t1 - t0) * bpm / 60)); b = (t1 - t0) / n
-    for k in range(n * 4):
-        t = t0 + b * k / 4; q = k % 32; pas = ton + (RUPT[(k // 4) % 8] if niv >= 1 else 0)
-        if k % 4: pose(MU, t, basse(pas + (12 if k % 4 == 2 else 0), b * .23), (.13, .15, .13)[k % 4 - 1] * g)
-        else: pose(MU, t, grave(.26, 48, 13, 135), .62 * g); pose(MU, t, basse(pas, b * .2), .10 * g)
-        if niv >= 1 and k % 8 == 4: pose(MU, t, caisse(), .22 * g, 0, .18)
-        if niv >= 1: pose(MU, t, charley(.035, 130 if k % 4 != 2 else 60), (.05 if k % 4 == 2 else .025) * g, .3 * (-1) ** k)
-        if niv >= 2: a = ARP[k % 8] + (1 if majeur and ARP[k % 8] == 15 else 0); pose(MU, t, corde(pas + 24 + a), .042 * g, -.4, .25); pose(MU, t + b / 8, corde(pas + 24 + a, .12, 2600), .020 * g, .5, .25)
-        if niv >= 3 and k % 16 in (0, 6, 12): [pose(MU, t, cuivre(pas + n_, b * (.9 if k % 16 != 6 else 1.2)), .050 * g, pn, .3) for n_, pn in ((12, -.3), (19, .3), (24, 0))]
+MEMO = {}
+def note(n, d, c):
+    k = (n, round(d, 3), round(c, -2))
+    if k not in MEMO: t = T(k[1] * 1.3); MEMO[k] = (scie(n, k[1] * 1.3, min(16000, k[2] * 3.4), .07, 30) + .9 * filt(scie(n + 12, k[1] * 1.3, min(16000, k[2] * 3.6), .05, 22), 900, "high")) * (.35 + .65 * np.exp(-t * 9)) * np.minimum(1, t / .003) * np.minimum(1, (k[1] * 1.3 - t) / .035)
+    return MEMO[k]
+def tenue(n, d, rel=.12):                                # basse grave et continue, un peu saturée pour s'entendre aussi sur un téléphone
+    t = T(d + rel); f = midi(n); x = np.tanh(1.7 * (np.sin(2 * np.pi * f * t) + .35 * np.sin(4 * np.pi * f * t + .4))) + .30 * filt(sum(np.sin(2 * np.pi * f * h * t * (1 + .0015 * (h % 2)) + h) / h for h in range(2, 12)), 620); return x * np.minimum(1, t / .02) * np.minimum(1, (d + rel - t) / rel)
+MIN = ((38, 38, 45, 50, 53, 57, 62, 64), (34, 38, 46, 50, 53, 58, 62, 65), (31, 38, 43, 50, 55, 58, 62, 67), (33, 40, 45, 49, 52, 57, 61, 64))      # ré mineur, si bémol, sol mineur, la : (basse, puis les notes du synthé)
+MAJ = ((38, 45, 50, 54, 57, 62, 66, 69), (33, 45, 49, 52, 57, 61, 64, 69), (35, 47, 50, 54, 59, 62, 66, 71), (31, 43, 50, 55, 59, 62, 67, 71))      # ré, la, si mineur, sol
+VAGUE = (1, 2, 3, 4, 5, 6, 2, 3, 4, 5, 6, 7, 5, 4, 6, 3)      # deux montées de six notes, puis quatre qui redescendent
+def synthe(t0, t1, prog, g=1.0, c0=2600, c1=None, basse=1.0, oct_=0, pas=.1185, depart=0, mesures=2):
+    """de t0 à t1 ; c0 -> c1 : le filtre s'ouvre ; basse : son niveau ; oct_ : demi-tons en plus ; depart : secondes pour passer d'un rythme lent au rythme normal"""
+    c1 = c1 or c0; t, k, n = t0, 0, max(1, round((t1 - t0) / pas)); pas = (t1 - t0) / n if not depart else pas
+    while t < t1 - .02:
+        q = (t - t0) / (t1 - t0); d = pas * (1 + 1.4 * max(0, 1 - (t - t0) / depart) ** 1.5) if depart else pas; ac = prog[(k // (16 * mesures)) % len(prog)]; m = ac[VAGUE[k % 16]] + 12 + oct_; c = c0 * (c1 / c0) ** q; fort = 1.25 if k % 16 in (0, 6, 12) else .92; d_ = min(d, t1 - t)
+        x = note(m, d_, c); pose(MU, t, x, .075 * g * fort, -.35, .16); pose(MU, t + 1.5 * d, note(m, d_, c * .6), .030 * g * fort, .65, .22) if t + 1.5 * d + d_ < t1 else None
+        if k % 16 in (0, 6, 12): pose(MU, t, note(m - 12, d_, c * .7), .030 * g, .2, .1)
+        if basse and k % (16 * mesures) == 0: dd = min(16 * mesures * pas, t1 - t); u = T(dd + .12); y = tenue(ac[0], dd); pose(MU, t, y * (.86 + .14 * np.cos(2 * np.pi * u / (4 * pas)))[:len(y)], .165 * basse)
+        t += d; k += 1
 def nappe(t0, t1, notes, g, coupe, att=.6, rel=.5):
     d = t1 - t0; t = T(d + rel); env = np.minimum(1, t / att) * np.minimum(1, (d + rel - t) / rel)
     for n in notes:
         for det, pn in ((-.06, -.7), (.05, .7)): pose(MU, t0, filt(sum(np.sin(2 * np.pi * midi(n + det) * h * t + rng.uniform(0, 6)) / h ** 1.4 for h in range(1, 9)) * env, coupe) * g, .045, pn, .45)
-nappe(.2, X["depart"], [38, 45, 50, 53], .8, 700, 1.2, .1); pousse(X["brule"] - .12, X["depart"], 26, 0, 126, .8); nappe(X["vol"], X["noir"] - .02, [57, 62, 65, 69], .75, 1500, .3, .05)
-pousse(X["toi"], X["c1"], 26, 2)
-for j, (a, l) in enumerate(((X["c1"], 4), (X["c2"], 5), (X["c3"], 6))): e = next(s["t"] for s in I["sons"] if s["nom"] == "tousse" and s["t"] > a); nappe(a, e, [38 + j, 45 + j, 50 + j, 51 + j], .9, 1100, max(.2, e - a - .1), .04)      # tension, puis plus rien
-u = X["autres"] - X["annees"]; nappe(X["annees"], X["autres"] - .03, [36, 43, 48, 51], .95, 900, u * .7, .05); pousse(X["annees"], X["autres"], 24, 0, 120, .7)
-pousse(X["autres"], X["meilleurs"], 26, 3, 130); pousse(X["meilleurs"], X["appuie"], 26, 1, 130, .8); pousse(X["bouton"] + .1, X["peur"], 26, 3, 132, .9)
-nappe(X["peur"], X["alors"], [38, 44, 50, 51], .9, 800, .1, .04); pousse(X["tremble"], X["jours"], 27, 1, 132, .85); pousse(X["jours"], X["tout"], 28, 2, 134); pousse(X["tout"], X["vingt"], 28, 3, 134)
-nappe(X["vingt"], X["an"], [45, 52, 57, 61], .8, 1300, .2, .1); pousse(X["an"], X["heures"], 33, 2, 138, .85, True); pousse(X["heures"], X["lune"], 33, 3, 138, .95, True); nappe(X["lune"], X["calme"] - .04, [45, 52, 57, 61, 64, 69], 1.0, 1900, .15, .08); pousse(X["lune"], X["calme"] - .05, 33, 1, 138, .6, True)
-nappe(X["bord"] - .1, X["recompte"] - .05, [38, 45, 50, 54, 57], .85, 620, 1.0, .12)
-for k, t in enumerate(np.arange(X["bord"], X["recompte"] - .5, .74)): pose(MU, t, piano((66, 69, 74, 69, 78, 74, 69, 66)[k % 8], 2.4, .7), .10, .2 * np.sin(k), .7)
-for t in np.arange(X["calme"] + .55, X["recompte"] - .5, 1.05): [pose(MU, t + dt, grave(.3, 48, 14, 40), g) for dt, g in ((0, .36), (.21, .23))]      # un cœur qui bat
-pousse(X["recompte"], X["t3"], 26, 1, 132, .8)
-b = 60 / 138; AC = ((38, 45, 50, 54, 57), (45, 52, 57, 61, 64), (47, 54, 59, 62, 66), (43, 50, 55, 59, 62))      # ré, la, si mineur, sol : la fusée part
-for k in range(int((DUR - X["go"]) / b / 2) + 1):
-    t = X["go"] + .04 + 2 * b * k; ac = AC[k % 4]
-    if t < DUR - .3: nappe(t, min(DUR - .1, t + 2 * b), ac, 1.35, 3200, .04, .08); [pose(MU, t, cuivre(n_, min(2 * b, DUR - t)), .060, pn, .4) for n_, pn in ((ac[0], 0), (ac[1], -.4), (ac[2], .4), (ac[4], 0))]; pousse(t, min(DUR - .05, t + 2 * b), ac[0] - 12, 2, 138, .9, True)
+def choc(t, g=.8): pose(MU, t, grave(1.6, 38, 2.6, 120), g, 0, .3); pose(MU, t, bruit(1.0, 60, 700) * np.exp(-T(1.0) * 6), .5 * g, 0, .5)
+# au début la voix est presque seule ; tout démarre sur « décoller » ; la basse entre au premier compte à rebours
+choc(X["decoller"], .9); synthe(X["decoller"], X["c1"], MIN, .95, 1800, 2800, basse=0)
+choc(X["c1"], .6); synthe(X["c1"], X["autres"], MIN, 1.0, 2600, 3600); choc(X["autres"], .8); synthe(X["autres"], X["vingt"], MIN, 1.08, 3800, 4800, basse=1.08); choc(X["tout"], .7)
+synthe(X["vingt"], X["heures"], MIN[2:], .9, 1900, 4600, basse=.8); choc(X["heures"], .8); synthe(X["heures"], X["calme"] - .30, MAJ, 1.05, 4600, 5200, oct_=0)
+# plus rien ; il parle doucement ; le synthé repart lentement et reprend sa vitesse
+synthe(X["bord"], X["recompte"], MIN, .62, 1100, 2300, basse=0, depart=3.2); nappe(X["bord"], X["recompte"] - .05, [38, 45, 50, 53], .8, 520, 1.2, .1)
+choc(X["recompte"], .7); synthe(X["recompte"], X["t3"], MIN[1:], 1.0, 2400, 3800); synthe(X["t3"], X["go"], (MIN[3],), 1.0, 3000, 6500, basse=.9, oct_=0)
+synthe(X["go"] + .02, DUR - .02, MAJ, 1.15, 5600, 7000, basse=1.1, mesures=1)
+b = 16 * .1185
+for k in range(int((DUR - X["go"]) / b) + 1):
+    t = X["go"] + .04 + b * k; ac = MAJ[k % 4]
+    if t < DUR - .3: nappe(t, min(DUR - .1, t + b), ac[1:6], 1.25, 3200, .04, .08); [pose(MU, t, cuivre(n_, min(b, DUR - t)), .055, pn, .4) for n_, pn in ((ac[1], 0), (ac[2], -.4), (ac[3], .4), (ac[5], 0))]
 
 # ---------- mixage ----------
 v, sr = sf.read(f"{A}/voix.wav"); assert sr == SR; calme = np.zeros(N); a, b = int((X["calme"] + .2) * SR), int((X["recompte"] - .1) * SR); calme[a:b] = 1; calme = np.clip(filt(calme, 6, o=1), 0, 1); v = traite_voix(filt(v, 95, "high", o=4), N); crie = np.tanh(2.1 * (v + .35 * filt(v, [2200, 5200], "band"))) * .60; v = v * calme * .92 + crie * (1 - calme)      # quand il crie : voix plus dense et plus tranchante
 voix = np.stack([v, v], 1); bus["reverb"] += voix * .05; rev = piece(bus["reverb"], N, 1.6, 4.0); env = filt(np.abs(v), 5, o=1); duck = (1 - .62 * np.clip(env / .08, 0, 1))[:, None]; vide = np.ones(N); vide[int((X["calme"] + .02) * SR):int((X["bord"] - .1) * SR)] = .55; vide[int((X["t2"] + .05) * SR):int((X["t1"] + .45) * SR)] = .8; vide[int((X["go"] + .03) * SR):int((X["go"] + .72) * SR)] = .60      # la voix passe devant
 fond = (bus[MU] * .80 * duck + (bus[B] * .72 + bus[Q] * .9) * (.42 + .58 * duck) + rev * .42 * (.35 + .65 * duck)) * filt(vide, 20, o=1)[:, None].clip(0, 1); f0 = filt(fond, 26, "high"); fond = f0; mix = fond + voix * 1.08
 mix[-int(.03 * SR):] *= np.linspace(1, .3, int(.03 * SR))[:, None]; mix = np.tanh(mix * 1.10) * .9; sf.write(sys.argv[2], mix, SR, subtype="PCM_24")
+if os.environ.get("MUSIQUE"): sf.write(os.environ["MUSIQUE"], bus[MU] * .5, SR)      # la musique seule, pour la mesurer
 m = env > .035; db = lambda x: 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9); print(f"{DUR:.2f} s | crête {np.abs(mix).max():.2f} | voix {db(voix[m]):.1f} dB, fond {db(fond[m]):.1f} dB pendant la voix")
 if os.environ.get("NIVEAUX"):
     R = sorted(X.items(), key=lambda q: q[1]) + [("", DUR)]
