@@ -190,10 +190,10 @@ python src/demain_bouche.py <dossier wav2vec2 français>
 cd src && python demain3d.py ../build/demain3d 0 1 && python demain_images.py ../build/demain3d
 ```
 
-Pour « Décolle ! » : préfixe `decolle`, mêmes étapes, même voix en colère ; `decolle_voix.py` découpe les prises (`CHOIX`) et règle les silences. Les images viennent du navigateur (WebGL), sans Blender. `src/lib/three.js` se refait avec `npx esbuild` (format `iife`, nom global `THREE`) à partir de `three` et de ses modules `LineSegments2`, `LineSegmentsGeometry`, `LineMaterial`, `RoundedBoxGeometry` et `mergeGeometries`.
+Pour « Décolle ! » : préfixe `decolle`, mêmes étapes. La voix est celle d'un homme qui crie, très vite : `assets/voix/homme_crie.wav` a été inventée par VoxCPM2 à partir d'une simple description (aucun enregistrement en modèle), `homme_pose.wav` est la même voix sans cri, pour l'introduction et la phrase calme (`REFS`). `decolle_voix.py` découpe les prises (`CHOIX`, `AUTRES`) et règle les silences. La musique (`decolle_audio.py`) est originale : un synthé en doubles croches qui ne s'arrête qu'avant « Écoute-moi », une basse tenue, presque pas de batterie ; `PISTES=chemin` écrit musique, voix et fond séparément. Les images viennent du navigateur (WebGL), sans Blender. `src/lib/three.js` se refait avec `npx esbuild` (format `iife`, nom global `THREE`) à partir de `three` et de ses modules `LineSegments2`, `LineSegmentsGeometry`, `LineMaterial`, `RoundedBoxGeometry` et `mergeGeometries`.
 
 ```bash
-python src/prise_vox.py film <dossier VoxCPM2> decolle assets/voix/colere.wav prises 1 2 3 4 5
+python src/prise_vox.py film <dossier VoxCPM2> decolle assets/voix/homme_crie.wav prises 1 2 3 4
 ACCENT=<dossier wav2vec2 français> python src/decolle_voix.py prises
 ```
 
