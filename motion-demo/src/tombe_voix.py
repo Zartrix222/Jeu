@@ -26,7 +26,7 @@ sv.mots_dits = en_mots
 # silence avant chaque phrase ; silence exact avant certains mots ; petit silence ajouté là où deux phrases s'enchaînent
 BASE = [.12, .34, .60, .36, .44, .30, .40, .30, .42, .36, .42, .34, 1.30, .55, .95, .40, .60, .34]
 VIDES = {(7, 4): .34, (8, 6): .44, (8, 10): .44}      # le temps de voir la chute, et de se relever
-SUSPEND, LENTEUR, DEDANS = {(14, 4): .45, (17, 1): 1.55}, {}, {i: {0: .34, 1: .30, 12: .50, 13: .40, 14: .30, 16: .36, 17: .30}.get(i, .24) for i in range(18)}; CHOIX, AUTRES = {0: 1, 2: 2, 4: 1, 6: 2, 8: 3, 10: 2, 12: 1, 14: 1, 16: 2}, {9: 1}      # la meilleure prise de chaque idée ; quelques phrases viennent d'une autre
+SUSPEND, LENTEUR, DEDANS = {(10, 6): .22, (14, 4): .45, (17, 1): 1.55}, {}, {i: {0: .34, 1: .30, 12: .50, 13: .40, 14: .30, 16: .36, 17: .30}.get(i, .24) for i in range(18)}; CHOIX, AUTRES = {0: 1, 2: 2, 4: 1, 6: 2, 8: 3, 10: 2, 12: 1, 14: 1, 16: 2}, {9: 1, 11: 4}      # la meilleure prise de chaque idée ; quelques phrases viennent d'une autre
 def rythme():
     d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "tombe"); L, a, sr = ry.ouvre(d); vides = {}; precise(L, a, sr)
     for k, v in VIDES.items():                             # deux phrases enchaînées sans respirer : on n'invente pas de silence
