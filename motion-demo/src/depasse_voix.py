@@ -14,10 +14,10 @@ GROUPES = [(0, 1, "Homme détendu, il parle à la caméra comme à un ami, souri
            (10, 11, "Moqueur, puis motivant, il parle à un ami, il prend son temps, il articule bien, il appuie sur les mots importants, voix pleine, naturel"),
            (12, 13, "Voix basse et douce, tout près du micro, sincère, touché, débit lent, il laisse des silences, il articule bien, il respire entre les phrases"),
            (14, 17, "Intense, il encourage un ami de tout son coeur, essoufflé, la voix monte peu à peu, il finit par crier de joie, éraillé, vrai")]
-STYLE = ""; CHOIX = {0: 2, 2: 1, 6: 1, 10: 1, 12: 1, 14: 1}
+STYLE = ""; CHOIX = {0: 2, 2: 1, 6: 1, 10: 5, 12: 7, 14: 1}      # la meilleure prise de chaque passage
 ECARTS = {0: .30, 2: .62, 6: .50, 10: .55, 12: 1.30, 14: .95}      # silence avant chaque passage
 # le temps de voir : (ligne, mot) -> secondes ajoutées avant ce mot, le reste du rythme est celui de la prise
-PAUSES = {(3, 0): .30, (4, 0): .30, (5, 0): .30, (7, 0): .10, (8, 0): .35, (8, 2): .08, (8, 3): .28, (8, 6): .30, (9, 0): .30, (10, 8): .12, (11, 0): .35, (13, 10): .95, (15, 0): .25, (16, 0): .45, (16, 1): .30, (16, 2): .33, (17, 0): .28, (17, 1): 1.35}
+PAUSES = {(3, 0): .30, (4, 0): .30, (5, 0): .30, (7, 0): .10, (8, 0): .35, (8, 2): .08, (8, 3): .28, (8, 6): .30, (9, 0): .30, (11, 0): .15, (13, 0): .40, (13, 10): .85, (15, 0): .25, (16, 0): .45, (16, 1): .30, (16, 2): .33, (17, 0): .28, (17, 1): 1.35}
 SERRE, GAINS = {}, {0: .9, 12: .72}
 if __name__ == "__main__":
     import voix_vraie as vv; d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "depasse"); L, x, sr = vv.assemble(sys.argv[1], DIRE, GROUPES, CHOIX, ECARTS, PAUSES, SERRE, GAINS)
