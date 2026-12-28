@@ -13,6 +13,7 @@ Films en motion design (60 i/s) entièrement écrits en code : image, voix, musi
 - **« Vous allez abandonner cette vidéo »** : pourquoi la motivation s'effondre au milieu, horizontal, environ une minute et demie. L'abandon est annoncé pour dans quarante secondes ; ces quarante secondes finissent au milieu exact de la vidéo. La barre du bas a la forme d'une vallée et montre la vraie position de lecture.
 - **« On est demain ! »** : engueulade pour ceux qui remettent tout à demain, horizontal et vertical, environ une minute et quart. Un réveil furieux, dont les aiguilles sont les sourcils, démonte les excuses une par une. Il donne « une minute » : le compte à rebours affiché dure exactement 60 secondes, puis il met le spectateur dehors.
 - **« Décolle ! »** : motivation criée, horizontal ou vertical, environ une minute, en vraie 3D (WebGL). Une fusée brûle les trois quarts de son carburant rien que pour le départ ; un bonhomme orange, lui, recompte « trois, deux, un… » et trouve chaque fois une excuse pour ne pas appuyer. La fin (flammes) enchaîne sur la première image (allumage).
+- **« Lâche rien ! »** : persévérance et business, horizontal ou vertical, environ une minute, même style que « Décolle ! ». Le film se fait d'abord passer pour une vidéo « vingt mille euros par mois sans rien faire » : tout est coupé net à « Étape une… ». Ensuite, un bonhomme creuse dix trous d'un mètre alors que l'or était à dix mètres ; la vraie « étape une » n'arrive qu'à la fin.
 
 | Fichier | Rôle |
 |---|---|
@@ -51,6 +52,10 @@ Films en motion design (60 i/s) entièrement écrits en code : image, voix, musi
 | `src/decolle.html`, `src/decolle.js` | « Décolle ! ». Un décor 3D par plan ; `cam()` pose les étapes de la caméra, `PLANS` enchaîne les plans, tout est calé sur les mots de `voix.js`. En large, `CADRE` décale le sujet et `LV(large, debout)` donne la valeur de chaque format. |
 | `src/neon.js`, `src/fusee.js`, `src/lib/three.js` | Petit moteur 3D des films « néon » : flou de mouvement et profondeur de champ (6 à 30 sous-images additionnées), halo, textes nets, bonhomme articulé, sol quadrillé ; fusée réaliste ou en néon, flammes, fumée, salle bleue. `three.js` (licence MIT) est regroupé en un seul fichier. |
 | `src/decolle_voix.py`, `src/decolle_audio.py` | Voix (choix des prises, silences) et bande-son (moteur de fusée, bips, musique). |
+| `src/creuse.html`, `src/creuse.js` | « Lâche rien ! », construit comme « Décolle ! ». |
+| `src/terre.js` | Son décor : terrain coupé en tranche avec ses trous, or, pelle tenue à deux mains, transat, pièces, billets fantaisie, compteur en euros. |
+| `src/creuse_voix.py`, `src/creuse_audio.py` | Voix et bande-son. |
+| `src/sons_neon.py` | Instruments communs aux bandes-son de « Décolle ! » et de « Lâche rien ! ». |
 | `src/alignement.py` | Instant exact de chaque lettre dans un enregistrement (alignement forcé). |
 | `src/prise_vox.py`, `src/montage_voix.py` | Voix plus vivante (VoxCPM2) : plusieurs prises dirigées, puis montage de la meilleure version de chaque phrase. Sert à « Citron. Clé. Nuage. », à « Ne pensez pas à un ours blanc » et à « Vous allez abandonner cette vidéo ». |
 | `src/explic.js`, `src/prise.py`, `src/rythme.py`, `src/synthe.py`, `src/blend.py` | Ce que partagent les vidéos à voix horodatée : mise en scène, enregistrement de la voix, silences, instruments, outils 3D. |
@@ -75,9 +80,11 @@ pip install numpy scipy soundfile
 ./rendre.sh demain vertical     # la même, 1080×1920
 ./rendre.sh decolle             # « Décolle ! », 1920×1080
 ./rendre.sh decolle vertical    # la même en 1080×1920
+./rendre.sh creuse              # « Lâche rien ! », 1920×1080
+./rendre.sh creuse vertical     # la même en 1080×1920
 ```
 
-Le rendu de la démo prend environ 6 minutes sur 4 cœurs. Les vidéos produites (`motion-demo.mp4`, `motion-demo-vertical.mp4`, `scroll-vertical.mp4`, `memoire.mp4`, `domino.mp4`, `canard-vertical.mp4`, `lapin-vertical.mp4`, `crochet-vertical.mp4`, `ours-vertical.mp4`, `milieu.mp4`, `demain.mp4`, `demain-vertical.mp4`, `decolle.mp4`, `decolle-vertical.mp4`) ne sont pas versionnées.
+Le rendu de la démo prend environ 6 minutes sur 4 cœurs. Les vidéos produites (`motion-demo.mp4`, `motion-demo-vertical.mp4`, `scroll-vertical.mp4`, `memoire.mp4`, `domino.mp4`, `canard-vertical.mp4`, `lapin-vertical.mp4`, `crochet-vertical.mp4`, `ours-vertical.mp4`, `milieu.mp4`, `demain.mp4`, `demain-vertical.mp4`, `decolle.mp4`, `decolle-vertical.mp4`, `creuse.mp4`, `creuse-vertical.mp4`) ne sont pas versionnées.
 
 Pour contrôler sans tout rendre, une planche contact à 2 images/s :
 
@@ -190,7 +197,7 @@ python src/demain_bouche.py <dossier wav2vec2 français>
 cd src && python demain3d.py ../build/demain3d 0 1 && python demain_images.py ../build/demain3d
 ```
 
-Pour « Décolle ! » : préfixe `decolle`, mêmes étapes. La voix est celle d'un homme qui crie, très vite : `assets/voix/homme_crie.wav` a été inventée par VoxCPM2 à partir d'une simple description (aucun enregistrement en modèle), `homme_pose.wav` est la même voix sans cri, pour l'introduction et la phrase calme (`REFS`). `decolle_voix.py` découpe les prises (`CHOIX`, `AUTRES`) et règle les silences. La musique (`decolle_audio.py`) est originale : un synthé en doubles croches qui ne s'arrête qu'avant « Écoute-moi », une basse tenue, presque pas de batterie ; `PISTES=chemin` écrit musique, voix et fond séparément. Les images viennent du navigateur (WebGL), sans Blender. `src/lib/three.js` se refait avec `npx esbuild` (format `iife`, nom global `THREE`) à partir de `three` et de ses modules `LineSegments2`, `LineSegmentsGeometry`, `LineMaterial`, `RoundedBoxGeometry` et `mergeGeometries`.
+Pour « Décolle ! » : préfixe `decolle`, mêmes étapes. La voix est celle d'un homme qui crie, très vite : `assets/voix/homme_crie.wav` a été inventée par VoxCPM2 à partir d'une simple description (aucun enregistrement en modèle), `homme_pose.wav` est la même voix sans cri, pour l'introduction et la phrase calme (`REFS`). `decolle_voix.py` découpe les prises (`CHOIX`, `AUTRES`) et règle les silences. La musique (`decolle_audio.py`) est originale : un synthé en doubles croches qui ne s'arrête qu'avant « Écoute-moi », une basse tenue, presque pas de batterie ; `PISTES=chemin` écrit musique, voix et fond séparément. Les images viennent du navigateur (WebGL), sans Blender. `src/lib/three.js` se refait avec `npx esbuild` (format `iife`, nom global `THREE`) à partir de `three` et de ses modules `LineSegments2`, `LineSegmentsGeometry`, `LineMaterial`, `RoundedBoxGeometry` et `mergeGeometries`. « Lâche rien ! » (préfixe `creuse`) reprend cette voix et ces étapes.
 
 ```bash
 python src/prise_vox.py film <dossier VoxCPM2> decolle assets/voix/homme_crie.wav prises 1 2 3 4
