@@ -79,6 +79,7 @@ Films en motion design (60 i/s) entièrement écrits en code : image, voix, musi
 | `src/sons_neon.py` | Instruments communs aux bandes-son de « Décolle ! », « Lâche rien ! », « Personne te regarde ! », « Recharge ! », « Dépense tout ! », « Relève-toi ! » et « Dépasse-toi ! ». |
 | `src/alignement.py` | Instant exact de chaque lettre dans un enregistrement (alignement forcé). |
 | `src/prise_vox.py`, `src/montage_voix.py` | Voix plus vivante (VoxCPM2) : plusieurs prises dirigées, puis montage de la meilleure version de chaque phrase. Sert à « Citron. Clé. Nuage. », à « Ne pensez pas à un ours blanc » et à « Vous allez abandonner cette vidéo ». |
+| `src/voix_vraie.py` | Montage d'une voix parlée qui sonne vraie : prises continues, respirations gardées, bruit de pièce, pauses ajoutées seulement là où l'image en a besoin. Sert à « Dépasse-toi ! ». |
 | `src/explic.js`, `src/prise.py`, `src/rythme.py`, `src/synthe.py`, `src/blend.py` | Ce que partagent les vidéos à voix horodatée : mise en scène, enregistrement de la voix, silences, instruments, outils 3D. |
 | `src/partition.js`, `src/scroll_audio.py` | Relève les instants des bruitages dans le film, puis fabrique la bande-son. |
 
@@ -233,6 +234,13 @@ Pour « Décolle ! » : préfixe `decolle`, mêmes étapes. La voix est celle d'
 ```bash
 python src/prise_vox.py film <dossier VoxCPM2> decolle assets/voix/homme_crie.wav prises 1 2 3 4
 ACCENT=<dossier wav2vec2 français> python src/decolle_voix.py prises
+```
+
+Pour « Dépasse-toi ! » (préfixe `depasse`), la voix parle au lieu de crier : `assets/voix/homme_vrai.wav`, inventée elle aussi à partir d'une description. Le film est dit en six longs passages (`GROUPES`), avec un texte plus oral (`DIRE` : `*mot` est dit sans être sous-titré, `_mot` est avalé). `voix_vraie.py` ne découpe pas les phrases et n'égalise pas leur force ; `voix_naturelle` (dans `synthe.py`) la traite à peine.
+
+```
+CFG=1.8 PAS=24 python src/prise_vox.py film <dossier VoxCPM2> depasse assets/voix/homme_vrai.wav prises 1 2 3 5 7
+ACCENT=<dossier wav2vec2 français> python src/depasse_voix.py prises
 ```
 
 Sources des chiffres : L. A. Whitehead, *Domino « chain reaction »*, American Journal of Physics, 1983 (un domino en renverse un autre 1,5 fois plus grand ; 5 mm × 1,5²⁸ = 426 m). J. Nunes et X. Drèze, *The Endowed Progress Effect*, Journal of Consumer Research, 2006 (300 cartes, 19 % contre 34 %).
