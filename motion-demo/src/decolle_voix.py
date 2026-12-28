@@ -20,7 +20,7 @@ sv.INDICE = "Trois, deux, un. Je commence lundi ! T'as jamais décollé. Quand j
 # silence avant chaque phrase ; silence exact avant certains mots ; petit silence ajouté là où deux phrases s'enchaînent
 BASE = [.30, .18, .32, .30, .30, .34, .34, .28, .24, .22, .28, .30, .26, .20, 1.15, .45, .50, .55, .55, .55, .62]
 VIDES = {(2, 9): .30, (3, 2): .22, (14, 1): .50, (14, 6): .40, (14, 11): .45, (15, 3): .35, (16, 3): .25}
-SUSPEND, LENTEUR, DEDANS = {(14, 11): .38, (15, 3): .28}, {}, {i: .22 for i in range(21)}; CHOIX, AUTRES = {0: 2, 2: 2, 3: 3, 4: 4, 7: 3, 8: 2, 10: 3, 11: 4, 12: 2, 14: 2, 16: 1}, {1: 1, 9: 3, 13: 1}      # la meilleure prise de chaque idée ; quelques phrases viennent d'une autre
+SUSPEND, LENTEUR, DEDANS = {(14, 11): .38, (15, 3): .28}, {}, {i: .22 for i in range(21)}; CHOIX, AUTRES = {0: 2, 2: 2, 3: 3, 4: 4, 7: 3, 8: 2, 10: 3, 11: 4, 12: 6, 14: 2, 16: 7}, {1: 1, 9: 3, 20: 5}      # la meilleure prise de chaque idée ; quelques phrases viennent d'une autre
 def rythme():
     d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "decolle"); L, a, sr = ry.ouvre(d); vides = {}; precise(L, a, sr)
     for k, v in VIDES.items():                             # deux phrases enchaînées sans respirer : on n'invente pas de silence
