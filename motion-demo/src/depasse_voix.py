@@ -8,12 +8,18 @@ DIRE = ["Voici comment avoir une vie parfaite. Et ça prend dix secondes.", "Tu 
         "*Attends, regarde ce canard. Tranquille, il glisse.", "Maintenant, regarde en dessous : il pédale comme un fou !", "*Et les autres, c'est pareil !", "Des chercheurs ont vérifié. Même chez tes amis, tu vois pas les galères.",
         "Sa voiture ? Louée. Ses abdos ? Dessinés ! Leur couple ? Ils font la tête !", "Et toi, tu compares ton brouillon à leur affiche.", "En plus, à force de regarder à côté, boum !", "Regarde devant ! C'est ta route. C'est ta course !",
         "Écoute-moi. _Il y a un an, t'étais où ?", "Des trucs qui te faisaient peur, aujourd'hui, tu les fais. Et ça, tu l'as même pas vu.", "Voilà ton seul adversaire. Toi. Hier.", "Alors pose ce téléphone, lève la tête, et cours !", "Trois ! Deux ! Un !", "Vas-y ! Dépasse-toi !"]
-GROUPES = [(0, 1, "Homme détendu, il parle à la caméra comme à un ami, sourire en coin, ton posé et naturel"),
-           (2, 5, "Il s'emballe d'un coup, il secoue un ami, moqueur, spontané, puis amusé en racontant, puis stupéfait, comme dans une vraie conversation, on l'entend respirer"),
-           (6, 9, "Il s'indigne avec le sourire, il démonte les mensonges un par un, il ralentit et il accélère, naturel, comme entre amis, on l'entend respirer"),
-           (10, 11, "Moqueur, puis motivant, il parle à un ami, il prend son temps, il articule bien, il appuie sur les mots importants, voix pleine, naturel"),
-           (12, 13, "Voix basse et douce, tout près du micro, sincère, touché, débit lent, il laisse des silences, il articule bien, il respire entre les phrases"),
-           (14, 17, "Intense, il encourage un ami de tout son coeur, essoufflé, la voix monte peu à peu, il finit par crier de joie, éraillé, vrai")]
+GROUPES = [(0, 1, "Vendeur de rêve tout sourire, il s'émerveille, voix légère et chantante, débit tranquille"),
+           (2, 2, "Il explose, scandalisé, il crie de colère, il détache chaque phrase"),
+           (3, 3, "Triste et touché, il a de la peine pour son ami, la voix baisse et ralentit, presque un murmure à la fin"),
+           (4, 5, "Amusé, complice, il retient un rire, puis il s'exclame, stupéfait"),
+           (6, 7, "Sidéré, il vient de comprendre, puis sérieux, il insiste sur chaque mot"),
+           (8, 8, "Moqueur, il pose une question puis il répond en riant, il s'amuse de plus en plus"),
+           (9, 9, "En colère et déçu, la voix qui tremble, il insiste"),
+           (10, 11, "Il se moque en riant, puis il crie pour le secouer, plein d'espoir et de force"),
+           (12, 13, "Très ému, la voix qui se brise, doux, lent, tout près, il laisse de longs silences"),
+           (14, 14, "Grave, lent, solennel, il marque un silence avant chaque mot"),
+           (15, 15, "Il supplie avec rage, la voix monte à chaque ordre, il finit par crier"),
+           (16, 17, "Il hurle de joie et de rage, à pleins poumons, il compte comme au départ d'une course")]
 STYLE = ""; CHOIX = {0: 2, 2: 1, 6: 1, 10: 5, 12: 7, 14: 1}      # la meilleure prise de chaque passage
 ECARTS = {0: .30, 2: .62, 6: .50, 10: .55, 12: 1.30, 14: .95}      # silence avant chaque passage
 # le temps de voir : (ligne, mot) -> secondes ajoutées avant ce mot, le reste du rythme est celui de la prise
