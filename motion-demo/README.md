@@ -116,6 +116,8 @@ pip install numpy scipy soundfile
 ./rendre.sh depasse vertical    # la même en 1080×1920
 ./rendre.sh appelle             # « Appelle-la ! » (1920×1080)
 ./rendre.sh appelle vertical    # la même en 1080×1920
+./rendre.sh action              # « Action ! » (1920×1080)
+./rendre.sh action vertical     # la même en 1080×1920
 ```
 
 Le rendu de la démo prend environ 6 minutes sur 4 cœurs. Les vidéos produites (`motion-demo.mp4`, `motion-demo-vertical.mp4`, `scroll-vertical.mp4`, `memoire.mp4`, `domino.mp4`, `canard-vertical.mp4`, `lapin-vertical.mp4`, `crochet-vertical.mp4`, `ours-vertical.mp4`, `milieu.mp4`, `demain.mp4`, `demain-vertical.mp4`, `decolle.mp4`, `decolle-vertical.mp4`, `creuse.mp4`, `creuse-vertical.mp4`, `regard.mp4`, `regard-vertical.mp4`, `batterie.mp4`, `batterie-vertical.mp4`, `temps.mp4`, `temps-vertical.mp4`, `tombe.mp4`, `tombe-vertical.mp4`, `depasse.mp4`, `depasse-vertical.mp4`) ne sont pas versionnées.
@@ -300,3 +302,12 @@ Premier film avec la voix 3. Il commence comme un jeu télé (« devine : cent d
 - `src/appelle_audio.py` : la musique du moment sérieux est celle de l'utilisateur. Elle est calée sur les mots : sa basse entre sur « ta mère », elle s'arrête avec la dernière lampe, puis repart avec une batterie posée sur son tempo (un temps = 0,4697 s ; huit mesures peuvent être rejouées sans que ça s'entende).
 - Cette musique est maintenant celle de **tous les prochains films** : réglages et fonctions dans `src/musique_defaut.py`.
 - **`assets/musique/musique.mp3` n'est pas dans le dépôt** (il est public) : pour refaire la bande-son, y remettre le fichier envoyé par l'utilisateur.
+
+## « Action ! » (préfixe `action`)
+
+Arrête de te faire des films : les catastrophes qu'on s'invente à deux heures du matin. Le film commence comme une bande-annonce d'horreur (rideau rouge, monstre géant, « faut qu'on parle »), et « Coupez ! » allume la lumière : le monstre n'est que l'ombre d'une petite bestiole violette posée devant une lampe. Le réalisateur, le caméraman et l'acteur, c'est toi. Suivent trois scènes et leur clap (« Vu », le mal de ventre, la faute dans le mail), une étude, une salle de cinéma vide où tes rêves s'éteignent un par un, et une sortie par l'écran. À la fin, la peur n'a pas disparu : elle vient aussi, c'est elle qui tient le clap.
+
+- `src/plateau.js` : le décor. `peur()` est la petite bestiole (seule chose violette du film), `ombre()` son ombre géante ; aussi le rideau, le clap, la caméra, le fauteuil « TOI », le testament, le mail, le pont, la loupe, la salle et son écran qu'on crève, les quatre rêves.
+- `src/action_audio.py` : la fausse bande-annonce a sa propre musique, arrêtée comme un disque rayé. Ensuite, c'est la musique de l'utilisateur : la basse tombe sur « jamais arrivés », tout s'arrête sur « non plus », et elle repart sur « change de film ».
+
+« Neuf sur dix sont jamais arrivées » s'appuie sur L. S. LaFreniere et M. G. Newman, *Exposing Worry's Deceit: Percentage of Untrue Worries in Generalized Anxiety Disorder Treatment*, Behavior Therapy, 2020, 51(3):413-423 ([notice](https://pure.psu.edu/en/publications/exposing-worrys-deceit-percentage-of-untrue-worries-in-generalize/), [article](https://pmc.ncbi.nlm.nih.gov/articles/PMC7233480)) : 29 personnes souffrant d'anxiété généralisée ont noté leurs inquiétudes pendant dix jours, et 91,4 % de celles qu'on a pu vérifier ne se sont pas réalisées. L'article n'a pas pu être ouvert d'ici : le chiffre vient de résumés qui concordent. C'est une petite étude, sur des personnes en traitement : le film l'écrit à l'écran, et ce n'est pas une règle pour tout le monde. « T'es encore là » répond à celui qui regarde, pas à l'étude.
