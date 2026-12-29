@@ -98,7 +98,7 @@ def retient(a, b_, g): i0, i1, w = int((a - .02) * SR), int((b_ - .01) * SR), in
 choc(X["non"], .9); joue(X["non"], X["canard"] - .02, BASSE, .72, .004, .30); bat(X["non"], X["non"], X["lit"] - .10); choc(X["vitrine"], .8); choc(X["nul"], .8)
 # 2. le canard : le début, tout doux, à la surface ; la basse tombe quand il pédale
 t0 = max(X["canard"] + .05, X["pedale"] - BASSE + .02); g0 = X["pedale"]; joue(t0, X["boum"] + .04, md.depuis(g0, t0), .72, .12, .02)
-retient(X["canard"], X["dessous"], .80); choc(g0, 1.0); bat(g0, g0, X["autres"] - .05, 1.0, True); choc(X["pareil"], .8); bat(g0, X["pareil"], X["cherch"] - .05, .9, True); choc(X["vois"], .7); bat(g0, X["vois"], X["voiture"] - .10)
+retenue[int((X["canard"] - .02) * SR):int((g0 - .10) * SR)] = 1.35; choc(g0, 1.0); bat(g0, g0, X["autres"] - .05, 1.0, True); choc(X["pareil"], .8); bat(g0, X["pareil"], X["cherch"] - .05, .9, True); choc(X["vois"], .7); bat(g0, X["vois"], X["voiture"] - .10)
 for q, a, b_ in (("voiture", "louee", "abdos"), ("abdos", "dessin", "couple"), ("couple", "tete", "compare")): retient(X[q], X[a], .22); choc(X[a], .8); bat(g0, X[a], X[b_] - .06)      # une question, tout se retient ; la réponse, tout revient
 choc(X["affiche"] + .10, .9); bat(g0, X["affiche"] + .10, X["plus"] - .05)
 a, d, j = X["plus"] + .25, X["boum"] - X["plus"] - .35, 0
@@ -107,7 +107,7 @@ choc(X["boum"] + .05, 1.0)
 # 3. « Regarde devant ! » : elle repart
 choc(X["devant"], .8); joue(X["devant"], X["calme"] - .02, BASSE, .74, .004, .10); bat(X["devant"], X["devant"], X["calme"] - .15); choc(X["route"], .7); choc(X["course"], .8)
 # 4. le moment sérieux : elle est seule ; la basse tombe sur « tu les fais », et tout s'arrête sur « Toi. »
-t0 = max(X["calme"] + .30, X["fais"] - BASSE + .02); joue(t0, X["toi"], md.depuis(X["fais"], t0), .76, .40, .02); choc(X["toi"], .9)
+t0 = max(X["calme"] + .30, X["fais"] - BASSE + .02); joue(t0, X["toi"], md.depuis(X["fais"], t0), .90, .40, .02); choc(X["toi"], .9)
 # 5. « Hier. » : elle repart, et court
 choc(X["hier"], 1.0); joue(X["hier"], X["trois"], BASSE, .72, .004, .02); bat(X["hier"], X["hier"], X["alors"] - .1); bat(X["hier"], X["leve"], X["trois"] - .05); choc(X["leve"], .7); choc(X["cours"], .8)
 [choc(X[a], .8) for a in ("trois", "deux", "un")]; choc(X["vasy"], .9)
@@ -120,7 +120,7 @@ choc(X["fin"], 1.0); joue(X["fin"] + .02, DUR - .02, BASSE, .82, .004, .9); bat(
 v, sr = sf.read(f"{A}/voix.wav"); assert sr == SR; voix = voix_micro(v, N) * .95; v = voix.mean(1)      # la voix garde ses nuances : ni saturée ni nivelée
 bus["reverb"] += voix * .035; bus["reverb"][:int(X["non"] * SR)] += voix[:int(X["non"] * SR)] * .06; i0, i1 = int(X["calme"] * SR), int(X["alors"] * SR); bus["reverb"][i0:i1] += voix[i0:i1] * .035; rev = piece(bus["reverb"], N, 1.6, 4.0); env = filt(np.abs(v), 5, o=1); duck = (1 - .72 * np.clip(env / .055, 0, 1))[:, None]; vide = np.ones(N)
 for a, b_, g in ((X["calme"] + .02, X["an"] - .1, .60), (X["fin"] - .02, X["fin"] + .55, .60), *((X[k] + .02, X[k] + .42, .55) for k in ("trois", "deux", "un")), *((X[k] + .02, X[k] + .45, g_) for g_, l in ((.45, ("boum", "gal")), (.50, ("alors", "nul", "vitrine", "vois", "devant", "toi", "course")), (.55, ("hier", "fou", "louee", "dessin", "tete", "pareil", "affiche", "leve", "cours")), (.66, ("non", "pasvie", "pedale", "autres", "cherch", "verif", "amis", "voiture", "abdos", "couple", "brouillon", "cote", "route", "seul", "adv", "pose", "vasy"))) for k in l)): vide[int(a * SR):int(b_ * SR)] = g      # la voix passe devant
-lent = filt(np.clip(env / .05, 0, 1), 1.6, o=1)[:, None].clip(0, 1); zik = md.sous_la_voix(bus[ZK], lent) * filt(retenue, 14, o=1)[:, None].clip(0, 1)      # elle baisse en douceur sous la voix, sans pomper
+lent = filt(np.clip(env / .05, 0, 1), 1.6, o=1)[:, None].clip(0, 1); zik = md.sous_la_voix(bus[ZK], lent) * filt(retenue, 14, o=1)[:, None].clip(0, 1.4)      # elle baisse en douceur sous la voix, sans pomper
 fond = (bus[MU] * 1.10 * (1 - .55 * (1 - duck)) + (bus[B] * .72 + bus[Q] * .9) * (.42 + .58 * duck) + rev * .42 * (.35 + .65 * duck)) * filt(vide, 20, o=1)[:, None].clip(0, 1); fond = filt(fond, 26, "high") * .74 + zik * .74 * filt(.5 + .5 * vide, 12, o=1)[:, None]; mix = fond + voix * 1.12
 mix[-int(.03 * SR):] *= np.linspace(1, .0, int(.03 * SR))[:, None]; mix = np.tanh(mix * 1.06) * .9; sf.write(sys.argv[2], mix, SR, subtype="PCM_24")
 if os.environ.get("PISTES"): [sf.write(f"{os.environ['PISTES']}_{k}.wav", x, SR) for k, x in (("musique", zik), ("voix", voix * 1.08), ("fond", fond))]      # pistes séparées, pour les mesurer
