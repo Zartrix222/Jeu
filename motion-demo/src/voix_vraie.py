@@ -64,7 +64,7 @@ def assemble(prises, script, groupes, choix, ecarts, pauses={}, serre={}, gains=
                 if q is None: s_ = next(z for z in parle[j:] if z is not None); a, b = w[s_][0] - .04, w[s_][0]
                 else: a, b = w[q]
                 mots.append([m.lstrip("_"), round(t + a, 3), round(t + max(b, a + .06), 3)])
-            lignes.append(dict(texte=" ".join(z[0] for z in mots), t=mots[0][1], dur=round(mots[-1][2] - mots[0][1], 3), mots=mots))
+            lignes.append(dict(texte=" ".join(m.lstrip("_") for m in script[i].split() if m[0] != "*"), t=mots[0][1], dur=round(mots[-1][2] - mots[0][1], 3), mots=mots))
         t += len(y) / sr - .30
     tout = np.zeros(int((t + 1.2) * sr))
     for u, y in piste: j = int(u * sr); tout[j:j + len(y)] += y[:len(tout) - j]
