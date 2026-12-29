@@ -268,3 +268,15 @@ Polices : Bricolage Grotesque, JetBrains Mono et Geist (licence OFL).
 « Relève-toi ! » s'appuie sur K. E. Adolph et coll., *How Do You Learn to Walk? Thousands of Steps and Dozens of Falls per Day*, Psychological Science, 2012, 23(11):1387-1394 ([article](https://pmc.ncbi.nlm.nih.gov/articles/PMC3591461)) : des enfants de 12 à 19 mois, filmés pendant qu'ils jouaient librement, faisaient en moyenne 2 368 pas et 17 chutes par heure. Ceux qui débutent tombent davantage. « Des milliers de fois » est un ordre de grandeur déduit de ce rythme, et « en dix minutes » aussi (17 par heure, soit deux ou trois chutes en dix minutes). Seuls des résumés ont été lus. Ce que le bébé se dit, ou ne se dit pas, est une image : l'étude compte des pas et des chutes, pas des pensées.
 
 « Dépasse-toi ! » s'appuie sur A. H. Jordan, B. Monin, C. S. Dweck, B. J. Lovett, O. P. John et J. J. Gross, *Misery Has More Company Than People Think: Underestimating the Prevalence of Others' Negative Emotions*, Personality and Social Psychology Bulletin, 2011, 37(1):120-135 ([résumé](https://pubmed.ncbi.nlm.nih.gov/21177878/)) : des étudiants américains sous-estimaient la fréquence des mauvais moments chez les autres, y compris chez des gens qu'ils connaissaient bien, parce que ces moments se cachent davantage que les bons. « Tu vois pas les galères » résume ce résultat, et le film précise à l'écran qui a été étudié. Seuls des résumés ont été lus. Le canard qui pédale est une image connue (le « syndrome du canard » des étudiants de Stanford), pas une observation sur les canards. Les trois galères affichées (dettes, doutes, stress) sont des exemples, pas des mesures.
+
+## Nouveau moteur de voix : Higgs TTS 3
+
+`src/prise_higgs.py` remplace `prise_vox.py` pour les prochains films ; il écrit les mêmes fichiers (`prises/idee_<graine>_<gg>.wav`), donc le montage, le calage des images et le mixage ne changent pas. Le moteur obéit à des balises de jeu (`<|emotion:anger|>`, `<|style:shouting|>`, `<|prosody:pause|>`…). Règle : un passage court = une émotion.
+
+- Modèle : `model.safetensors` (9,3 Go), `tokenizer.json` et `config.json` de `huggingface.co/bosonai/higgs-tts-3-4b`, plus `higgs_audio_v2_tokenizer.json` (dans le paquet `sglang-omni` sur PyPI, `models/higgs_tts/configs`). Il faut `transformers` 5.27, `torch`, `torchaudio`, `soundfile`.
+- Licence : gratuit pour les vidéos d'un créateur, même rémunérées, **à condition de le créditer dans la description** : « This audio was created with Boson AI's Higgs Audio — https://www.boson.ai/higgs-audio ».
+- Voix proposées, toutes inventées à partir d'une description (elles n'imitent personne) : `assets/voix/coach_1.wav` (éraillée, plus grave), `coach_2.wav` (rauque, à fleur de peau), `coach_3.wav` (vive, celle de « Dépasse-toi ! »). Le `.txt` à côté contient les mots de l'enregistrement.
+
+```
+python src/prise_higgs.py film <dossier Higgs> depasse assets/voix/coach_1.wav prises 1 2 3
+```
