@@ -1,11 +1,13 @@
 """Bande-son du film « Dépasse-toi ! ». Usage : python depasse_audio.py build/depasse.json build/depasse.wav
-D'abord une vie parfaite (musique de salon, décor qui tombe du ciel, pluie de cœurs), qu'une panne arrête net ; puis le synthé, en sol mineur, à 132 à la minute :
-son dessin pédale, une note en bas, une note en haut. À la surface, avec le canard, il se tait presque ; sous l'eau il s'affole ; à la fin il court et il monte."""
+D'abord une vie parfaite (musique de salon, décor qui tombe du ciel, pluie de cœurs), qu'une panne arrête net. Puis la musique de l'utilisateur (musique_defaut.py), avec une batterie calée sur son tempo :
+sa basse entre sur « Mais non ! » ; à la surface, avec le canard, elle est toute douce, et la basse retombe quand il pédale ; elle se retient à chaque question (« Sa voiture ? ») et revient à la réponse (« Louée ! ») ; le poteau la coupe.
+« Écoute-moi » : elle est seule, sa basse tombe sur « tu les fais » ; « Toi. » : plus rien ; « Hier. » : elle repart, et court jusqu'au bout."""
 import json, os, sys
 import soundfile as sf
+import musique_defaut as md
 from sons_neon import *
 I = json.load(open(sys.argv[1])); DUR = float(I["duree"]); N = int(SR * DUR); X = I["reperes"]
-A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "depasse"); bus = ouvre(N)
+A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "depasse"); bus = ouvre(N); ZK = "zik"; bus[ZK] = np.zeros((N, 2))
 def chute_(f0, f1, d, g=1.0): u = T(d); return np.sin(2 * np.pi * np.cumsum(np.geomspace(f0, f1, len(u))) / SR) * g      # une note qui descend ou qui monte
 def tinte(f, d=.45): t = T(d); return sum(np.sin(2 * np.pi * f * r * t + r) * a * np.exp(-t * k) for r, a, k in ((1, 1, 13), (1.47, .7, 17), (2.09, .55, 22), (2.56, .4, 28), (3.9, .25, 40))) * np.minimum(1, t / .0008)      # une pièce
 def seme(g, n, d, son_, pw=1.0, r=.5):      # n petits sons répartis sur d secondes, à gauche et à droite
@@ -26,7 +28,7 @@ for s in I["sons"]:
             if q == 4: pose("faux", t + j * b, claque(), .30, .1, .2)
             pose("faux", t + j * b, charley(.03 + .03 * (q % 4 == 2), 120), .09, .3 * (-1) ** j, .05)
     elif y == "carton": pose("faux", t, bruit(.16, 180, 2200) * np.exp(-T(.16) * 30), .42, -.2 + .2 * i, .15); pose("faux", t, grave(.24, 82 - 8 * i, 16, 90), .62); pose("faux", t, bois(230 - 30 * i, .12, 34), .30, .1, .15)
-    elif y == "bling": [pose("faux" if t < X["non"] else B, t + .035 * j, cloche(f, .9, 6), .11, -.2 + .2 * j, .4) for j, f in enumerate((2093, 3136, 4186))]
+    elif y == "bling": [pose("faux" if t < X["non"] else B, t + .035 * j, cloche(f, .9, 6), .11, -.2 + .2 * j, .4) for j, f in enumerate((2093, 3136, 4186) if t < X["non"] else (midi(92), midi(99), midi(104)))]
     elif y == "cadre": pose("faux", t - .30, air(.34, .8, 400, 5200), .34, .5, .1); pose("faux", t, tole(620, .4, 14), .14, 0, .3); pose("faux", t, bois(300, .10, 40), .34, 0, .15)
     elif y == "declic": [pose(k_, t + a, bruit(.035, 1400, 9000) * np.exp(-T(.035) * g), .62, 0, .08) for k_ in [("faux" if t < X["non"] else B)] for a, g in ((0, 110), (.055, 70))]
     elif y == "likes": [pose("faux", t + d * (j / 22) ** 1.2, glisse(700 + 420 * alea_(j), 1300 + 700 * alea_(j + .5), .09, 14), .085, .8 * np.sin(j * 2.4), .2) for j in range(22)]
@@ -54,7 +56,7 @@ for s in I["sons"]:
     elif y == "bulle": pose(B, t, glisse(360 + 60 * i, 820 + 90 * i, .11, 9), .20, -.2 + .2 * i, .3); pose(B, t + .09, glisse(520 + 60 * i, 1100 + 90 * i, .09, 10), .13, .2, .3)
     elif y == "grince": u = T(.6); pose(B, t, bords(filt(sum(np.sin(2 * np.pi * np.cumsum((150 - 50 * u / .6 + 10 * np.sin(2 * np.pi * 21 * u)) * h) / SR) / h for h in range(1, 14)), [400, 2800], "band") * (.6 + .4 * np.sin(2 * np.pi * 21 * u)), .08, .15), .17, .2, .4)
     elif y == "rebours": pose(B, t, bip(660 * 2 ** (i / 12), .16) + .4 * bip(1320 * 2 ** (i / 12), .16), .22, 0, .25); pose(B, t, tole(170 - 16 * i, .7, 9), .26, .5 * (-1) ** i, .5); pose(B, t, grave(.5, 60 - 4 * i, 8, 130), .75, 0, .3)
-    elif y == "plein": pose(B, t, explose(2.0), .55, 0, .3); [pose(Q, t + .045 * j, cloche(midi(n_), 1.4, 4), .10, -.6 + .2 * j, .4) for j, n_ in enumerate((79, 83, 86, 91, 95, 98, 103))]
+    elif y == "plein": pose(B, t, explose(2.0), .55, 0, .3); [pose(Q, t + .045 * j, cloche(midi(n_), 1.4, 4), .10, -.6 + .2 * j, .4) for j, n_ in enumerate((80, 83, 87, 92, 95, 99, 104))]
     elif y == "montee":
         u = T(d); q = u / d; x = np.stack([filt(rng.standard_normal(len(u)), [500, 7000], "band") * q ** 2.2 for _ in range(2)], 1); pose(B, t, bords(x, .05, .02), .20); pose(B, t, bords(filt(sum(np.sin(2 * np.pi * np.cumsum(82.4 * h * 2 ** (1.6 * q)) / SR) / h for h in (1, 2, 3, 4)), 2600) * q ** 1.4, .05, .02), .10, 0, .2)
         j = 0; a = 0
@@ -66,8 +68,8 @@ for s in I["sons"]:
     elif y == "tampon": pose(B, t, bois(140, .22, 24), .72, 0, .2); pose(B, t, bruit(.18, 200, 2400) * np.exp(-T(.18) * 26), .50, 0, .15)
     elif y == "calme": pose(B, t - .04, air(.9, .12, 3000, 130), .34, 0, .5); pose(B, t, grave(1.4, 40, 3.6, 70), .60, 0, .4)
     elif y == "atterrit": pose(B, t, grave(.5, 56, 9, 110), .80 * k, 0, .2); pose(B, t, bruit(.25, 120, 1100) * np.exp(-T(.25) * 20), .45 * k, 0, .2)
-    elif y == "accord": [pose(Q, t + .04 * j, cloche(midi(n_), 1.2, 5), .09, -.6 + .2 * j, .4) for j, n_ in enumerate((77, 81, 84, 89, 93, 96))]
-    elif y == "presence": [pose(Q, t + .16 * j, vibra(n_, 1.8), .10, .5 - .15 * j, .6) for j, n_ in enumerate((69, 72, 76, 83))]
+    elif y == "accord": [pose(Q, t + .04 * j, cloche(midi(n_), 1.2, 5), .09, -.6 + .2 * j, .4) for j, n_ in enumerate((75, 80, 83, 87, 92, 95))]
+    elif y == "presence": [pose(Q, t + .16 * j, vibra(n_, 1.8), .10, .5 - .15 * j, .6) for j, n_ in enumerate((68, 71, 75, 83))]
     elif y == "petitpas": pose(B, t, bois(330 + 60 * i, .07, 52), .20 * k, .15 * (-1) ** i, .15); pose(B, t, grave(.09, 120, 34, 70), .20 * k)
     elif y == "stylo": [pose(B, t + .13 * j, bords(bruit(.09, 2600, 7600) * (.5 + .5 * np.sin(2 * np.pi * 38 * T(.09))), .01, .03), .16, .5 * (-1) ** j, .1) for j in range(6)]
     elif y == "froisse": pose(B, t, seme(np.random.default_rng(43), 34, .26, lambda g: bruit(.03, 1800, 8000) * np.exp(-T(.03) * 90), 1.0, .1), .22, .1, .1); pose(B, t + .16, glisse(620, 360, .10, 12), .12, .2, .2)
@@ -77,42 +79,51 @@ for s in I["sons"]:
     elif y == "etincelles": pose(B, t, seme(np.random.default_rng(47), int(26 * d), d, lambda g: cloche(g.uniform(1900, 4600), .3, 16), 1.0), .05, 0, .4)
     else: raise SystemExit("bruitage inconnu : " + y)
 f = bus.pop("faux"); i0, i1 = int(X["coupe"] * SR), int((X["non"] - .01) * SR); n = i1 - i0; u = np.arange(n) / n; ph = i0 + np.cumsum((1 - u) ** 1.4); f[i0:i1] = np.stack([np.interp(ph, np.arange(N), f[:, c].copy()) for c in range(2)], 1) * (1 - u[:, None] ** 3); f[i1:] = 0; bus[MU] += f * .72      # panne de courant : tout ralentit et s'arrête
-# ---------- la vraie musique : sol mineur, 132 à la minute ; calme à la surface, affolée sous l'eau ----------
-MIN = ((31, 43, 46, 50, 55, 58, 62, 67), (27, 39, 46, 51, 55, 58, 63, 67), (24, 36, 48, 51, 55, 60, 63, 67), (26, 38, 45, 50, 54, 57, 62, 66))      # sol mineur, mi bémol, do mineur, ré
-MAJ = ((27, 39, 46, 51, 55, 58, 63, 67), (29, 41, 48, 53, 57, 60, 65, 69), (31, 43, 50, 55, 58, 62, 67, 70), (34, 46, 53, 58, 62, 65, 70, 74))      # mi bémol, fa, sol mineur, si bémol : ça monte
-PALMES = (1, 5, 2, 6, 1, 5, 3, 7, 1, 5, 2, 6, 3, 7, 2, 6); COURSE = (1, 4, 2, 5, 3, 6, 4, 7, 3, 6, 4, 7, 5, 6, 7, 6); PAS = .11364
-def tourne(t0, t1, prog, g=1.0, c0=2600, c1=None, v=PALMES, **o): synthe(t0, t1, prog, g, c0, c1, pas=PAS, vague=v, **o)
-def bloc(a, b_, prog, g=.95, c0=2600, c1=None, ch=.6, trou=.02, **o):      # un coup, puis le synthé
-    choc(X[a], ch) if ch else None; tourne(X[a], X[b_] - trou, prog, g, c0, c1, **o)
-bloc("non", "vitrine", MIN, .95, 2400, 3400, .9); choc(X["vitrine"], .9); tourne(X["vitrine"], X["lit"] - .04, MIN[1:], 1.0, 3400, 4400); nappe(X["lit"], X["nul"] - .02, [31, 43, 50, 58], .85, 520, .05, .05); choc(X["nul"], .8); nappe(X["nul"], X["canard"] - .06, [26, 38, 45], .9, 460, .04, .06)
-nappe(X["canard"], X["dessous"] + .1, [39, 46, 55, 62, 67], .55, 900, .25, .20)      # à la surface : presque une berceuse
-for j, n_ in enumerate((67, 70, 74, 79, 74, 70, 72, 75, 79, 82, 79, 75)):
-    if X["canard"] + .10 + .227 * j < X["dessous"]: pose(MU, X["canard"] + .10 + .227 * j, pince(n_, .8, 2600), .13, .35 * (-1) ** j, .4)
-nappe(X["dessous"], X["plonge"] + .1, [38, 45, 50], .7, 500, .05, .05); tourne(X["plonge"] + .20, X["pedale"], MIN[3:], .8, 700, 2200); bloc("pedale", "autres", MIN, 1.1, 3000, 5400, 1.0, mesures=1)
-bloc("autres", "pareil", MIN[1:], .85, 1600, 2400, .6); bloc("pareil", "cherch", MIN[2:], 1.05, 3400, 5000, .9); bloc("cherch", "amis", MIN, .90, 2200, 3400, .6); bloc("amis", "vois", MIN[1:], .85, 2000, 2800, .3); bloc("vois", "voiture", MIN[2:], 1.0, 2400, 4400, .8)
-for j, (a, m_, b_) in enumerate((("voiture", "louee", "abdos"), ("abdos", "dessin", "couple"), ("couple", "tete", "compare"))): nappe(X[a], X[m_] - .02, [[31, 43, 50, 55], [27, 39, 51, 58], [24, 36, 51, 60]][j], .85, 900 + 200 * j, .03, .04); choc(X[a], .5); bloc(m_, b_, MIN[j:], 1.0, 3000 + 400 * j, 4200 + 400 * j, .9)
-bloc("compare", "affiche", MIN[1:], .85, 1700, 2600, .4); choc(X["affiche"] + .10, 1.0); tourne(X["affiche"] + .10, X["plus"] - .05, MAJ, 1.0, 3600, 4800, v=COURSE); bloc("plus", "boum", MIN[2:], .9, 2000, 4200, .3, .0); choc(X["boum"] + .05, 1.0); nappe(X["boum"] + .05, X["devant"] - .05, [26, 38, 45], .9, 430, .03, .06)
-bloc("devant", "route", MIN, .95, 2200, 3600, .8); choc(X["route"], .9); tourne(X["route"], X["course"] - .02, MAJ, 1.0, 3400, 4600, v=COURSE); choc(X["course"], .8); tourne(X["course"], X["calme"] - .05, MAJ[1:], 1.05, 4200, 5600, v=COURSE)
-# presque rien : il parle doucement
-nappe(X["calme"] + .5, X["an"] + .3, [31, 43, 50, 58], .60, 420, 1.0, .7); nappe(X["an"], X["peur"] + .3, [27, 39, 46, 55], .62, 460, .8, .8); nappe(X["peur"], X["fais"] + .1, [24, 36, 48, 55, 60], .65, 480, .7, .3); nappe(X["fais"] + .05, X["ca"] + .4, [29, 41, 53, 57, 65], .75, 900, .2, .6); nappe(X["ca"], X["seul"] - .08, [34, 46, 53, 58, 65], .70, 700, .5, .10)
-for j, n_ in enumerate((65, 69, 72, 77, 81)): pose(MU, X["ca"] + .10 + .30 * j, pince(n_, 1.2, 2400), .10, .4 * (-1) ** j, .5)
-bloc("seul", "toi", MIN[1:], .95, 1800, 3000, .8); nappe(X["toi"], X["hier"] - .03, [31, 43, 50], .9, 620, .03, .04); choc(X["toi"], .9); choc(X["hier"], 1.0); tourne(X["hier"], X["alors"] - .04, MIN[2:], 1.0, 3400, 4600)
-bloc("alors", "leve", MIN[1:], .80, 1700, 2600, .35); choc(X["leve"], .9); tourne(X["leve"], X["cours"], MAJ, .95, 2600, 3800, v=COURSE); choc(X["cours"], .9); tourne(X["cours"], X["trois"] - .03, MAJ[1:], 1.05, 3800, 5400, v=COURSE)
-for j, (a, b_) in enumerate((("trois", "deux"), ("deux", "un"), ("un", "vasy"))): choc(X[a], .8); nappe(X[a], X[b_] - .03, [[29, 41, 48], [29, 41, 53], [29, 41, 57]][j], .9, 700 + 300 * j, .03, .05)
-choc(X["vasy"], .9); tourne(X["vasy"], X["fin"] - .02, MIN[:1] + MIN[3:], 1.05, 2800, 5600, mesures=1)
-FIN = MAJ; t0 = X["fin"] + .02; tourne(t0, DUR - .02, FIN, 1.15, 5600, 7000, v=COURSE, basse=1.1, mesures=1); b = 16 * PAS
-for k in range(int((DUR - t0) / b) + 1):
-    t = t0 + .02 + b * k; ac = FIN[k % 4]
-    if t < DUR - .3: nappe(t, min(DUR - .1, t + b), ac[1:6], 1.25, 3200, .04, .08); [pose(MU, t, cuivre(n_, min(b, DUR - t)), .055, pn, .4) for n_, pn in ((ac[1], 0), (ac[2], -.4), (ac[3], .4), (ac[5], 0))]
+# ---------- la musique de l'utilisateur, et une batterie sur son tempo ----------
+TPS, BASSE = md.TPS, md.BASSE; joue = lambda *l: md.joue(pose, ZK, *l); retenue = np.ones(N)
+def bat(t0, a, b_, g=1.0, vite=False, roule=False):      # de a à b_, sur la grille qui part de t0 ; vite : il pédale comme un fou
+    pas = TPS / 4 if vite else TPS / 2
+    for j in range(int(np.ceil((a - t0) / pas - .02)), int((b_ - t0) / pas) + 1):
+        t = t0 + j * pas; q = j % 8
+        if t > b_ - .05: break
+        if vite:
+            if q % 4 == 0: pose(MU, t, grave(.26, 50, 13, 130), .62 * g, 0, .05)
+            if q % 4 == 2: pose(MU, t, claque(), .30 * g, .05, .2)
+            pose(MU, t, charley(.03, 130), .11 * g, .4 * (-1) ** j, .05); pose(MU, t, bois(520 + 90 * (j % 3), .04, 90), .10 * g, -.4 * (-1) ** j, .1); continue
+        if q in (0, 5) or q == 3: pose(MU, t, grave(.30, 50, 11, 130), .62 * g, 0, .05)
+        if q in (2, 6): pose(MU, t, claque(), .42 * g, .05, .25); pose(MU, t, bruit(.16, 700, 5200) * np.exp(-T(.16) * 22), .22 * g, 0, .2)
+        pose(MU, t, charley(.03 + .05 * (q % 2), 100), .10 * g, .35, .05)
+def retient(a, b_, g): i0, i1, w = int((a - .02) * SR), int((b_ - .01) * SR), int(.03 * SR); retenue[i0:i1] = np.minimum(retenue[i0:i1], g)
+# 1. « Mais non ! » : elle entre d'un coup ; dans le lit, elle reste seule
+choc(X["non"], .9); joue(X["non"], X["canard"] - .02, BASSE, .72, .004, .30); bat(X["non"], X["non"], X["lit"] - .10); choc(X["vitrine"], .8); choc(X["nul"], .8)
+# 2. le canard : le début, tout doux, à la surface ; la basse tombe quand il pédale
+t0 = max(X["canard"] + .05, X["pedale"] - BASSE + .02); g0 = X["pedale"]; joue(t0, X["boum"] + .04, md.depuis(g0, t0), .72, .12, .02)
+retient(X["canard"], X["dessous"], .80); choc(g0, 1.0); bat(g0, g0, X["autres"] - .05, 1.0, True); choc(X["pareil"], .8); bat(g0, X["pareil"], X["cherch"] - .05, .9, True); choc(X["vois"], .7); bat(g0, X["vois"], X["voiture"] - .10)
+for q, a, b_ in (("voiture", "louee", "abdos"), ("abdos", "dessin", "couple"), ("couple", "tete", "compare")): retient(X[q], X[a], .22); choc(X[a], .8); bat(g0, X[a], X[b_] - .06)      # une question, tout se retient ; la réponse, tout revient
+choc(X["affiche"] + .10, .9); bat(g0, X["affiche"] + .10, X["plus"] - .05)
+a, d, j = X["plus"] + .25, X["boum"] - X["plus"] - .35, 0
+while a < X["boum"] - .12: q = (a - X["plus"]) / d; pose(MU, a, claque(), .08 + .24 * q ** 1.5, .2 * (-1) ** j, .12); a += .26 * (1 - .62 * min(1, q)); j += 1      # on regarde à côté, ça s'emballe… boum, plus rien
+choc(X["boum"] + .05, 1.0)
+# 3. « Regarde devant ! » : elle repart
+choc(X["devant"], .8); joue(X["devant"], X["calme"] - .02, BASSE, .74, .004, .10); bat(X["devant"], X["devant"], X["calme"] - .15); choc(X["route"], .7); choc(X["course"], .8)
+# 4. le moment sérieux : elle est seule ; la basse tombe sur « tu les fais », et tout s'arrête sur « Toi. »
+t0 = max(X["calme"] + .30, X["fais"] - BASSE + .02); joue(t0, X["toi"], md.depuis(X["fais"], t0), .76, .40, .02); choc(X["toi"], .9)
+# 5. « Hier. » : elle repart, et court
+choc(X["hier"], 1.0); joue(X["hier"], X["trois"], BASSE, .72, .004, .02); bat(X["hier"], X["hier"], X["alors"] - .1); bat(X["hier"], X["leve"], X["trois"] - .05); choc(X["leve"], .7); choc(X["cours"], .8)
+[choc(X[a], .8) for a in ("trois", "deux", "un")]; choc(X["vasy"], .9)
+a, j = X["vasy"], 0
+while a < X["fin"] - .06: q = (a - X["vasy"]) / (X["fin"] - X["vasy"]); pose(MU, a, grave(.24, 52 + 10 * q, 13, 130), .50, 0, .05) if j % 2 == 0 else None; pose(MU, a, claque(), .12 + .30 * q, .15 * (-1) ** j, .15); a += TPS / 4; j += 1
+# 6. il dépasse celui d'hier
+choc(X["fin"], 1.0); joue(X["fin"] + .02, DUR - .02, BASSE, .82, .004, .9); bat(X["fin"] + .02, X["fin"], DUR - 1.0, 1.05)
 
 # ---------- mixage ----------
 v, sr = sf.read(f"{A}/voix.wav"); assert sr == SR; voix = voix_micro(v, N) * .95; v = voix.mean(1)      # la voix garde ses nuances : ni saturée ni nivelée
-bus["reverb"] += voix * .035; bus["reverb"][:int(X["non"] * SR)] += voix[:int(X["non"] * SR)] * .06; rev = piece(bus["reverb"], N, 1.6, 4.0); env = filt(np.abs(v), 5, o=1); duck = (1 - .72 * np.clip(env / .055, 0, 1))[:, None]; vide = np.ones(N)
+bus["reverb"] += voix * .035; bus["reverb"][:int(X["non"] * SR)] += voix[:int(X["non"] * SR)] * .06; i0, i1 = int(X["calme"] * SR), int(X["alors"] * SR); bus["reverb"][i0:i1] += voix[i0:i1] * .035; rev = piece(bus["reverb"], N, 1.6, 4.0); env = filt(np.abs(v), 5, o=1); duck = (1 - .72 * np.clip(env / .055, 0, 1))[:, None]; vide = np.ones(N)
 for a, b_, g in ((X["calme"] + .02, X["an"] - .1, .60), (X["fin"] - .02, X["fin"] + .55, .60), *((X[k] + .02, X[k] + .42, .55) for k in ("trois", "deux", "un")), *((X[k] + .02, X[k] + .45, g_) for g_, l in ((.45, ("boum", "gal")), (.50, ("alors", "nul", "vitrine", "vois", "devant", "toi", "course")), (.55, ("hier", "fou", "louee", "dessin", "tete", "pareil", "affiche", "leve", "cours")), (.66, ("non", "pasvie", "pedale", "autres", "cherch", "verif", "amis", "voiture", "abdos", "couple", "brouillon", "cote", "route", "seul", "adv", "pose", "vasy"))) for k in l)): vide[int(a * SR):int(b_ * SR)] = g      # la voix passe devant
-bus[MU] += .35 * filt(bus[MU], 2600, "high", 1)
-fond = (bus[MU] * 1.14 * (1 - .55 * (1 - duck)) + (bus[B] * .72 + bus[Q] * .9) * (.42 + .58 * duck) + rev * .42 * (.35 + .65 * duck)) * filt(vide, 20, o=1)[:, None].clip(0, 1); fond = filt(fond, 26, "high") * .74; mix = fond + voix * 1.12
-mix[-int(.03 * SR):] *= np.linspace(1, .3, int(.03 * SR))[:, None]; mix = np.tanh(mix * .88) * .9; sf.write(sys.argv[2], mix, SR, subtype="PCM_24")
-if os.environ.get("PISTES"): [sf.write(f"{os.environ['PISTES']}_{k}.wav", x, SR) for k, x in (("musique", bus[MU] * .5), ("voix", voix * 1.08), ("fond", fond))]      # pistes séparées, pour les mesurer
+lent = filt(np.clip(env / .05, 0, 1), 1.6, o=1)[:, None].clip(0, 1); zik = md.sous_la_voix(bus[ZK], lent) * filt(retenue, 14, o=1)[:, None].clip(0, 1)      # elle baisse en douceur sous la voix, sans pomper
+fond = (bus[MU] * 1.10 * (1 - .55 * (1 - duck)) + (bus[B] * .72 + bus[Q] * .9) * (.42 + .58 * duck) + rev * .42 * (.35 + .65 * duck)) * filt(vide, 20, o=1)[:, None].clip(0, 1); fond = filt(fond, 26, "high") * .74 + zik * .74 * filt(.5 + .5 * vide, 12, o=1)[:, None]; mix = fond + voix * 1.12
+mix[-int(.03 * SR):] *= np.linspace(1, .0, int(.03 * SR))[:, None]; mix = np.tanh(mix * 1.06) * .9; sf.write(sys.argv[2], mix, SR, subtype="PCM_24")
+if os.environ.get("PISTES"): [sf.write(f"{os.environ['PISTES']}_{k}.wav", x, SR) for k, x in (("musique", zik), ("voix", voix * 1.08), ("fond", fond))]      # pistes séparées, pour les mesurer
 m = env > .022; db = lambda x: 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9); print(f"{DUR:.2f} s | crête {np.abs(mix).max():.2f} | voix {db(voix[m]):.1f} dB, fond {db(fond[m]):.1f} dB pendant la voix")
 if os.environ.get("NIVEAUX"):
     R = sorted(X.items(), key=lambda q: q[1]) + [("", DUR)]
