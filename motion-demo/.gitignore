@@ -3,3 +3,6 @@ build/
 __pycache__/
 *.mp4
 !assets/**/*.mp4
+
+# musique fournie par l'utilisateur : le dépôt est public, elle reste hors du dépôt
+assets/appelle/musique.mp3

@@ -3,29 +3,21 @@ Licence : gratuit pour les vidéos de créateurs, même rémunérées, à condit
     « This audio was created with Boson AI's Higgs Audio — https://www.boson.ai/higgs-audio »
 La voix part d'un enregistrement de synthèse (assets/voix) : elle n'imite personne.
 
-Usage : python prise_higgs.py film   <dossier Higgs> depasse reference.wav prises graine...     (une prise par passage et par graine : prises/idee_<graine>_<gg>.wav)
-        python prise_higgs.py liste  <dossier Higgs> travail.json dossier                      (travail.json : [{"nom", "texte", "graine", "ref", "ref_texte"}])
-<dossier Higgs> : model.safetensors, tokenizer.json et config.json de huggingface.co/bosonai/higgs-tts-3-4b (9,3 Go), et higgs_audio_v2_tokenizer.json.
-reference.wav est accompagné de reference.txt : les mots qu'on y entend.
+Usage : python prise_higgs.py film   <dossier Higgs> <film> prises graine...              (une prise par passage et par graine : prises/idee_<graine>_<gg>.wav, avec la voix de voix_defaut.py)
+        VOIX=autre.wav python prise_higgs.py film ...                                   (une autre voix, pour ce film seulement)
+        python prise_higgs.py liste  <dossier Higgs> travail.json dossier               (travail.json : [{"nom", "texte", "graine", "ref", "ref_texte"}])
+<dossier Higgs> est rempli par installe_voix.sh. Une voix de référence est accompagnée d'un .txt : les mots qu'on y entend.
 
-Un film peut donner JEU = {passage: "balises"} ; sinon les balises sont tirées de la consigne du passage. Balises utiles :
-    <|emotion:determination|> <|emotion:anger|> <|emotion:contemplation|> <|style:shouting|> <|style:whispering|>
-    <|prosody:expressive_high|> <|prosody:pitch_low|>   en tête de passage ;   <|prosody:pause|>   entre deux mots.
+Le film donne DIRE (les lignes) et GROUPES = [(première ligne, dernière ligne, jeu)] ; les jeux (« posé », « cri », « moqueur »…) sont dans voix_defaut.py.
 Un passage = une émotion et quelques secondes. Un long texte avec plusieurs jeux différents se perd en route."""
 import importlib, json, os, re, sys, time
 import numpy as np, soundfile as sf, torch, torchaudio
 import torch.nn.functional as F
 
 N, V, BOC, EOC, SR = 8, 1026, 1024, 1025, 24000           # huit pistes de codes, 25 pas par seconde
+HZ = 48000                                               # fréquence de tous les sons du projet
 SON = "tied.embedding.modality_embeddings.0.model."
 LOT, MAXI = int(os.environ.get("LOT", 8)), int(os.environ.get("MAXI", 14))      # huit prises à la fois coûtent à peine plus qu'une ; durée la plus longue d'une prise, en secondes
-CONSIGNES = [(r"cri|hurl|gueul", "<|emotion:anger|><|style:shouting|>"), (r"col[èe]re|[ée]nerv|agac|provo|moqu", "<|emotion:anger|>"), (r"chuchot|murmur", "<|style:whispering|>"),
-             (r"grave|bas|calme|pos[ée]", "<|emotion:determination|><|prosody:pitch_low|>"), (r"triste|d[ée][çc]u|regret", "<|emotion:sadness|>"), (r"joie|fier|enthous", "<|emotion:enthusiasm|>")]
-
-
-def balises(consigne):
-    """balises de jeu tirées d'une consigne écrite en français"""
-    return next((b for r, b in CONSIGNES if re.search(r, consigne.lower())), "<|emotion:determination|>") + "<|prosody:expressive_high|>"
 
 
 class Higgs:
@@ -96,10 +88,9 @@ if __name__ == "__main__":
     torch.set_num_threads(int(os.environ.get("FILS", 4))); mode, modele = sys.argv[1:3]
     if mode == "liste": J, d = json.load(open(sys.argv[3])), sys.argv[4]
     else:
-        import voix_vraie as vv
-        film = importlib.import_module(sys.argv[3] + "_voix"); ref, d = sys.argv[4:6]; jeux, refs = getattr(film, "JEU", {}), getattr(film, "REFS", {}); idees = [int(i) for i in os.environ["IDEES"].split(",")] if os.environ.get("IDEES") else None      # IDEES=6,13 : ne redit que ces passages
-        dire = lambda a, b: " ".join(vv.dit(l) for l in film.DIRE[a:b + 1]); mots = lambda r: open(r[:-4] + ".txt").read().strip()
-        J = [dict(nom=f"idee_{g}_{a:02d}", graine=g * 100 + a, texte=(jeux.get(a) or balises(jeu)) + dire(a, b), ref=refs.get(a, ref), ref_texte=mots(refs.get(a, ref))) for a, b, jeu in film.GROUPES if not idees or a in idees for g in map(int, sys.argv[6:])]
+        import voix_defaut as vd, voix_vraie as vv
+        film = importlib.import_module(sys.argv[3] + "_voix"); d = sys.argv[4]; ref = os.environ.get("VOIX", vd.REFERENCE); mots = open(ref[:-4] + ".txt").read().strip(); idees = [int(i) for i in os.environ["IDEES"].split(",")] if os.environ.get("IDEES") else None      # IDEES=6,13 : ne redit que ces passages
+        J = [dict(nom=f"idee_{g}_{a:02d}", graine=g * 100 + a, texte=vd.jeu(j)[0] + " ".join(vv.dit(l) for l in film.DIRE[a:b + 1]), ref=ref, ref_texte=mots) for a, b, j in film.GROUPES if not idees or a in idees for g in map(int, sys.argv[5:])]
     os.makedirs(d, exist_ok=True); J.sort(key=lambda j: len(re.sub(r"<\|.*?\|>", "", j["texte"]))); h = Higgs(modele)
     for i in range(0, len(J), LOT):
-        for j, w in zip(J[i:i + LOT], h.dit(J[i:i + LOT])): sf.write(f"{d}/{j['nom']}.wav", w, SR); print(f"  {j['nom']} : {len(w) / SR:.1f} s", flush=True)
+        for j, w in zip(J[i:i + LOT], h.dit(J[i:i + LOT])): sf.write(f"{d}/{j['nom']}.wav", torchaudio.functional.resample(torch.from_numpy(w), SR, HZ).numpy(), HZ); print(f"  {j['nom']} : {len(w) / SR:.1f} s", flush=True)

@@ -114,6 +114,8 @@ pip install numpy scipy soundfile
 ./rendre.sh tombe vertical      # la même en 1080×1920
 ./rendre.sh depasse             # « Dépasse-toi ! », 1920×1080
 ./rendre.sh depasse vertical    # la même en 1080×1920
+./rendre.sh appelle             # « Appelle-la ! » (1920×1080)
+./rendre.sh appelle vertical    # la même en 1080×1920
 ```
 
 Le rendu de la démo prend environ 6 minutes sur 4 cœurs. Les vidéos produites (`motion-demo.mp4`, `motion-demo-vertical.mp4`, `scroll-vertical.mp4`, `memoire.mp4`, `domino.mp4`, `canard-vertical.mp4`, `lapin-vertical.mp4`, `crochet-vertical.mp4`, `ours-vertical.mp4`, `milieu.mp4`, `demain.mp4`, `demain-vertical.mp4`, `decolle.mp4`, `decolle-vertical.mp4`, `creuse.mp4`, `creuse-vertical.mp4`, `regard.mp4`, `regard-vertical.mp4`, `batterie.mp4`, `batterie-vertical.mp4`, `temps.mp4`, `temps-vertical.mp4`, `tombe.mp4`, `tombe-vertical.mp4`, `depasse.mp4`, `depasse-vertical.mp4`) ne sont pas versionnées.
@@ -269,14 +271,36 @@ Polices : Bricolage Grotesque, JetBrains Mono et Geist (licence OFL).
 
 « Dépasse-toi ! » s'appuie sur A. H. Jordan, B. Monin, C. S. Dweck, B. J. Lovett, O. P. John et J. J. Gross, *Misery Has More Company Than People Think: Underestimating the Prevalence of Others' Negative Emotions*, Personality and Social Psychology Bulletin, 2011, 37(1):120-135 ([résumé](https://pubmed.ncbi.nlm.nih.gov/21177878/)) : des étudiants américains sous-estimaient la fréquence des mauvais moments chez les autres, y compris chez des gens qu'ils connaissaient bien, parce que ces moments se cachent davantage que les bons. « Tu vois pas les galères » résume ce résultat, et le film précise à l'écran qui a été étudié. Seuls des résumés ont été lus. Le canard qui pédale est une image connue (le « syndrome du canard » des étudiants de Stanford), pas une observation sur les canards. Les trois galères affichées (dettes, doutes, stress) sont des exemples, pas des mesures.
 
-## Nouveau moteur de voix : Higgs TTS 3
+## La voix de tous les prochains films
 
-`src/prise_higgs.py` remplace `prise_vox.py` pour les prochains films ; il écrit les mêmes fichiers (`prises/idee_<graine>_<gg>.wav`), donc le montage, le calage des images et le mixage ne changent pas. Le moteur obéit à des balises de jeu (`<|emotion:anger|>`, `<|style:shouting|>`, `<|prosody:pause|>`…). Règle : un passage court = une émotion.
+« Voix 3 » : `assets/voix/coach_3.wav`, un jeune coach à la voix légèrement rauque, inventé à partir d'une description (il n'imite personne). Elle est dite par Higgs TTS 3 (`src/prise_higgs.py`), qui remplace `prise_vox.py`. Le reste de la méthode ne change pas : mêmes fichiers de prises, même montage, même calage des images, même mixage.
 
-- Modèle : `model.safetensors` (9,3 Go), `tokenizer.json` et `config.json` de `huggingface.co/bosonai/higgs-tts-3-4b`, plus `higgs_audio_v2_tokenizer.json` (dans le paquet `sglang-omni` sur PyPI, `models/higgs_tts/configs`). Il faut `transformers` 5.27, `torch`, `torchaudio`, `soundfile`.
-- Licence : gratuit pour les vidéos d'un créateur, même rémunérées, **à condition de le créditer dans la description** : « This audio was created with Boson AI's Higgs Audio — https://www.boson.ai/higgs-audio ».
-- Voix proposées, toutes inventées à partir d'une description (elles n'imitent personne) : `assets/voix/coach_1.wav` (éraillée, plus grave), `coach_2.wav` (rauque, à fleur de peau), `coach_3.wav` (vive, celle de « Dépasse-toi ! »). Le `.txt` à côté contient les mots de l'enregistrement.
+Tout est réglé dans `src/voix_defaut.py`. Un film n'a que son texte et ses jeux à donner, dans `src/<film>_voix.py` :
+
+```python
+DIRE = ["Tu veux changer de vie ?", "Alors lève-toi !"]
+GROUPES = [(0, 0, "posé"), (1, 1, "cri")]      # première ligne, dernière ligne, jeu ; un passage = une émotion
+CHOIX = {0: 2, 1: 1}                           # la meilleure prise de chaque passage
+if __name__ == "__main__":
+    import sys, voix_defaut; voix_defaut.monte(sys.argv[1], sys.modules[__name__], "<film>")      # écrit assets/<film>/voix.wav, .json et .js
+```
+
+Jeux : posé, grave, colère, cri, moqueur, ému, élan, vendeur (balises et volumes dans `JEUX`). Facultatifs : `ECARTS`, `PAUSES`, `FORCES`, `RESPIRE`.
+
+Toujours contrôler les prises avant de choisir : mots compris, durée normale (une prise de 14 s n'est « pas terminée »), et surtout **la même voix que la référence**. Certaines émotions douces font glisser l'imitation vers une autre voix, parfois féminine : c'est arrivé avec « contemplation » seule, que le jeu « ému » n'emploie plus.
 
 ```
-python src/prise_higgs.py film <dossier Higgs> depasse assets/voix/coach_1.wav prises 1 2 3
+./installe_voix.sh ~/moteur                                                             # une fois par machine, une vingtaine de Go
+~/moteur/py/bin/python src/prise_higgs.py film ~/moteur/higgs <film> prises 1 2 3       # huit prises à la fois
+ACCENT=~/moteur/fr ~/moteur/py/bin/python src/<film>_voix.py prises
 ```
+
+Licence de Higgs TTS 3 : gratuit pour les vidéos d'un créateur, même rémunérées, **à condition de le créditer dans la description** : « This audio was created with Boson AI's Higgs Audio — https://www.boson.ai/higgs-audio ». `coach_2.wav` (rauque, à fleur de peau) et `coach_1.wav` (éraillée, plus grave) restent en réserve : `VOIX=assets/voix/coach_2.wav python src/prise_higgs.py …`. Le `.txt` à côté d'une voix contient les mots de l'enregistrement.
+
+## « Appelle-la ! » (préfixe `appelle`)
+
+Premier film avec la voix 3. Il commence comme un jeu télé (« devine : cent douze ! »), puis les projecteurs sautent : 112, c'est le nombre de fois qu'il te reste à voir ta mère. Le calcul : une femme de 60 ans vit encore 27,9 ans en moyenne ([Insee, 2025](https://www.insee.fr/fr/statistiques/2416631)), et quatre visites par an.
+
+- `src/maison.js` : le décor. Les 112 ampoules du nombre (`NOMBRE_`) deviennent un chemin de 28 rangées de quatre lampes (`CHEMIN`), qui mène à la maison de la mère ; aussi la mère, la table, le calendrier, les messages, le téléphone et son bouton vert (le seul vert du film).
+- `src/appelle_audio.py` : la musique du moment sérieux est celle de l'utilisateur. Elle est calée sur les mots : sa basse entre sur « ta mère », elle s'arrête avec la dernière lampe, puis repart avec une batterie posée sur son tempo (un temps = 0,4697 s ; huit mesures peuvent être rejouées sans que ça s'entende).
+- **`assets/appelle/musique.mp3` n'est pas dans le dépôt** (il est public) : pour refaire la bande-son, y remettre le fichier.
