@@ -21,11 +21,11 @@ def jeu(nom):
 
 
 def monte(prises, film, nom=None):
-    """montage d'un film avec les réglages de la voix ; le film peut fixer CHOIX, ECARTS, PAUSES, FORCES, RESPIRE. Rend (lignes, son, fréquence) ; avec nom, écrit aussi assets/<nom>/voix.wav, .json et .js"""
+    """montage d'un film avec les réglages de la voix ; le film peut fixer CHOIX, ECARTS, PAUSES, SERRE, FORCES, RESPIRE. Rend (lignes, son, fréquence) ; avec nom, écrit aussi assets/<nom>/voix.wav, .json et .js"""
     import voix_vraie as vv
     G = film.GROUPES; ecarts = {a: (.30 if n == 0 else ECART) for n, (a, *_) in enumerate(G)} | getattr(film, "ECARTS", {}); forces = {a: jeu(j)[1] for a, _, j in G} | getattr(film, "FORCES", {})
     choix = {a: 1 for a, *_ in G} | getattr(film, "CHOIX", {})
-    L, x, sr = vv.assemble(prises, film.DIRE, G, choix, ecarts, getattr(film, "PAUSES", {}), respire=getattr(film, "RESPIRE", RESPIRE), forces=forces, maxi=1.1, coupe=90, air=os.path.join(VOIX, "souffles.wav"))
+    L, x, sr = vv.assemble(prises, film.DIRE, G, choix, ecarts, getattr(film, "PAUSES", {}), getattr(film, "SERRE", {}), respire=getattr(film, "RESPIRE", RESPIRE), forces=forces, maxi=1.1, coupe=90, air=os.path.join(VOIX, "souffles.wav"))
     if nom:
         import json, soundfile as sf
         d = os.path.join(ICI, "..", "assets", nom); os.makedirs(d, exist_ok=True); sf.write(d + "/voix.wav", x, sr); json.dump(L, open(d + "/voix.json", "w"), ensure_ascii=False, indent=1); open(d + "/voix.js", "w").write("window.VOIX = " + json.dumps(L, ensure_ascii=False) + ";\n")

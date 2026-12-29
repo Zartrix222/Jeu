@@ -118,6 +118,8 @@ pip install numpy scipy soundfile
 ./rendre.sh appelle vertical    # la même en 1080×1920
 ./rendre.sh action              # « Action ! » (1920×1080)
 ./rendre.sh action vertical     # la même en 1080×1920
+./rendre.sh envoie              # « Envoie ! » (1920×1080)
+./rendre.sh envoie vertical     # la même en 1080×1920
 ```
 
 Le rendu de la démo prend environ 6 minutes sur 4 cœurs. Les vidéos produites (`motion-demo.mp4`, `motion-demo-vertical.mp4`, `scroll-vertical.mp4`, `memoire.mp4`, `domino.mp4`, `canard-vertical.mp4`, `lapin-vertical.mp4`, `crochet-vertical.mp4`, `ours-vertical.mp4`, `milieu.mp4`, `demain.mp4`, `demain-vertical.mp4`, `decolle.mp4`, `decolle-vertical.mp4`, `creuse.mp4`, `creuse-vertical.mp4`, `regard.mp4`, `regard-vertical.mp4`, `batterie.mp4`, `batterie-vertical.mp4`, `temps.mp4`, `temps-vertical.mp4`, `tombe.mp4`, `tombe-vertical.mp4`, `depasse.mp4`, `depasse-vertical.mp4`) ne sont pas versionnées.
@@ -311,3 +313,14 @@ Arrête de te faire des films : les catastrophes qu'on s'invente à deux heures 
 - `src/action_audio.py` : la fausse bande-annonce a sa propre musique, arrêtée comme un disque rayé. Ensuite, c'est la musique de l'utilisateur : la basse tombe sur « jamais arrivés », tout s'arrête sur « non plus », et elle repart sur « change de film ».
 
 « Neuf sur dix sont jamais arrivées » s'appuie sur L. S. LaFreniere et M. G. Newman, *Exposing Worry's Deceit: Percentage of Untrue Worries in Generalized Anxiety Disorder Treatment*, Behavior Therapy, 2020, 51(3):413-423 ([notice](https://pure.psu.edu/en/publications/exposing-worrys-deceit-percentage-of-untrue-worries-in-generalize/), [article](https://pmc.ncbi.nlm.nih.gov/articles/PMC7233480)) : 29 personnes souffrant d'anxiété généralisée ont noté leurs inquiétudes pendant dix jours, et 91,4 % de celles qu'on a pu vérifier ne se sont pas réalisées. L'article n'a pas pu être ouvert d'ici : le chiffre vient de résumés qui concordent. C'est une petite étude, sur des personnes en traitement : le film l'écrit à l'écran, et ce n'est pas une règle pour tout le monde. « T'es encore là » répond à celui qui regarde, pas à l'étude.
+
+## « Envoie ! » (préfixe `envoie`)
+
+Le message que t'as jamais envoyé à cette fille. Le fil conducteur est un petit message rose, vivant, qui attend de partir : le rose est réservé à ce message et à son bouton. Trois secondes d'intro (il écrit, il efface, il recommence), une montagne de brouillons, un pouce géant bloqué à un centimètre du bouton, un « NON » en pierre qu'il s'offre lui-même et porte sur son dos, une étude, puis une photo d'elle avec un autre. La lumière revient, le message s'écrit en deux lignes, et il part comme une fusée. Le film se coupe pendant qu'elle est en train d'écrire.
+
+- `src/messages.js` : le décor. `message()` est la bulle rose avec ses yeux, ses bras et ses jambes ; aussi le téléphone géant, le bouton, le pouce, le « NON », le plan de bataille, la photo, le roman, le poème, les panneaux, la montagne de brouillons.
+- `raccords()` (`src/film_neon.js`) : entre deux plans, la caméra file dans une direction et le plan suivant commence dans le même élan. Un genre par coupure : gauche, droite, haut, bas, avant, arrière. Les autres coupures sont franches (chocs) ou douces (la photo).
+- `src/voix_vraie.py`, réglage `net` : le début et la fin de chaque passage sont trouvés à l'énergie du son, plus seulement avec l'alignement des mots, qui rognait parfois une attaque ; une pause ne s'ajoute que dans un vrai silence, jamais au milieu d'un son.
+- `src/envoie_audio.py` : la musique de l'utilisateur dure tout le film. Son début accompagne l'intro et sa basse tombe sur « Trois mois », puis sur « salut », sur « Alors », sur « Envoie ! », et enfin sur le titre.
+
+« Trois fois plus d'occasions ratées que de râteaux » s'appuie sur S. Joel, J. E. Plaks et G. MacDonald, *Nothing ventured, nothing gained: People anticipate more regret from missed romantic opportunities than from rejection*, Journal of Social and Personal Relationships, 2019, 36(1):305-336 ([notice](https://osf.io/sqyza)) : invités à raconter un regret amoureux, les participants ont cité plus de trois fois plus souvent une occasion manquée qu'un refus. L'article n'a pas pu être ouvert d'ici : le chiffre vient de son résumé, sans l'effectif. C'est une étude sur des souvenirs de regrets, pas une promesse : le film montre aussi le « non », et il dit de le respecter.

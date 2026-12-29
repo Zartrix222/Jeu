@@ -22,6 +22,12 @@ Il veut la même musique (l'instrumentale qu'il a envoyée pour « Appelle-la ! 
 - Elle porte surtout le moment sérieux : sa basse tombe sur le mot le plus fort, elle se coupe net sur le silence le plus lourd, puis repart (avec une batterie si le film repart). Un faux début peut avoir son propre petit jingle.
 - Le fichier `motion-demo/assets/musique/musique.mp3` n'est **pas** dans le dépôt, qui est public. S'il manque (nouvelle session), demander à l'utilisateur de le renvoyer ; le module vérifie que c'est bien le même.
 
+## Montage : ce qu'il a demandé
+
+- Intro courte : trois secondes au plus avant d'entrer dans le sujet.
+- Coupures soignées : `raccords()` (`src/film_neon.js`) fait filer la caméra d'un plan à l'autre dans le même élan. Coupe franche seulement pour un choc, coupe douce pour le moment sérieux.
+- Pas de petits défauts dans la voix : une pause ne s'ajoute que dans un vrai silence de la prise (réglage `net` de `src/voix_vraie.py`). Si le montage écrit « pause ignorée », choisir une autre prise, ne pas forcer.
+
 ## À chaque vidéo envoyée
 
 Rappeler que la description doit contenir, bien visible : « This audio was created with Boson AI's Higgs Audio — https://www.boson.ai/higgs-audio » (condition de la licence gratuite).

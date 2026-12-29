@@ -93,4 +93,4 @@ if __name__ == "__main__":
         J = [dict(nom=f"idee_{g}_{a:02d}", graine=g * 100 + a, texte=vd.jeu(j)[0] + " ".join(vv.dit(l) for l in film.DIRE[a:b + 1]), ref=ref, ref_texte=mots) for a, b, j in film.GROUPES if not idees or a in idees for g in map(int, sys.argv[5:])]
     os.makedirs(d, exist_ok=True); J.sort(key=lambda j: len(re.sub(r"<\|.*?\|>", "", j["texte"]))); h = Higgs(modele)
     for i in range(0, len(J), LOT):
-        for j, w in zip(J[i:i + LOT], h.dit(J[i:i + LOT])): sf.write(f"{d}/{j['nom']}.wav", torchaudio.functional.resample(torch.from_numpy(w), SR, HZ).numpy(), HZ); print(f"  {j['nom']} : {len(w) / SR:.1f} s", flush=True)
+        for j, w in zip(J[i:i + LOT], h.dit(J[i:i + LOT])): w = torchaudio.functional.resample(torch.from_numpy(w), SR, HZ).numpy(); sf.write(f"{d}/{j['nom']}.wav", w * min(1, .97 / max(1e-6, abs(w).max())), HZ); print(f"  {j['nom']} : {len(w) / SR:.1f} s", flush=True)
