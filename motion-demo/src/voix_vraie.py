@@ -62,7 +62,7 @@ def assemble(prises, script, groupes, choix, ecarts, pauses={}, serre={}, gains=
             for j, q in zip(idx, vus):
                 p = q - 1 if q and M[q - 1][1][0] == "*" and M[q - 1][0] == i else q; dp = pauses.get((i, j), 0); lim = serre.get((i, j), maxi)
                 if p == 0: continue
-                u, v = w[p - 1][1], w[p][0]; vide = v - u; dp = max(dp, dict(p=rp[0], v=rp[1]).get(ponctue(script, M, p - 1), 0) - vide); v = min([v] + [a_ - c0 + .02 for a_, *_ in s if u - .05 < a_ - c0 < v])      # on coupe avant la reprise de souffle, qui reste collée au mot suivant
+                u, v = w[p - 1][1], w[p][0]; vide = v - u; mini = dict(p=rp[0], v=rp[1]).get(ponctue(script, M, p - 1)); dp = dp if mini is None else max(dp, mini - vide); v = min([v] + [a_ - c0 + .02 for a_, *_ in s if u - .05 < a_ - c0 < v])      # on coupe avant la reprise de souffle, qui reste collée au mot suivant
                 if net and (dp > 0 or vide > lim):
                     c, long = calme(d, h, sr, max(0, u - .12), v + .06, creux)
                     if long >= .06: plan.append((c, dp if dp > 0 else 0, max(0, min(vide - lim, long - .05)) if dp <= 0 else 0, p))
