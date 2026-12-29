@@ -34,12 +34,12 @@ def ponctue(script, M, p):
     for j, m in enumerate(r):
         n += m[0] != "_" and any(c.isalnum() for c in m)
         if n == k: s = m[-1] if not m[-1].isalnum() else r[j + 1] if j + 1 < len(r) and not any(c.isalnum() for c in r[j + 1]) else ""; return "p" if s and s in ".!?" else "v" if s and s in ",:" else "p" if j + 1 == len(r) else ""
-def assemble(prises, script, groupes, choix, ecarts, pauses={}, serre={}, gains={}, sortie=None, maxi=.75, respire=(0, 0)):
-    """prises/idee_<graine>_<gg>.wav : une prise continue par groupe. ecarts : silence avant chaque groupe ; pauses : (ligne, mot) -> secondes ajoutées avant ce mot ; serre : (ligne, mot) -> silence le plus long admis avant ce mot ; respire : silence minimum après une phrase, après une virgule"""
+def assemble(prises, script, groupes, choix, ecarts, pauses={}, serre={}, gains={}, sortie=None, maxi=.75, respire=(0, 0), forces=None):
+    """prises/idee_<graine>_<gg>.wav : une prise continue par groupe. ecarts : silence avant chaque groupe ; pauses : (ligne, mot) -> secondes ajoutées avant ce mot ; serre : (ligne, mot) -> silence le plus long admis avant ce mot ; respire : silence minimum après une phrase, après une virgule ; forces : volume voulu de chaque groupe, en dB (sinon celui des prises, multiplié par gains)"""
     al = Aligneur(os.environ["ACCENT"]); lignes, piste, t, reserve = [], [], 0., []; lus = []
     for g0, g1, *_ in groupes:
         x, sr = sf.read(f"{prises}/idee_{choix[g0]}_{g0:02d}.wav"); x = x if x.ndim == 1 else x.mean(1); M = [(i, m) for i in range(g0, g1 + 1) for m in script[i].split() if m[0] != "_" and any(c.isalnum() for c in m)]
-        r = al.mots(x, sr, [m.lstrip("*") for _, m in M]); s = souffles(x, sr, r); lus.append((x, sr, M, r, s)); reserve += [(x[int(a * sr):int(b * sr)], b - a, n) for a, b, n, _ in s if .16 < b - a < .55 and n > -40]
+        r = al.mots(x, sr, [m.lstrip("*") for _, m in M]); s = souffles(x, sr, r); x = x * (.10 * 10 ** (forces.get(g0, 0) / 20) / np.sqrt((x[np.abs(x) > .12 * np.percentile(np.abs(x), 99)] ** 2).mean())) if forces is not None else x; lus.append((x, sr, M, r, s)); reserve += [(x[int(a * sr):int(b * sr)], b - a, n) for a, b, n, _ in s if .16 < b - a < .55 and n > -40]
     reserve.sort(key=lambda q: -q[2]); print(len(reserve), "respirations dans les prises :", " ".join(f"{q[1]:.2f}s/{q[2]:.0f}dB" for q in reserve[:12]))
     for n, ((g0, g1, *_), (x, sr, M, r, s)) in enumerate(zip(groupes, lus)):
         deb = next((a for a, b, *_ in s if b < r[0][0] + .02), None); c0 = max(0, (deb if deb is not None else r[0][0]) - .06); c1 = min(len(x) / sr, r[-1][1] + .30); y = x[int(c0 * sr):int(c1 * sr)].copy(); w = [[a - c0, b - c0] for a, b in r]

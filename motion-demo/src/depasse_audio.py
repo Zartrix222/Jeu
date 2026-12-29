@@ -106,7 +106,7 @@ for k in range(int((DUR - t0) / b) + 1):
     if t < DUR - .3: nappe(t, min(DUR - .1, t + b), ac[1:6], 1.25, 3200, .04, .08); [pose(MU, t, cuivre(n_, min(b, DUR - t)), .055, pn, .4) for n_, pn in ((ac[1], 0), (ac[2], -.4), (ac[3], .4), (ac[5], 0))]
 
 # ---------- mixage ----------
-v, sr = sf.read(f"{A}/voix.wav"); assert sr == SR; voix = voix_naturelle(v, N); v = voix.mean(1)      # la voix garde ses nuances : ni saturée ni nivelée
+v, sr = sf.read(f"{A}/voix.wav"); assert sr == SR; voix = voix_micro(v, N) * .82; v = voix.mean(1)      # la voix garde ses nuances : ni saturée ni nivelée
 bus["reverb"] += voix * .035; bus["reverb"][:int(X["non"] * SR)] += voix[:int(X["non"] * SR)] * .06; rev = piece(bus["reverb"], N, 1.6, 4.0); env = filt(np.abs(v), 5, o=1); duck = (1 - .72 * np.clip(env / .055, 0, 1))[:, None]; vide = np.ones(N)
 for a, b_, g in ((X["calme"] + .02, X["an"] - .1, .60), (X["fin"] - .02, X["fin"] + .55, .60), *((X[k] + .02, X[k] + .42, .55) for k in ("trois", "deux", "un")), *((X[k] + .02, X[k] + .45, g_) for g_, l in ((.45, ("boum", "gal")), (.50, ("alors", "nul", "vitrine", "vois", "devant", "toi", "course")), (.55, ("hier", "fou", "louee", "dessin", "tete", "pareil", "affiche", "leve", "cours")), (.66, ("non", "pasvie", "pedale", "autres", "cherch", "verif", "amis", "voiture", "abdos", "couple", "brouillon", "cote", "route", "seul", "adv", "pose", "vasy"))) for k in l)): vide[int(a * SR):int(b_ * SR)] = g      # la voix passe devant
 bus[MU] += .35 * filt(bus[MU], 2600, "high", 1)

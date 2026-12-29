@@ -10,16 +10,16 @@ DIRE = ["Voici comment avoir une vie parfaite. Et ça prend dix secondes.", "Tu 
         "Écoute-moi. _Il y a un an, t'étais où ?", "Des trucs qui te faisaient peur, aujourd'hui, tu les fais. Et ça, tu l'as même pas vu.", "Voilà ton seul adversaire. Toi. Hier.", "Alors pose ce téléphone, lève la tête, et cours !", "Trois ! Deux ! Un !", "Vas-y ! Dépasse-toi !"]
 GROUPES = [(0, 1, "Vendeur de rêve tout sourire, il s'émerveille, voix légère et chantante, débit tranquille"),
            (2, 2, "Il explose, scandalisé, il crie de colère, il détache chaque phrase"),
-           (3, 3, "Triste et touché, il a de la peine pour son ami, la voix baisse et ralentit, presque un murmure à la fin"),
-           (4, 5, "Amusé, complice, il retient un rire, puis il s'exclame, stupéfait"),
+           (3, 3, "Il baisse la voix, touché, il comprend son ami, un peu triste, il prend son temps"),
+           (4, 5, "Amusé, complice, il raconte, puis il s'exclame, stupéfait, il articule bien"),
            (6, 7, "Sidéré, il vient de comprendre, puis sérieux, il insiste sur chaque mot"),
-           (8, 8, "Moqueur, il pose une question puis il répond en riant, il s'amuse de plus en plus"),
+           (8, 8, "Moqueur, sourire en coin, il pose la question, il laisse attendre, et il balance la réponse, amusé"),
            (9, 9, "En colère et déçu, la voix qui tremble, il insiste"),
-           (10, 11, "Il se moque en riant, puis il crie pour le secouer, plein d'espoir et de force"),
-           (12, 13, "Très ému, la voix qui se brise, doux, lent, tout près, il laisse de longs silences"),
+           (10, 11, "Il se moque, il prend son temps, puis il secoue son ami, plein d'espoir et de force, il articule bien"),
+           (12, 13, "Ému, sincère, il baisse la voix, il parle lentement, il laisse un silence après chaque phrase"),
            (14, 14, "Grave, lent, solennel, il marque un silence avant chaque mot"),
            (15, 15, "Il supplie avec rage, la voix monte à chaque ordre, il finit par crier"),
-           (16, 17, "Il hurle de joie et de rage, à pleins poumons, il compte comme au départ d'une course")]
+           (16, 17, "Il compte fort et clair, comme un entraîneur au départ d'une course, puis il crie de joie, plein d'espoir")]
 STYLE = ""; CHOIX = {0: 2, 2: 1, 6: 1, 10: 5, 12: 7, 14: 1}      # la meilleure prise de chaque passage
 ECARTS = {0: .30, 2: .62, 6: .50, 10: .55, 12: 1.30, 14: .95}      # silence avant chaque passage
 # le temps de voir : (ligne, mot) -> secondes ajoutées avant ce mot, le reste du rythme est celui de la prise
