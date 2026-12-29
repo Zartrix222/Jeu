@@ -236,10 +236,10 @@ python src/prise_vox.py film <dossier VoxCPM2> decolle assets/voix/homme_crie.wa
 ACCENT=<dossier wav2vec2 français> python src/decolle_voix.py prises
 ```
 
-Pour « Dépasse-toi ! » (préfixe `depasse`), la voix parle au lieu de crier : `assets/voix/homme_vrai.wav`, inventée elle aussi à partir d'une description. Le film est dit en six longs passages (`GROUPES`), avec un texte plus oral (`DIRE` : `*mot` est dit sans être sous-titré, `_mot` est avalé). `voix_vraie.py` ne découpe pas les phrases et n'égalise pas leur force ; `voix_naturelle` (dans `synthe.py`) la traite à peine.
+Pour « Dépasse-toi ! » (préfixe `depasse`), la voix est vive et change d'émotion : `assets/voix/homme_vif.wav`, inventée elle aussi à partir d'une description. Le film est dit en douze passages (`GROUPES`), chacun avec sa consigne de jeu et son volume (`FORCES`), et un texte plus oral (`DIRE` : `*mot` est dit sans être sous-titré, `_mot` est avalé). `voix_vraie.py` coupe le ronflement grave du modèle, garde au moins une demi-seconde après chaque phrase (`RESPIRE`) et pose des reprises de souffle (`souffles.wav`) ; `voix_micro` (dans `synthe.py`) lui donne l'équilibre d'une voix de vidéo. `homme_vrai.wav` est une autre voix, plus calme, gardée pour une prochaine fois.
 
 ```
-CFG=1.8 PAS=24 python src/prise_vox.py film <dossier VoxCPM2> depasse assets/voix/homme_vrai.wav prises 1 2 3 5 7
+CFG=2 PAS=20 python src/prise_vox.py film <dossier VoxCPM2> depasse assets/voix/homme_vif.wav prises 1 2 3 4
 ACCENT=<dossier wav2vec2 français> python src/depasse_voix.py prises
 ```
 

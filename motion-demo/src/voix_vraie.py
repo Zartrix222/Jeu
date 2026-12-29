@@ -34,11 +34,11 @@ def ponctue(script, M, p):
     for j, m in enumerate(r):
         n += m[0] != "_" and any(c.isalnum() for c in m)
         if n == k: s = m[-1] if not m[-1].isalnum() else r[j + 1] if j + 1 < len(r) and not any(c.isalnum() for c in r[j + 1]) else ""; return "p" if s and s in ".!?" else "v" if s and s in ",:" else "p" if j + 1 == len(r) else ""
-def assemble(prises, script, groupes, choix, ecarts, pauses={}, serre={}, gains={}, sortie=None, maxi=.75, respire=(0, 0), forces=None):
-    """prises/idee_<graine>_<gg>.wav : une prise continue par groupe. ecarts : silence avant chaque groupe ; pauses : (ligne, mot) -> secondes ajoutées avant ce mot ; serre : (ligne, mot) -> silence le plus long admis avant ce mot ; respire : silence minimum après une phrase, après une virgule ; forces : volume voulu de chaque groupe, en dB (sinon celui des prises, multiplié par gains)"""
-    al = Aligneur(os.environ["ACCENT"]); lignes, piste, t, reserve = [], [], 0., []; lus = []
+def assemble(prises, script, groupes, choix, ecarts, pauses={}, serre={}, gains={}, sortie=None, maxi=.75, respire=(0, 0), forces=None, coupe=0, air=None):
+    """prises/idee_<graine>_<gg>.wav : une prise continue par groupe. ecarts : silence avant chaque groupe ; pauses : (ligne, mot) -> secondes ajoutées avant ce mot ; serre : (ligne, mot) -> silence le plus long admis avant ce mot ; respire : silence minimum après une phrase, après une virgule ; forces : volume voulu de chaque groupe, en dB (sinon celui des prises, multiplié par gains) ; coupe : retire tout ce qui est plus grave (ronflement du modèle), en Hz ; air : fichier de reprises de souffle séparées par du silence, posées avant les phrases qui en ont besoin"""
+    al = Aligneur(os.environ["ACCENT"]); lignes, piste, t, reserve = [], [], 0., []; lus, departs = [], []
     for g0, g1, *_ in groupes:
-        x, sr = sf.read(f"{prises}/idee_{choix[g0]}_{g0:02d}.wav"); x = x if x.ndim == 1 else x.mean(1); M = [(i, m) for i in range(g0, g1 + 1) for m in script[i].split() if m[0] != "_" and any(c.isalnum() for c in m)]
+        x, sr = sf.read(f"{prises}/idee_{choix[g0]}_{g0:02d}.wav"); x = x if x.ndim == 1 else x.mean(1); x = sosfiltfilt(butter(4, coupe, "high", fs=sr, output="sos"), x) if coupe else x; M = [(i, m) for i in range(g0, g1 + 1) for m in script[i].split() if m[0] != "_" and any(c.isalnum() for c in m)]
         r = al.mots(x, sr, [m.lstrip("*") for _, m in M]); s = souffles(x, sr, r); x = x * (.10 * 10 ** (forces.get(g0, 0) / 20) / np.sqrt((x[np.abs(x) > .12 * np.percentile(np.abs(x), 99)] ** 2).mean())) if forces is not None else x; lus.append((x, sr, M, r, s)); reserve += [(x[int(a * sr):int(b * sr)], b - a, n) for a, b, n, _ in s if .16 < b - a < .55 and n > -40]
     reserve.sort(key=lambda q: -q[2]); print(len(reserve), "respirations dans les prises :", " ".join(f"{q[1]:.2f}s/{q[2]:.0f}dB" for q in reserve[:12]))
     for n, ((g0, g1, *_), (x, sr, M, r, s)) in enumerate(zip(groupes, lus)):
@@ -56,7 +56,7 @@ def assemble(prises, script, groupes, choix, ecarts, pauses={}, serre={}, gains=
         y, w = retouche(x[int(c0 * sr):int(c1 * sr)].copy(), [[a - c0, b - c0] for a, b in r], plan, sr); k = int(.02 * sr); y[:k] *= np.linspace(0, 1, k); k = min(len(y), int(.16 * sr)); y[-k:] *= np.linspace(1, 0, k) ** 1.5; y *= gains.get(g0, 1)
         t += ecarts[g0]
         if deb is None and n and reserve and ecarts[g0] > .38: z, dz, _ = reserve[(n * 3) % min(6, len(reserve))]; k = int(.03 * sr); z = z.copy() * gains.get(g0, 1) * .85; z[:k] *= np.linspace(0, 1, k); z[-k:] *= np.linspace(1, 0, k); piste.append((max(0, t - dz - .02), z))
-        piste.append((t, y))
+        piste.append((t, y)); fp = [p for p in range(len(M)) if ponctue(script, M, p) == "p"]; departs += [(t + w[p][0], (w[p][0] - w[p - 1][1]) if p else ecarts[g0] + w[0][0], w[next(q for q in fp if q >= p)][1] - w[p][0], (forces or {}).get(g0, 0)) for p in range(len(M)) if p == 0 or ponctue(script, M, p - 1) == "p"]
         for i, qs in rang.items():
             vus = [q for q in qs if M[q][1][0] != "*"]; noms = [m for m in script[i].split() if m[0] != "*" and any(c.isalnum() for c in m)]; mots, it = [], iter(vus); parle = [next(it) if m[0] != "_" else None for m in noms]
             for j, m in enumerate(noms):
@@ -68,6 +68,13 @@ def assemble(prises, script, groupes, choix, ecarts, pauses={}, serre={}, gains=
         t += len(y) / sr - .30
     tout = np.zeros(int((t + 1.2) * sr))
     for u, y in piste: j = int(u * sr); tout[j:j + len(y)] += y[:len(tout) - j]
+    if air:                                                # une reprise de souffle avant chaque phrase assez longue, si le silence le permet
+        z, _ = sf.read(air); q = np.where(np.diff(np.r_[0, (np.convolve(np.abs(z), np.ones(480), "same") > 1e-4).astype(int), 0]))[0].reshape(-1, 2); q = [z[a:b] for a, b in q if b - a > .1 * sr]; n = 0
+        for u, trou, duree, force in departs:
+            c = next((q[(n + k) % len(q)] for k in range(len(q)) if len(q[(n + k) % len(q)]) / sr < trou - .14), None)
+            if c is None or duree < 1.0: continue
+            j = int((u - .035) * sr) - len(c); n += 1
+            if j > 0: tout[j:j + len(c)] += c / np.sqrt((c ** 2).mean()) * .10 * 10 ** ((force * .6 - 25 - 2 * (n % 3 == 0)) / 20); print(f"souffle avant {u:.2f} s ({len(c) / sr:.2f} s)")
     # bruit de la pièce : même couleur que le fond des prises, très bas, sans trou
     rng = np.random.default_rng(3); b = rng.standard_normal(len(tout)); b = sosfiltfilt(butter(1, [90, 2600], "band", fs=sr, output="sos"), b); ref = np.sqrt((tout[np.abs(tout) > .05 * np.abs(tout).max()] ** 2).mean()); tout += b / b.std() * ref * 10 ** (-50 / 20)
     return lignes, tout / np.abs(tout).max() * .9, sr

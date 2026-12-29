@@ -1,5 +1,5 @@
-"""Voix du film « depasse » (« Dépasse-toi ! ») : quelqu'un qui parle à un ami, pas un comédien qui crie.
-Usage : CFG=1.8 PAS=24 python prise_vox.py film <VoxCPM2> depasse ../assets/voix/homme_vrai.wav <prises> 1 2 3   (puis on choisit les prises : CHOIX)
+"""Voix du film « depasse » (« Dépasse-toi ! ») : une voix vive qui change d'émotion à chaque passage, avec un vrai silence après chaque phrase.
+Usage : CFG=2 PAS=20 python prise_vox.py film <VoxCPM2> depasse ../assets/voix/homme_vif.wav <prises> 1 2 3   (puis on choisit les prises : CHOIX)
         ACCENT=<dossier wav2vec2 français> python depasse_voix.py <prises>"""
 import json, os, sys
 import soundfile as sf
@@ -20,12 +20,13 @@ GROUPES = [(0, 1, "Vendeur de rêve tout sourire, il s'émerveille, voix légèr
            (14, 14, "Grave, lent, solennel, il marque un silence avant chaque mot"),
            (15, 15, "Il supplie avec rage, la voix monte à chaque ordre, il finit par crier"),
            (16, 17, "Il compte fort et clair, comme un entraîneur au départ d'une course, puis il crie de joie, plein d'espoir")]
-STYLE = ""; CHOIX = {0: 2, 2: 1, 6: 1, 10: 5, 12: 7, 14: 1}      # la meilleure prise de chaque passage
-ECARTS = {0: .30, 2: .62, 6: .50, 10: .55, 12: 1.30, 14: .95}      # silence avant chaque passage
-# le temps de voir : (ligne, mot) -> secondes ajoutées avant ce mot, le reste du rythme est celui de la prise
-PAUSES = {(3, 0): .30, (4, 0): .30, (5, 0): .30, (7, 0): .10, (8, 0): .35, (8, 2): .08, (8, 3): .28, (8, 6): .30, (9, 0): .30, (11, 0): .15, (13, 0): .40, (13, 10): .85, (15, 0): .25, (16, 0): .45, (16, 1): .30, (16, 2): .33, (17, 0): .28, (17, 1): 1.35}
-SERRE, GAINS = {}, {0: .9, 12: .72}
+STYLE = ""; CHOIX = {0: 2, 2: 2, 3: 7, 4: 4, 6: 2, 8: 5, 9: 2, 10: 4, 12: 7, 14: 1, 15: 2, 16: 9}      # la meilleure prise de chaque passage
+ECARTS = {0: .30, 2: .55, 3: .75, 4: .80, 6: .75, 8: .80, 9: .85, 10: .75, 12: 1.35, 14: 1.05, 15: .95, 16: .85}      # silence avant chaque passage
+RESPIRE = (.50, .10)      # silence minimum après une phrase, après une virgule
+FORCES = {0: 0, 2: 1.5, 3: -3, 4: 0, 6: 0, 8: 1.5, 9: .5, 10: .8, 12: -3.5, 14: -1, 15: 1, 16: 2}      # volume de chaque passage, en dB : il baisse la voix quand il est touché, il la monte quand il s'emporte
+# le temps de voir : (ligne, mot) -> secondes ajoutées avant ce mot
+PAUSES = {(13, 10): .75, (16, 1): .30, (16, 2): .30, (17, 0): .30, (17, 1): 1.20}
 if __name__ == "__main__":
-    import voix_vraie as vv; d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "depasse"); L, x, sr = vv.assemble(sys.argv[1], DIRE, GROUPES, CHOIX, ECARTS, PAUSES, SERRE, GAINS)
+    import voix_vraie as vv; d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "depasse"); L, x, sr = vv.assemble(sys.argv[1], DIRE, GROUPES, CHOIX, ECARTS, PAUSES, respire=RESPIRE, forces=FORCES, maxi=1.1, coupe=110, air=os.path.join(d, "..", "voix", "souffles.wav"))
     sf.write(d + "/voix.wav", x, sr); json.dump(L, open(d + "/voix.json", "w"), ensure_ascii=False, indent=1); open(d + "/voix.js", "w").write("window.VOIX = " + json.dumps(L, ensure_ascii=False) + ";\n")
     for l in L: print(f"{l['t']:6.2f} {l['dur']:5.2f}  " + " ".join(f"{w}@{a:.2f}" for w, a, _ in l["mots"]))
