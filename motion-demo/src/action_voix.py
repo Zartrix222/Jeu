@@ -12,4 +12,7 @@ GROUPES = [(0, 0, "vendeur"), (1, 1, "grave"), (2, 2, "cri"), (3, 3, "moqueur"),
 CHOIX = {0: 3, 1: 4, 2: 6, 3: 3, 4: 2, 5: 2, 6: 4, 7: 2, 8: 4, 9: 2, 10: 2, 12: 1, 14: 4, 16: 1, 17: 6}      # la meilleure prise de chaque passage ; 2 et 17 redits en « colère », moins aigus
 ECARTS = {1: .55, 2: .55, 3: 1.05, 4: .80, 5: .75, 6: .75, 7: .95, 8: .80, 9: .75, 10: 1.35, 12: 1.15, 14: 1.70, 16: 1.25, 17: 1.10}
 PAUSES = {(1, 3): .20, (2, 2): .25, (3, 3): .10, (3, 7): .20, (4, 4): .25, (5, 4): .25, (6, 5): .25, (11, 0): .45, (11, 3): .45, (11, 6): .50, (12, 5): .40, (13, 0): .85, (13, 4): .25, (13, 6): .90, (14, 1): .40, (15, 0): .35, (16, 2): .35, (16, 3): .30, (17, 1): .35, (17, 2): .75}
-if __name__ == "__main__": import voix_defaut; voix_defaut.monte(sys.argv[1], sys.modules["__main__"], "action")
+def nettoie():      # « Alors… change » : la pause tombe au milieu du « ch » ; on efface le bout resté collé à « Alors »
+    import json, os, numpy as np, soundfile as sf
+    d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "action"); x, sr = sf.read(d + "/voix.wav"); t = json.load(open(d + "/voix.json"))[14]["mots"][1][1]; a, b = int((t - .475) * sr), int((t - .20) * sr); k = int(.02 * sr); x[a:a + k] *= np.linspace(1, 0, k); x[a + k:b] *= .0; sf.write(d + "/voix.wav", x, sr)
+if __name__ == "__main__": import voix_defaut; voix_defaut.monte(sys.argv[1], sys.modules["__main__"], "action"); nettoie()
