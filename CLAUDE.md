@@ -14,6 +14,16 @@ L'utilisateur l'a choisie pour **toutes** les prochaines vidéos. Ne pas redeman
 - « Voix 2 » (`coach_2.wav`) lui plaît aussi : en réserve, sur demande seulement.
 - Ne jamais prendre l'enregistrement d'une vraie personne comme référence.
 
+## Musique : toujours celle de l'utilisateur
+
+Il veut la même musique (l'instrumentale qu'il a envoyée pour « Appelle-la ! ») dans **toutes** les prochaines vidéos. Ne pas redemander, ne pas en composer une autre, sauf s'il le demande.
+
+- Réglage : `motion-demo/src/musique_defaut.py` (tempo, entrée de la basse, reprise sans raccord audible, baisse sous la voix). Exemple d'emploi : `src/appelle_audio.py`.
+- Elle porte surtout le moment sérieux : sa basse tombe sur le mot le plus fort, elle se coupe net sur le silence le plus lourd, puis repart (avec une batterie si le film repart). Un faux début peut avoir son propre petit jingle.
+- Le fichier `motion-demo/assets/musique/musique.mp3` n'est **pas** dans le dépôt, qui est public. S'il manque (nouvelle session), demander à l'utilisateur de le renvoyer ; le module vérifie que c'est bien le même.
+
 ## À chaque vidéo envoyée
 
 Rappeler que la description doit contenir, bien visible : « This audio was created with Boson AI's Higgs Audio — https://www.boson.ai/higgs-audio » (condition de la licence gratuite).
+
+Donner aussi, sans attendre qu'il le demande, une description courte et des hashtags prêts à copier, cette ligne comprise.

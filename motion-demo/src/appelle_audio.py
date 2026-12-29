@@ -1,8 +1,9 @@
 """Bande-son du film « Appelle-la ! ». Usage : python appelle_audio.py build/appelle.json build/appelle.wav
-D'abord un jeu télé (petit orchestre, sonnettes, mauvaise réponse), que trois disjoncteurs coupent net. Puis la musique de l'utilisateur (assets/appelle/musique.mp3), et elle seule, pendant tout le moment sérieux :
+D'abord un jeu télé (petit orchestre, sonnettes, mauvaise réponse), que trois disjoncteurs coupent net. Puis la musique de l'utilisateur (musique_defaut.py), et elle seule, pendant tout le moment sérieux :
 sa basse entre pile sur « ta mère », elle s'arrête avec la dernière lampe, et revient avec une batterie calée sur son tempo quand il faut appeler. À la fin, le début de la musique, tout bas, puis la sonnerie."""
-import json, os, subprocess, sys
+import json, os, sys
 import soundfile as sf
+import musique_defaut as md
 from sons_neon import *
 I = json.load(open(sys.argv[1])); DUR = float(I["duree"]); N = int(SR * DUR); X = I["reperes"]
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "appelle"); bus = ouvre(N); bus["zik"] = np.zeros((N, 2)); ZK = "zik"
@@ -14,7 +15,7 @@ def seme(g, n, d, son_, pw=1.0, r=.5):      # n petits sons répartis sur d seco
 def chute_(f0, f1, d, g=1.0): u = T(d); return np.sin(2 * np.pi * np.cumsum(np.geomspace(f0, f1, len(u))) / SR) * g
 def verre(f, d=.22, k=26): t = T(d); return (np.sin(2 * np.pi * f * t) + .5 * np.sin(2 * np.pi * f * 2.71 * t + 1) + .3 * np.sin(2 * np.pi * f * 4.1 * t)) * np.exp(-t * k) * np.minimum(1, t / .0008)      # une ampoule qui tinte
 def grille(f): return pose(B, f, bruit(.05, 1200, 8000) * np.exp(-T(.05) * 90), .3)
-GAMME = (68, 71, 75, 76, 80, 83, 87, 88)      # sol dièse mineur, comme la musique
+GAMME = md.GAMME      # les bruitages sont accordés à la musique
 for s in I["sons"]:
     t, y, i, d, p, k = s["t"], s["nom"], s.get("i", 0), s.get("d", 1), s.get("p", 0), s.get("k", 1)
     if y == "plateau":      # l'orchestre du jeu : cuivres, basse qui marche, claquements
@@ -81,15 +82,8 @@ for s in I["sons"]:
     else: raise SystemExit("bruitage inconnu : " + y)
 f = bus.pop("faux"); i1 = int((X["noir"] + .02) * SR); n = int(.03 * SR); f[i1 - n:i1] *= np.linspace(1, 0, n)[:, None]; f[i1:] = 0; bus["reverb"][i1:] *= 1; bus[MU] += f * .80      # les projecteurs sautent : l'orchestre est coupé net
 # ---------- la musique de l'utilisateur ----------
-TPS, BASSE, TOUR, SAUT = .46971, 5.07, 15.031, 21.55      # un temps ; entrée de la basse ; huit mesures ; où l'on peut revenir huit mesures en arrière sans que ça s'entende
-assert os.path.exists(f"{A}/musique.mp3"), "il manque assets/appelle/musique.mp3 : la musique de l'utilisateur n'est pas dans le dépôt, qui est public"
-z = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", f"{A}/musique.mp3", "-f", "f32le", "-ac", "2", "-ar", str(SR), "-"], check=True, capture_output=True).stdout, np.float32).reshape(-1, 2).astype(float)
-def prolonge(a, dd):      # dd secondes de musique à partir de la seconde a, en rejouant huit mesures s'il en manque
-    m = z[int(a * SR):]
-    while len(m) - int(1.2 * SR) < dd * SR and a < SAUT: j = int((SAUT - a) * SR); w = int(.05 * SR); q = z[int((SAUT - TOUR) * SR) - w:]; u = np.linspace(0, np.pi / 2, w)[:, None]; m = np.concatenate([m[:j - w], m[j - w:j] * np.cos(u) + q[:w] * np.sin(u), q[w:]]); break
-    assert len(m) >= dd * SR - 1, "musique trop courte"; return m[:int(dd * SR)].copy()
-def joue(t0, t1, a, g, att=.25, rel=.05): m = bords(prolonge(a, t1 - t0), att, rel); pose(ZK, t0, m, g)
-t0 = X["c112"] - .25; joue(t0, X["nuit"], BASSE - (X["mere"] - t0), .74, .35, .02)      # la basse tombe sur « ta mère » ; tout s'arrête avec la dernière lampe
+TPS, BASSE = md.TPS, md.BASSE; joue = lambda *l: md.joue(pose, ZK, *l)
+t0 = X["c112"] - .25; joue(t0, X["nuit"], md.depuis(X["mere"], t0), .74, .35, .02)      # la basse tombe sur « ta mère » ; tout s'arrête avec la dernière lampe
 joue(X["ton"], X["ici"] + .5, BASSE, .72, .004, 1.3)      # elle repart, avec la batterie
 j = 0
 while X["ton"] + j * TPS / 2 < X["ici"] - .55:
@@ -105,7 +99,7 @@ v, sr = sf.read(f"{A}/voix.wav"); assert sr == SR; voix = voix_micro(v, N) * .95
 bus["reverb"] += voix * .035; i0, i1, i2 = int(X["noir"] * SR), int(X["ton"] * SR), int(X["dis"] * SR); bus["reverb"][i0:i1] += voix[i0:i1] * .035; bus["reverb"][i2:] += voix[i2:] * .035; rev = piece(bus["reverb"], N, 1.8, 3.4); env = filt(np.abs(v), 5, o=1); duck = (1 - .72 * np.clip(env / .055, 0, 1))[:, None]; vide = np.ones(N)
 for a, b_, g in (*((X[k] + .02, X[k] + .45, g_) for g_, l in ((.50, ("rep", "appelle", "fout")), (.60, ("videos", "deux", "alors", "tamere", "tonpere", "frere", "pote", "sais", "mais", "temps"))) for k in l),): vide[int(a * SR):int(b_ * SR)] = g      # la voix passe devant
 lent = filt(np.clip(env / .05, 0, 1), 1.6, o=1)[:, None].clip(0, 1)      # la musique baisse en douceur sous la voix, sans pomper
-zik = bus[ZK]; zik = zik - .55 * lent * filt(zik, [700, 4200], "band", 1); zik *= 1 - .52 * lent
+zik = md.sous_la_voix(bus[ZK], lent)
 fond = (bus[MU] * 1.10 * (1 - .55 * (1 - duck)) + (bus[B] * .72 + bus[Q] * .9) * (.42 + .58 * duck) + rev * .42 * (.35 + .65 * duck)) * filt(vide, 20, o=1)[:, None].clip(0, 1); fond = filt(fond, 26, "high") * .74 + zik * .74 * filt(.5 + .5 * vide, 12, o=1)[:, None]; mix = fond + voix * 1.12
 mix[-int(.03 * SR):] *= np.linspace(1, .0, int(.03 * SR))[:, None]; mix = np.tanh(mix * 1.06) * .9; sf.write(sys.argv[2], mix, SR, subtype="PCM_24")
 if os.environ.get("PISTES"): [sf.write(f"{os.environ['PISTES']}_{k}.wav", x, SR) for k, x in (("musique", zik), ("voix", voix * 1.08), ("fond", fond))]      # pistes séparées, pour les mesurer

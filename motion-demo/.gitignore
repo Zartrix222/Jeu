@@ -5,4 +5,4 @@ __pycache__/
 !assets/**/*.mp4
 
 # musique fournie par l'utilisateur : le dépôt est public, elle reste hors du dépôt
-assets/appelle/musique.mp3
+assets/musique/

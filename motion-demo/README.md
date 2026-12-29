@@ -303,4 +303,5 @@ Premier film avec la voix 3. Il commence comme un jeu télé (« devine : cent d
 
 - `src/maison.js` : le décor. Les 112 ampoules du nombre (`NOMBRE_`) deviennent un chemin de 28 rangées de quatre lampes (`CHEMIN`), qui mène à la maison de la mère ; aussi la mère, la table, le calendrier, les messages, le téléphone et son bouton vert (le seul vert du film).
 - `src/appelle_audio.py` : la musique du moment sérieux est celle de l'utilisateur. Elle est calée sur les mots : sa basse entre sur « ta mère », elle s'arrête avec la dernière lampe, puis repart avec une batterie posée sur son tempo (un temps = 0,4697 s ; huit mesures peuvent être rejouées sans que ça s'entende).
-- **`assets/appelle/musique.mp3` n'est pas dans le dépôt** (il est public) : pour refaire la bande-son, y remettre le fichier.
+- Cette musique est maintenant celle de **tous les prochains films** : réglages et fonctions dans `src/musique_defaut.py`.
+- **`assets/musique/musique.mp3` n'est pas dans le dépôt** (il est public) : pour refaire la bande-son, y remettre le fichier envoyé par l'utilisateur.
