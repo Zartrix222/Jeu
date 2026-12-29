@@ -18,7 +18,7 @@ Films en motion design (60 i/s) entièrement écrits en code : image, voix, musi
 - **« Recharge ! »** : le manque de sommeil, horizontal ou vertical, environ une minute, même style. Le film imite une alerte de téléphone (« Batterie faible. Il te reste trois pour cent. ») et s'arrête net : c'est toi qui es à trois pour cent. Le personnage est en verre et sa charge se voit dans son corps. Il raconte une vraie expérience (Van Dongen, Maislin, Mullington et Dinges, « The cumulative cost of additional wakefulness », *Sleep*, 2003) : deux semaines à six heures au lit par nuit ou moins, et des performances comparables à celles d'une ou deux nuits blanches, sans que les participants s'en rendent vraiment compte.
 - **« Dépense tout ! »** : le temps, horizontal ou vertical, environ une minute, même style. Le film promet « 86 400 euros chaque matin », puis minuit reprend tout : ce ne sont pas des euros, mais les secondes d'une journée (24 × 60 × 60). On y voit une pièce qui devient une horloge, un milliardaire et toi avec le même sablier, des heures jetées à la poubelle, une balance des regrets, un homme installé sur le sable sans voir qu'il est dans le sablier. À la fin il le brise, et le sable devient une vague.
 - **« Relève-toi ! »** : l'échec, horizontal ou vertical, environ une minute, même style. Le film promet « la méthode pour ne plus jamais échouer » : ne plus rien essayer. Puis il montre un bébé qui apprend à marcher, et qui tombe dix-sept fois par heure sans jamais se dire que la marche n'est pas pour lui. On y voit un homme sous une cloche de verre, un râteau qui se relève d'un coup, une étiquette « nul à vie » qu'on retourne, un mur qui bascule et devient une marche, un escalier fait de tout ce qu'on a raté. À la fin, les croix rouges du début deviennent les marches.
-- **« Dépasse-toi ! »** : la comparaison avec les autres, horizontal ou vertical, environ une minute, même style. Le film promet « une vie parfaite en dix secondes » : un sourire, un filtre, et tu postes. Puis la caméra passe derrière : la voiture, la villa et le palmier sont en carton. Un canard à lunettes montre la suite : tranquille au-dessus de l'eau, il pédale comme un fou en dessous, et les autres aussi. On y voit une voiture à rendre, des abdos dessinés au feutre, un brouillon face à une affiche, un poteau qu'on prend à force de regarder à côté. À la fin, une course contre un seul adversaire : soi-même, hier.
+- **« Dépasse-toi ! »** : la comparaison avec les autres, horizontal ou vertical, 80 secondes, même style. Le film promet « une vie parfaite en dix secondes » : un sourire, un filtre, et tu postes. Puis la caméra passe derrière : la voiture, la villa et le palmier sont en carton. Un canard à lunettes montre la suite : tranquille au-dessus de l'eau, il pédale comme un fou en dessous, et les autres aussi. On y voit une voiture à rendre, des abdos dessinés au feutre, un brouillon face à une affiche, un poteau qu'on prend à force de regarder à côté. À la fin, une course contre un seul adversaire : soi-même, hier.
 
 | Fichier | Rôle |
 |---|---|
@@ -79,7 +79,7 @@ Films en motion design (60 i/s) entièrement écrits en code : image, voix, musi
 | `src/sons_neon.py` | Instruments communs aux bandes-son de « Décolle ! », « Lâche rien ! », « Personne te regarde ! », « Recharge ! », « Dépense tout ! », « Relève-toi ! » et « Dépasse-toi ! ». |
 | `src/alignement.py` | Instant exact de chaque lettre dans un enregistrement (alignement forcé). |
 | `src/prise_vox.py`, `src/montage_voix.py` | Voix plus vivante (VoxCPM2) : plusieurs prises dirigées, puis montage de la meilleure version de chaque phrase. Sert à « Citron. Clé. Nuage. », à « Ne pensez pas à un ours blanc » et à « Vous allez abandonner cette vidéo ». |
-| `src/voix_vraie.py` | Montage d'une voix parlée qui sonne vraie : prises continues, respirations gardées, bruit de pièce, pauses ajoutées seulement là où l'image en a besoin. Sert à « Dépasse-toi ! ». |
+| `src/voix_vraie.py` | Montage d'une voix parlée qui sonne vraie : prises continues, respirations gardées, bruit de pièce, pauses ajoutées seulement là où l'image en a besoin. Sert à « Dépasse-toi ! » et à tous les films dits avec la voix 3. |
 | `src/explic.js`, `src/prise.py`, `src/rythme.py`, `src/synthe.py`, `src/blend.py` | Ce que partagent les vidéos à voix horodatée : mise en scène, enregistrement de la voix, silences, instruments, outils 3D. |
 | `src/partition.js`, `src/scroll_audio.py` | Relève les instants des bruitages dans le film, puis fabrique la bande-son. |
 
@@ -238,12 +238,7 @@ python src/prise_vox.py film <dossier VoxCPM2> decolle assets/voix/homme_crie.wa
 ACCENT=<dossier wav2vec2 français> python src/decolle_voix.py prises
 ```
 
-Pour « Dépasse-toi ! » (préfixe `depasse`), la voix est vive et change d'émotion : `assets/voix/homme_vif.wav`, inventée elle aussi à partir d'une description. Le film est dit en douze passages (`GROUPES`), chacun avec sa consigne de jeu et son volume (`FORCES`), et un texte plus oral (`DIRE` : `*mot` est dit sans être sous-titré, `_mot` est avalé). `voix_vraie.py` coupe le ronflement grave du modèle, garde au moins une demi-seconde après chaque phrase (`RESPIRE`) et pose des reprises de souffle (`souffles.wav`) ; `voix_micro` (dans `synthe.py`) lui donne l'équilibre d'une voix de vidéo. `homme_vrai.wav` est une autre voix, plus calme, gardée pour une prochaine fois.
-
-```
-CFG=2 PAS=20 python src/prise_vox.py film <dossier VoxCPM2> depasse assets/voix/homme_vif.wav prises 1 2 3 4
-ACCENT=<dossier wav2vec2 français> python src/depasse_voix.py prises
-```
+« Dépasse-toi ! » (préfixe `depasse`) a été refait avec la voix 3 et la musique de l'utilisateur, à la place de sa première voix (`homme_vif.wav`) et de sa musique composée. Les images n'ont pas changé, elles suivent seules les nouveaux mots. Le film est dit en seize passages (voir plus bas, « La voix de tous les prochains films »).
 
 Sources des chiffres : L. A. Whitehead, *Domino « chain reaction »*, American Journal of Physics, 1983 (un domino en renverse un autre 1,5 fois plus grand ; 5 mm × 1,5²⁸ = 426 m). J. Nunes et X. Drèze, *The Endowed Progress Effect*, Journal of Consumer Research, 2006 (300 cartes, 19 % contre 34 %).
 
