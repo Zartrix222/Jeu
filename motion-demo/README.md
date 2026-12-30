@@ -128,6 +128,10 @@ pip install numpy scipy soundfile
 ./rendre.sh troupeau vertical   # la même en 1080×1920
 ./rendre.sh grenouille          # « Bouge avant que ça bouille ! » (1920×1080)
 ./rendre.sh grenouille vertical # la même en 1080×1920
+./rendre.sh amis                # « Regarde leurs yeux ! » (1920×1080 ; « amis vertical » : 1080×1920)
+./rendre.sh ex                  # « Écris la tienne ! » (1920×1080 ; « ex vertical » : 1080×1920)
+./rendre.sh argent              # « Ferme les robinets ! » (1920×1080 ; « argent vertical » : 1080×1920)
+./rendre.sh lampe               # « T'as pas rêvé ! » (1920×1080 ; « lampe vertical » : 1080×1920)
 ```
 
 Le rendu de la démo prend environ 6 minutes sur 4 cœurs. Les vidéos produites (`motion-demo.mp4`, `motion-demo-vertical.mp4`, `scroll-vertical.mp4`, `memoire.mp4`, `domino.mp4`, `canard-vertical.mp4`, `lapin-vertical.mp4`, `crochet-vertical.mp4`, `ours-vertical.mp4`, `milieu.mp4`, `demain.mp4`, `demain-vertical.mp4`, `decolle.mp4`, `decolle-vertical.mp4`, `creuse.mp4`, `creuse-vertical.mp4`, `regard.mp4`, `regard-vertical.mp4`, `batterie.mp4`, `batterie-vertical.mp4`, `temps.mp4`, `temps-vertical.mp4`, `tombe.mp4`, `tombe-vertical.mp4`, `depasse.mp4`, `depasse-vertical.mp4`) ne sont pas versionnées.
@@ -377,3 +381,20 @@ Moins de trois secondes en couleurs : une grenouille se prélasse dans son bain,
 - `src/grenouille_voix.py` : le texte, un jeu par passage, et les prises choisies.
 
 « C'est faux ! » : en 1869, le physiologiste allemand Friedrich Goltz a chauffé doucement l'eau de grenouilles. L'animal intact s'agitait dès 25 °C et cherchait à sortir ; celui dont il avait retiré le cerveau restait. Des biologistes d'aujourd'hui (Victor Hutchison, université d'Oklahoma) disent la légende « entièrement fausse » : l'animal s'échappe quand la chaleur monte, si le bord le permet. Limites : d'autres essais du XIXᵉ siècle (Heinzmann, 1872) disaient qu'une grenouille intacte pouvait rester si l'on chauffait extrêmement lentement ; et la rangée de cinq casseroles est une mise en scène, pas le protocole de Goltz. Sources : article « Boiling frog » de Wikipédia et reprises (lus par extraits de recherche, les pages n'étant pas accessibles depuis l'atelier).
+
+## Quatre films d'un coup : `amis`, `ex`, `argent`, `lampe`
+
+Même construction pour les quatre : un faux début en couleurs de trois secondes au plus, avec sa petite musique douce, puis tout bascule d'un coup, la musique de l'utilisateur arrive et le film se retourne sur le spectateur ; le premier plan revient en couleurs à la fin, avec un autre sens. Ils partagent deux boîtes à outils :
+
+- `src/vie.js` : des visages qui changent d'humeur (`visage`, `HUM`, `humeur`), le masque, la bougie, les confettis, le téléphone géant (`telEcran`), la pièce en couleurs (`piece_`), le monde néon (`monde`, `vide`, `place`, `eclair`), les gros mots (`GM_` en néon, `GD_` en couleurs) et la ligne de source (`source_`).
+- `src/sons_film.py` : la classe `Film`, avec une cinquantaine de bruitages, la petite musique douce (`douce`), la musique de l'utilisateur (`musique`), la batterie (`bat`), et tout ce qui baisse sous la voix (`retient`, `devant`). La bande-son d'un film tient alors en une quinzaine de lignes.
+
+Dans `legendes([[ligne, a, b, c]])`, `b` est exclu et `c` est le nombre de mots de la première ligne. Une légende ne répète pas le gros mot qui la suit.
+
+**« Regarde leurs yeux ! » (`amis`)**, sur les faux amis. Tout le monde applaudit ta bonne nouvelle ; le monde s'éteint, les sourires étaient des masques. Le fil conducteur est une flamme : ta bonne nouvelle, que les autres soufflent, volent, ignorent, ou rallument. L'étude citée est celle de Shelly Gable, Gian Gonzaga et Amy Strachman (2006, [résumé](https://pubmed.ncbi.nlm.nih.gov/17059309/)) : dans environ 80 couples, la réaction aux bonnes nouvelles annonçait mieux que la réaction aux mauvaises le bien-être et les ruptures deux mois plus tard. Limites : des couples, pas des amis ; un lien, pas une preuve de cause.
+
+**« Écris la tienne ! » (`ex`)**, sur la story de l'ex qu'on regarde la nuit. L'étude citée est celle d'Ethan Kross et ses collègues (2011, [résumé](https://pubmed.ncbi.nlm.nih.gov/21444827/)) : chez 40 personnes quittées depuis peu, regarder la photo de l'ex activait des zones du cerveau qui répondent aussi à une brûlure. Limites : petit groupe ; des zones communes ne veulent pas dire une douleur identique, et d'autres chercheurs discutent cette lecture.
+
+**« Ferme les robinets ! » (`argent`)**, sur l'argent qui file. Ton compte est une cuve ; chaque piège est un robinet (le prix en 9,99, le paiement en quatre fois, l'abonnement oublié). L'étude citée est celle de Drazen Prelec et Duncan Simester (2001, [présentation du MIT](https://betterworld.mit.edu/spectrum/issues/winter-1999/the-psychology-of-spending)) : aux enchères pour des places de match, ceux qui devaient payer par carte ont proposé jusqu'à deux fois plus que ceux qui devaient payer en espèces. Limites : une expérience avec des étudiants ; l'écart varie beaucoup selon ce qu'on vend.
+
+**« T'as pas rêvé ! » (`lampe`)**, sur les manipulateurs. La voix jure que la lampe ne bouge pas, et pendant ce temps la lampe baisse, le tableau et le coussin changent : c'est la voix qui ment. *Gas Light*, la pièce de Patrick Hamilton (1938, [article](https://en.wikipedia.org/wiki/Gas_Light)), a donné le mot « gaslighting ». Une seule phrase blessante n'en fait pas quelqu'un de manipulateur : le film parle de ce qui se répète. Il se termine sur le [3919](https://www.sante.fr/node/1873309), gratuit, 24 h/24, pour les femmes victimes de violences, leurs proches et les professionnels ; ce n'est pas un numéro d'urgence (en danger, c'est le 17).
