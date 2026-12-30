@@ -21,5 +21,9 @@ DIRE = ["Juste une story. Une seule, et je dors.",
         "Juste une story.",
         "Mais cette fois, c'est la tienne !"]
 GROUPES = [(0, 0, "doux"), (1, 1, "cri"), (2, 2, "posé"), (3, 3, "grave"), (4, 4, "posé"), (5, 5, "colère"), (6, 6, "moqueur"), (7, 7, "grave"), (8, 8, "posé"), (9, 9, "colère"), (10, 10, "grave"), (11, 11, "cri"), (12, 12, "grave"), (13, 13, "posé"), (14, 14, "élan"), (15, 15, "doux"), (16, 16, "élan")]
-CHOIX = {}      # la meilleure prise de chaque passage
+CHOIX = {0: 2, 1: 1, 2: 4, 3: 4, 4: 1, 5: 2, 6: 1, 7: 1, 8: 2, 9: 1, 10: 1, 11: 3, 12: 1, 13: 2, 14: 2, 15: 1, 16: 3}      # la meilleure prise de chaque passage
+ECARTS = {0: .05, 1: .22, 2: .80, 3: .55, 4: .85, 5: .65, 6: .60, 7: .95, 8: .80, 9: .60, 10: .90, 11: 1.45, 12: .85, 13: .80, 14: .80, 15: 1.05, 16: .50}
+SERRE = {(0, 3): .22, (0, 5): .08}      # le faux début reste court
+FORCES = {0: -1, 15: -1.5}      # doux, mais on doit l’entendre sur un téléphone
+RESPIRE = {None: (.40, .10), 0: (.10, 0), 1: (.12, .04), 14: (.40, 0)}      # « et un matin, tu vas te réveiller » se dit d’un seul souffle
 if __name__ == "__main__": import voix_defaut; voix_defaut.monte(sys.argv[1], sys.modules["__main__"], "ex")
