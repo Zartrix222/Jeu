@@ -21,6 +21,7 @@
 #   ./rendre.sh appelle    1920×1080  ->  appelle.mp4 (« Appelle-la ! ») ; « appelle vertical » : 1080×1920
 #   ./rendre.sh action     1920×1080  ->  action.mp4 (« Action ! ») ; « action vertical » : 1080×1920
 #   ./rendre.sh envoie     1920×1080  ->  envoie.mp4 (« Envoie ! ») ; « envoie vertical » : 1080×1920
+#   ./rendre.sh parle      1920×1080  ->  parle.mp4 (« Parle-toi bien ! ») ; « parle vertical » : 1080×1920
 set -euo pipefail
 cd "$(dirname "$0")"; mkdir -p build
 SORTIE=motion-demo; if [ "${1:-}" = vertical ]; then export VERTICAL=1; SORTIE=motion-demo-vertical; fi
@@ -31,7 +32,7 @@ if [ "${1:-}" = scroll ]; then                      # durée et bruitages vienne
   node src/partition.js build/scroll.json; DUREE=$(node -p "require('./build/scroll.json').duree"); python3 src/scroll_audio.py build/scroll.json $SON
 fi
 images() { rm -rf "build/$2"; mkdir -p "build/$2"; ffmpeg -nostdin -v error -i "$1" -start_number 0 -vf "scale=in_color_matrix=bt709:in_range=tv:out_color_matrix=bt601:out_range=pc" -q:v 1 -qmin 1 "build/$2/%03d.jpg"; }   # plan 3D précalculé
-case "${1:-}" in memoire|domino|milieu|demain|decolle|creuse|regard|batterie|temps|tombe|depasse|appelle|action|envoie)
+case "${1:-}" in memoire|domino|milieu|demain|decolle|creuse|regard|batterie|temps|tombe|depasse|appelle|action|envoie|parle)
   export FILM=$1; SORTIE=$1; SON=build/$1.wav; if [ "${2:-}" = vertical ]; then export VERTICAL=1; SORTIE=$1-vertical; fi
   if [ "$1" = memoire ]; then images assets/memoire/scene.mp4 scene; elif [ "$1" = domino ]; then images assets/domino/chaine.mp4 chaine; fi
   node src/partition.js "build/$1.json"; DUREE=$(node -p "require('./build/$1.json').duree"); python3 "src/$1_audio.py" "build/$1.json" $SON
