@@ -12,6 +12,6 @@ GROUPES = [(0, 0, "doux"), (1, 1, "cri"), (2, 2, "posé"), (3, 3, "élan"), (4, 
 CHOIX = {0: 2, 1: 2, 2: 5, 3: 2, 4: 5, 5: 3, 6: 5, 7: 3, 8: 2, 9: 7, 10: 4, 11: 1, 12: 5, 13: 3, 14: 5, 15: 1, 16: 2}      # la meilleure prise de chaque passage
 ECARTS = {0: .05, 1: .28, 2: .95, 3: .35, 4: .75, 5: .60, 6: .60, 7: .70, 8: .45, 9: .90, 10: .85, 11: .50, 12: .60, 13: 1.60, 14: 1.00, 15: .95, 16: .65}
 SERRE = {(0, 2): .30, (0, 4): .30, (15, 2): .48, (15, 4): .48}      # la berceuse reste courte
-FORCES = {}
+FORCES = {0: -1, 15: -1.5}      # la berceuse reste douce, mais on doit l’entendre sur un téléphone
 RESPIRE = {None: (.40, .10), 0: (.10, 0), 1: (.10, .04), 5: (.40, 0)}      # « toi aussi, tu suis » se dit d’un seul souffle
 if __name__ == "__main__": import voix_defaut; voix_defaut.monte(sys.argv[1], sys.modules["__main__"], "troupeau")

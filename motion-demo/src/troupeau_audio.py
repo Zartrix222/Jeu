@@ -29,7 +29,7 @@ def berceuse(t0, fin, g=1.0, bus_=None):      # de t0 à fin
             if t < fin: x = boite(n) * a * g; j = int(t * SR); x = x[:N - j]; w = .5 + .18 * np.sin(q * 1.7); b_[j:j + len(x), 0] += x * (1 - w); b_[j:j + len(x), 1] += x * w
     return b_
 nappe_ = lambda l, d: sum(np.sin(2 * np.pi * midi(n) * r * T(d) + r) * a for n in l for r, a in ((1, 1), (1.004, .8), (2.001, .18))) / len(l)
-bc = berceuse(.03, X["et"], 1.0); L_ = int((X["et"] + .02) * SR)
+bc = berceuse(.03, X["et"], 1.30); L_ = int((X["et"] + .02) * SR)
 for t_, l in ((0, (59, 66, 71)), (4 * TPS, (64, 68, 71)), (6 * TPS, (61, 68, 73)), (8 * TPS, (59, 66, 71))):
     if t_ < X["et"] - .1: x = bords(nappe_(l, 2.3 * TPS * 2), .25, .5) * .040; j = int(t_ * SR); x = x[:N - j]; bc[j:j + len(x)] += x[:, None]
 r_ = piece(bc * .5, N, 1.3, 5.0); bc = bc + r_ * .55; nz = int(.26 * SR); u = np.linspace(0, 1, nz); idx = L_ - nz + np.cumsum(1 - .97 * u ** 1.3)      # la boîte à musique ralentit d'un coup, comme un disque qu'on retient
