@@ -120,6 +120,8 @@ pip install numpy scipy soundfile
 ./rendre.sh action vertical     # la même en 1080×1920
 ./rendre.sh envoie              # « Envoie ! » (1920×1080)
 ./rendre.sh envoie vertical     # la même en 1080×1920
+./rendre.sh parle               # « Parle-toi bien ! » (1920×1080)
+./rendre.sh parle vertical      # la même en 1080×1920
 ```
 
 Le rendu de la démo prend environ 6 minutes sur 4 cœurs. Les vidéos produites (`motion-demo.mp4`, `motion-demo-vertical.mp4`, `scroll-vertical.mp4`, `memoire.mp4`, `domino.mp4`, `canard-vertical.mp4`, `lapin-vertical.mp4`, `crochet-vertical.mp4`, `ours-vertical.mp4`, `milieu.mp4`, `demain.mp4`, `demain-vertical.mp4`, `decolle.mp4`, `decolle-vertical.mp4`, `creuse.mp4`, `creuse-vertical.mp4`, `regard.mp4`, `regard-vertical.mp4`, `batterie.mp4`, `batterie-vertical.mp4`, `temps.mp4`, `temps-vertical.mp4`, `tombe.mp4`, `tombe-vertical.mp4`, `depasse.mp4`, `depasse-vertical.mp4`) ne sont pas versionnées.
@@ -324,3 +326,12 @@ Le message que t'as jamais envoyé à cette fille. Le fil conducteur est un peti
 - `src/envoie_audio.py` : la musique de l'utilisateur dure tout le film. Son début accompagne l'intro et sa basse tombe sur « Trois mois », puis sur « salut », sur « Alors », sur « Envoie ! », et enfin sur le titre.
 
 « Trois fois plus d'occasions ratées que de râteaux » s'appuie sur S. Joel, J. E. Plaks et G. MacDonald, *Nothing ventured, nothing gained: People anticipate more regret from missed romantic opportunities than from rejection*, Journal of Social and Personal Relationships, 2019, 36(1):305-336 ([notice](https://osf.io/sqyza)) : invités à raconter un regret amoureux, les participants ont cité plus de trois fois plus souvent une occasion manquée qu'un refus. L'article n'a pas pu être ouvert d'ici : le chiffre vient de son résumé, sans l'effectif. C'est une étude sur des souvenirs de regrets, pas une promesse : le film montre aussi le « non », et il dit de le respecter.
+
+## « Parle-toi bien ! » (préfixe `parle`)
+
+La voix dans ta tête, celle qui t'insulte toute la journée. Le fil conducteur est un porte-voix : rouge quand il insulte, doré quand il encourage. Trois secondes d'intro (il te hurle dessus, et ses mots tombent en briques autour de toi), un alignement de suspects où le coupable est toi, un miroir, un pote qui te parle comme ça et qui vole cinq minutes plus tard, puis l'intérieur de ta tête. Vient une photo : l'enfant de six ans que t'étais en descend, et les mêmes briques tombent autour de lui. Un levier change la voix : le porte-voix devient doré, un petit coach monte sur ton épaule, tu tombes et tu te relèves. À la fin, l'enfant est sur tes épaules et c'est lui qui tient le porte-voix. Le bleu est réservé à cet enfant.
+
+- `src/tete.js` : le décor. `porteVoix()` (`teinte` : du rouge au doré, `crie` : il tremble et des ronds en sortent), `brique()`, `teteGeante()`, `miroir()`, `enfant()`, `vieux()`, `polaroid()`, `levier()`, `pupitre()`, `thermometre()`, `etiquettePrenom()`, `haie()`.
+- `src/parle_audio.py` : la musique de l'utilisateur dure tout le film. Sa basse tombe sur « Qui t'a dit ça ? », sur « lui », sur le claquement du levier et sur « de ton côté » ; la photo la coupe net.
+
+« Se parler en s'appelant par son prénom : moins de stress, un meilleur discours » s'appuie sur E. Kross et coll., *Self-talk as a regulatory mechanism: How you do it matters*, Journal of Personality and Social Psychology, 2014, 106(2):304-324 ([notice](https://pubmed.ncbi.nlm.nih.gov/24467424/)). Avant un discours préparé en cinq minutes, des étudiants devaient réfléchir en se disant « je », ou en employant leur prénom et « tu ». Selon [ce compte rendu](https://www.weforum.org/stories/jobs-and-the-future-of-work/could-this-trick-help-you-perform-better-in-stressful-situations/), le groupe du prénom était moins inquiet, a été mieux noté par des juges et a moins ruminé ensuite. Les deux pages n'ont pas pu être ouvertes d'ici : ces résultats viennent de leurs résumés dans un moteur de recherche. Ce sont des expériences courtes, avec des étudiants : le film ne dit pas que ça marche pour tout le monde. Les étoiles et les thermomètres à l'écran sont des dessins, pas des mesures. Les cinq minutes du pote sont une image, pas un chiffre.
