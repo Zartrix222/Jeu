@@ -126,6 +126,8 @@ pip install numpy scipy soundfile
 ./rendre.sh ficelle vertical    # la même en 1080×1920
 ./rendre.sh troupeau            # « Sors du troupeau ! » (1920×1080)
 ./rendre.sh troupeau vertical   # la même en 1080×1920
+./rendre.sh grenouille          # « Bouge avant que ça bouille ! » (1920×1080)
+./rendre.sh grenouille vertical # la même en 1080×1920
 ```
 
 Le rendu de la démo prend environ 6 minutes sur 4 cœurs. Les vidéos produites (`motion-demo.mp4`, `motion-demo-vertical.mp4`, `scroll-vertical.mp4`, `memoire.mp4`, `domino.mp4`, `canard-vertical.mp4`, `lapin-vertical.mp4`, `crochet-vertical.mp4`, `ours-vertical.mp4`, `milieu.mp4`, `demain.mp4`, `demain-vertical.mp4`, `decolle.mp4`, `decolle-vertical.mp4`, `creuse.mp4`, `creuse-vertical.mp4`, `regard.mp4`, `regard-vertical.mp4`, `batterie.mp4`, `batterie-vertical.mp4`, `temps.mp4`, `temps-vertical.mp4`, `tombe.mp4`, `tombe-vertical.mp4`, `depasse.mp4`, `depasse-vertical.mp4`) ne sont pas versionnées.
@@ -364,3 +366,14 @@ Trois secondes de berceuse en couleurs : un mouton, deux moutons, trois moutons 
 « Une histoire vraie » : en juillet 2005, à Gevaş (est de la Turquie), un mouton est tombé d'une falaise et le reste d'un troupeau d'environ 1 500 bêtes a suivi. Environ 450 sont morts, les premiers tombés ayant amorti la chute des autres ; le film ne donne pas ce nombre. Source : dépêche AP reprise par Fox News, et Hürriyet.
 
 « Un chercheur a montré des traits à des étudiants » s'appuie sur les expériences de Solomon Asch, 1951 et 1956. Environ trois participants sur quatre ont répété au moins une fois la mauvaise réponse du groupe (sur l'ensemble des essais, environ un tiers des réponses). Quand un seul autre participant donnait la bonne réponse, on tombait à environ 5 %. Interrogés après, beaucoup ont dit qu'ils avaient suivi pour ne pas se faire remarquer. Ces chiffres viennent de résumés (Simply Psychology, Wikipedia), pas des articles d'origine. Limite : les participants étaient des étudiants américains des années 1950, et une reprise britannique de 1980 n'a presque pas retrouvé cet effet.
+
+## « Bouge avant que ça bouille ! » (préfixe `grenouille`)
+
+Moins de trois secondes en couleurs : une grenouille se prélasse dans son bain, serviette sur la tête, avec une petite musique de marimba et des bulles. Puis les couleurs meurent, la musique de l'utilisateur entre, on recule : c'était une casserole sur le feu. Tout le monde connaît l'histoire de la grenouille qui se laisse cuire ; elle est fausse. Celle qui est restée n'avait plus de cerveau. Toi, t'en as un, et tu restes. Le fil conducteur est la température : un thermomètre accroché à l'image monte d'un plan à l'autre, si doucement qu'on s'y habitue. Le vert est réservé à la grenouille, le bleu au froid, le rouge à la chaleur, l'or à ce qui te sort de là. À la fin, le premier plan revient : la même eau, mais dehors, et c'est toi qui l'as choisie.
+
+- `src/grenouilles.js` : la grenouille (deux versions, couleurs et néon ; `ALG.bain`, `ALG.saut`), la casserole, l'eau qui chauffe et qui bout (`eauC`), les flammes, le thermomètre, le bouton de gaz, le cerveau, les marches, la cuisine aux 420 casseroles, la salle de bains et la mare.
+- `src/grenouille.js` : `bain()` ouvre le film et `finale()` le reprend à la fin ; `reveil()` part exactement du même cadrage que `bain()`, pour que seule la couleur change. `temp()` accroche le thermomètre à la caméra.
+- `src/grenouille_audio.py` : la petite musique de bain est une mélodie écrite pour ce film, dans la tonalité de la musique de l'utilisateur. La basse tombe ensuite sur « casserole ! », « c'est faux ! », « tu restes ! », « bouge ! » et le « c'est toi » de la fin ; la musique se tait pour « le cerveau » et se coupe net après « qu'on cuit » : il ne reste que le bruit du feu.
+- `src/grenouille_voix.py` : le texte, un jeu par passage, et les prises choisies.
+
+« C'est faux ! » : en 1869, le physiologiste allemand Friedrich Goltz a chauffé doucement l'eau de grenouilles. L'animal intact s'agitait dès 25 °C et cherchait à sortir ; celui dont il avait retiré le cerveau restait. Des biologistes d'aujourd'hui (Victor Hutchison, université d'Oklahoma) disent la légende « entièrement fausse » : l'animal s'échappe quand la chaleur monte, si le bord le permet. Limites : d'autres essais du XIXᵉ siècle (Heinzmann, 1872) disaient qu'une grenouille intacte pouvait rester si l'on chauffait extrêmement lentement ; et la rangée de cinq casseroles est une mise en scène, pas le protocole de Goltz. Sources : article « Boiling frog » de Wikipédia et reprises (lus par extraits de recherche, les pages n'étant pas accessibles depuis l'atelier).
