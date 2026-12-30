@@ -21,5 +21,9 @@ DIRE = ["Fais-toi plaisir. Tu le mérites.",
         "Fais-toi plaisir.",
         "Garde ton argent !"]
 GROUPES = [(0, 0, "doux"), (1, 1, "cri"), (2, 2, "posé"), (3, 3, "grave"), (4, 4, "cri"), (5, 5, "posé"), (6, 6, "moqueur"), (7, 7, "moqueur"), (8, 8, "grave"), (9, 9, "posé"), (10, 10, "cri"), (11, 11, "grave"), (12, 12, "cri"), (13, 13, "élan"), (14, 14, "posé"), (15, 15, "doux"), (16, 16, "élan")]
-CHOIX = {}      # la meilleure prise de chaque passage
+CHOIX = {0: 4, 1: 2, 2: 3, 3: 4, 4: 3, 5: 4, 6: 1, 7: 1, 8: 1, 9: 2, 10: 2, 11: 2, 12: 2, 13: 4, 14: 2, 15: 3, 16: 3}      # la meilleure prise de chaque passage
+ECARTS = {0: .05, 1: .22, 2: .80, 3: .60, 4: .55, 5: .75, 6: .65, 7: .65, 8: .85, 9: .85, 10: .45, 11: 1.00, 12: 1.45, 13: .80, 14: .75, 15: .95, 16: .50}
+SERRE = {(0, 2): .30}      # le faux début reste court
+FORCES = {0: -1, 15: -1.5}      # doux, mais on doit l’entendre sur un téléphone
+RESPIRE = {None: (.40, .10), 0: (.10, 0), 1: (.12, .04)}
 if __name__ == "__main__": import voix_defaut; voix_defaut.monte(sys.argv[1], sys.modules["__main__"], "argent")
