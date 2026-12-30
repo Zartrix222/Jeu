@@ -122,6 +122,8 @@ pip install numpy scipy soundfile
 ./rendre.sh envoie vertical     # la même en 1080×1920
 ./rendre.sh parle               # « Parle-toi bien ! » (1920×1080)
 ./rendre.sh parle vertical      # la même en 1080×1920
+./rendre.sh ficelle             # « Casse la ficelle ! » (1920×1080)
+./rendre.sh ficelle vertical    # la même en 1080×1920
 ```
 
 Le rendu de la démo prend environ 6 minutes sur 4 cœurs. Les vidéos produites (`motion-demo.mp4`, `motion-demo-vertical.mp4`, `scroll-vertical.mp4`, `memoire.mp4`, `domino.mp4`, `canard-vertical.mp4`, `lapin-vertical.mp4`, `crochet-vertical.mp4`, `ours-vertical.mp4`, `milieu.mp4`, `demain.mp4`, `demain-vertical.mp4`, `decolle.mp4`, `decolle-vertical.mp4`, `creuse.mp4`, `creuse-vertical.mp4`, `regard.mp4`, `regard-vertical.mp4`, `batterie.mp4`, `batterie-vertical.mp4`, `temps.mp4`, `temps-vertical.mp4`, `tombe.mp4`, `tombe-vertical.mp4`, `depasse.mp4`, `depasse-vertical.mp4`) ne sont pas versionnées.
@@ -335,3 +337,15 @@ La voix dans ta tête, celle qui t'insulte toute la journée. Le fil conducteur 
 - `src/parle_audio.py` : la musique de l'utilisateur dure tout le film. Sa basse tombe sur « Qui t'a dit ça ? », sur « lui », sur le claquement du levier et sur « de ton côté » ; la photo la coupe net.
 
 « Se parler en s'appelant par son prénom : moins de stress, un meilleur discours » s'appuie sur E. Kross et coll., *Self-talk as a regulatory mechanism: How you do it matters*, Journal of Personality and Social Psychology, 2014, 106(2):304-324 ([notice](https://pubmed.ncbi.nlm.nih.gov/24467424/)). Avant un discours préparé en cinq minutes, des étudiants devaient réfléchir en se disant « je », ou en employant leur prénom et « tu ». Selon [ce compte rendu](https://www.weforum.org/stories/jobs-and-the-future-of-work/could-this-trick-help-you-perform-better-in-stressful-situations/), le groupe du prénom était moins inquiet, a été mieux noté par des juges et a moins ruminé ensuite. Les deux pages n'ont pas pu être ouvertes d'ici : ces résultats viennent de leurs résumés dans un moteur de recherche. Ce sont des expériences courtes, avec des étudiants : le film ne dit pas que ça marche pour tout le monde. Les étoiles et les thermomètres à l'écran sont des dessins, pas des mesures. Les cinq minutes du pote sont une image, pas un chiffre.
+
+## « Casse la ficelle ! » (préfixe `ficelle`)
+
+Un éléphant de cinq tonnes, arrêté net par une ficelle. L'intro est faite pour donner envie de rester : il fonce sur la caméra dès la première image, la ficelle le stoppe, et la voix demande pourquoi il ne la casse pas. La réponse arrive par morceaux, et la dernière phrase la donne. Petit, il a tiré pendant des jours sur la même ficelle, et un soir il a arrêté. Aujourd'hui il est énorme, mais dans sa tête elle est toujours plus forte que lui. Puis la même ficelle est nouée à ta cheville. À la fin, le plan du début revient : cette fois elle casse, et t'es sur son dos. Le rouge est réservé à la ficelle et à ce qui retient, le bleu au passé.
+
+- `src/savane.js` : le décor. `elephant({ petit })` (`pose` : pattes, genoux, trompe, oreilles, paupières ; allures `ALLURE.marche` et `ALLURE.charge`), `corde()` (une ficelle à deux brins, refaite à chaque image), `noeud()`, `piquet()`, `bloc()`, `enceinte()`, `glissiere()`, `lune()`.
+- `src/ficelle.js` : `charge()` ouvre le film et `libre()` le reprend à la fin, sans la ficelle.
+- `src/ficelle_audio.py` : la musique de l'utilisateur. Sa basse tombe à la fin de l'intro, sur « énorme », sur « arrêté de tirer » et quand la ficelle casse ; elle se coupe net sur « il a arrêté ». Les barrissements, les pas et les craquements de corde sont calculés.
+
+L'histoire de l'éléphant est une fable très répandue, sans source connue : le film la raconte, il ne la présente pas comme un fait.
+
+« Un bruit horrible, impossible à couper » s'appuie sur D. S. Hiroto, *Locus of control and learned helplessness*, Journal of Experimental Psychology, 1974, 102(2):187-193. Des étudiants ont entendu un bruit fort. Certains pouvaient l'arrêter avec un bouton, d'autres non. Ensuite, il suffisait de déplacer la main d'un côté à l'autre d'une boîte pour le couper : ceux qui n'avaient rien pu faire la première fois ont bien plus souvent laissé le bruit continuer. L'article n'a pas pu être ouvert d'ici : ce résumé vient d'un moteur de recherche, sans les chiffres exacts, et le film dit donc « beaucoup », sans nombre. L'explication de ce résultat a été discutée et revue depuis. C'est une expérience courte, avec des étudiants : elle illustre l'idée du film, elle ne prouve pas qu'on est « nul en maths » à cause d'une seule note.
