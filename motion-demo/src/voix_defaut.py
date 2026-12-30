@@ -9,7 +9,8 @@ CREDIT = "This audio was created with Boson AI's Higgs Audio — https://www.bos
 X = "<|prosody:expressive_high|>"
 # jeu d'un passage : balises, volume en dB. Le nom se met en troisième place dans GROUPES : (première ligne, dernière ligne, "cri")
 JEUX = {"posé": ("<|emotion:determination|>" + X, -1.5), "grave": ("<|emotion:determination|><|prosody:pitch_low|>" + X, -1), "colère": ("<|emotion:anger|>" + X, .5), "cri": ("<|emotion:anger|><|style:shouting|>" + X, 1.8),
-        "moqueur": ("<|emotion:amusement|>" + X, 0), "ému": ("<|emotion:determination|><|prosody:pitch_low|><|prosody:speed_slow|>", -3), "élan": ("<|emotion:enthusiasm|><|style:shouting|>" + X, 1.8), "vendeur": ("<|emotion:enthusiasm|>" + X, 0)}
+        "moqueur": ("<|emotion:amusement|>" + X, 0), "ému": ("<|emotion:determination|><|prosody:pitch_low|><|prosody:speed_slow|>", -3), "élan": ("<|emotion:enthusiasm|><|style:shouting|>" + X, 1.8), "vendeur": ("<|emotion:enthusiasm|>" + X, 0),
+        "doux": ("<|emotion:contentment|><|prosody:pitch_low|><|prosody:speed_slow|>", -3)}      # « doux » : une berceuse, pour un faux début
 # « ému » : pas d'émotion triste (contemplation, sadness, longing). Sur une phrase courte, la voix devient celle d'une autre personne, souvent une femme.
 RESPIRE = (.50, .10)                                     # silence minimum après une phrase, après une virgule
 ECART = .70                                              # silence entre deux passages, sauf avis contraire du film
