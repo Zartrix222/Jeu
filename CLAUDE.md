@@ -26,6 +26,7 @@ Il veut la même musique (l'instrumentale qu'il a envoyée pour « Appelle-la ! 
 
 - Intro courte : trois secondes au plus avant d'entrer dans le sujet.
 - Une intro qui donne envie de rester : une image forte et le gros mot dès la toute première image, quelque chose d'étrange, puis une question à voix haute. La réponse n'arrive qu'à la fin, et le premier plan y revient (exemple : `src/ficelle.js`).
+- Il aime aussi le faux début tout doux : trois secondes en couleurs avec une petite musique calme, puis tout change d'un coup, sa musique arrive et le film se retourne sur le spectateur (exemple : `src/troupeau.js`).
 - Coupures soignées : `raccords()` (`src/film_neon.js`) fait filer la caméra d'un plan à l'autre dans le même élan. Coupe franche seulement pour un choc, coupe douce pour le moment sérieux.
 - Pas de petits défauts dans la voix : une pause ne s'ajoute que dans un vrai silence de la prise (réglage `net` de `src/voix_vraie.py`). Si le montage écrit « pause ignorée », choisir une autre prise, ne pas forcer.
 

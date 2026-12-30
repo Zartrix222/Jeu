@@ -124,6 +124,8 @@ pip install numpy scipy soundfile
 ./rendre.sh parle vertical      # la même en 1080×1920
 ./rendre.sh ficelle             # « Casse la ficelle ! » (1920×1080)
 ./rendre.sh ficelle vertical    # la même en 1080×1920
+./rendre.sh troupeau            # « Sors du troupeau ! » (1920×1080)
+./rendre.sh troupeau vertical   # la même en 1080×1920
 ```
 
 Le rendu de la démo prend environ 6 minutes sur 4 cœurs. Les vidéos produites (`motion-demo.mp4`, `motion-demo-vertical.mp4`, `scroll-vertical.mp4`, `memoire.mp4`, `domino.mp4`, `canard-vertical.mp4`, `lapin-vertical.mp4`, `crochet-vertical.mp4`, `ours-vertical.mp4`, `milieu.mp4`, `demain.mp4`, `demain-vertical.mp4`, `decolle.mp4`, `decolle-vertical.mp4`, `creuse.mp4`, `creuse-vertical.mp4`, `regard.mp4`, `regard-vertical.mp4`, `batterie.mp4`, `batterie-vertical.mp4`, `temps.mp4`, `temps-vertical.mp4`, `tombe.mp4`, `tombe-vertical.mp4`, `depasse.mp4`, `depasse-vertical.mp4`) ne sont pas versionnées.
@@ -349,3 +351,16 @@ Un éléphant de cinq tonnes, arrêté net par une ficelle. L'intro est faite po
 L'histoire de l'éléphant est une fable très répandue, sans source connue : le film la raconte, il ne la présente pas comme un fait.
 
 « Un bruit horrible, impossible à couper » s'appuie sur D. S. Hiroto, *Locus of control and learned helplessness*, Journal of Experimental Psychology, 1974, 102(2):187-193. Des étudiants ont entendu un bruit fort. Certains pouvaient l'arrêter avec un bouton, d'autres non. Ensuite, il suffisait de déplacer la main d'un côté à l'autre d'une boîte pour le couper : ceux qui n'avaient rien pu faire la première fois ont bien plus souvent laissé le bruit continuer. L'article n'a pas pu être ouvert d'ici : ce résumé vient d'un moteur de recherche, sans les chiffres exacts, et le film dit donc « beaucoup », sans nombre. L'explication de ce résultat a été discutée et revue depuis. C'est une expérience courte, avec des étudiants : elle illustre l'idée du film, elle ne prouve pas qu'on est « nul en maths » à cause d'une seule note.
+
+## « Sors du troupeau ! » (préfixe `troupeau`)
+
+Trois secondes de berceuse en couleurs : un mouton, deux moutons, trois moutons sautent une barrière, avec une petite boîte à musique. Puis tout change d'un coup : les couleurs meurent, la musique de l'utilisateur entre, et le quatrième mouton, c'est toi. Derrière la jolie barrière, il y avait une falaise. Le fil conducteur est la couleur : le troupeau est pâle, tout le monde pareil ; ceux qui s'arrêtent de suivre retrouvent la leur. À la fin, le premier plan revient en couleurs, et cette fois le premier, c'est toi. L'or est réservé à la vérité, le rouge à la mauvaise réponse.
+
+- `src/moutons.js` : le décor. `mouton({ reel, laine, cloche })` (`pose` : pattes, genoux, tête, oreilles, paupières, regard ; allures `ALM.marche`, `ALM.galop`, `ALM.saut`), `troupe(n)` (le même mouton dessiné des centaines de fois), `prairie()` (collines, fleurs, arc-en-ciel, soleil qui dort), `falaise()`, `barriere()`, `deguise()` (la laine sur le bonhomme), `traits()` et `reponse()` pour l'expérience.
+- `src/troupeau.js` : `berceuse()` ouvre le film et `premier()` le reprend à la fin ; `quatre()` a exactement le même cadrage que `berceuse()`, pour que seule la couleur change.
+- `src/troupeau_audio.py` : la berceuse est une mélodie écrite pour ce film, dans la tonalité de la musique de l'utilisateur. Elle ralentit et s'arrête comme un disque qu'on raye. La basse tombe ensuite sur « c'est toi ! », « tu suis ! », « une seule ! » et le « c'est toi ! » de la fin ; la musique se coupe net quand tu t'arrêtes au bord. À la fin, la berceuse et elle jouent ensemble.
+- Voix : le jeu « doux » de `src/voix_defaut.py` ne sert qu'aux deux moments de berceuse.
+
+« Une histoire vraie » : en juillet 2005, à Gevaş (est de la Turquie), un mouton est tombé d'une falaise et le reste d'un troupeau d'environ 1 500 bêtes a suivi. Environ 450 sont morts, les premiers tombés ayant amorti la chute des autres ; le film ne donne pas ce nombre. Source : dépêche AP reprise par Fox News, et Hürriyet.
+
+« Un chercheur a montré des traits à des étudiants » s'appuie sur les expériences de Solomon Asch, 1951 et 1956. Environ trois participants sur quatre ont répété au moins une fois la mauvaise réponse du groupe (sur l'ensemble des essais, environ un tiers des réponses). Quand un seul autre participant donnait la bonne réponse, on tombait à environ 5 %. Interrogés après, beaucoup ont dit qu'ils avaient suivi pour ne pas se faire remarquer. Ces chiffres viennent de résumés (Simply Psychology, Wikipedia), pas des articles d'origine. Limite : les participants étaient des étudiants américains des années 1950, et une reprise britannique de 1980 n'a presque pas retrouvé cet effet.
