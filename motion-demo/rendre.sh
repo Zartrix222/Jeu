@@ -25,6 +25,10 @@
 #   ./rendre.sh ficelle    1920×1080  ->  ficelle.mp4 (« Casse la ficelle ! ») ; « ficelle vertical » : 1080×1920
 #   ./rendre.sh troupeau   1920×1080  ->  troupeau.mp4 (« Sors du troupeau ! ») ; « troupeau vertical » : 1080×1920
 #   ./rendre.sh grenouille 1920×1080  ->  grenouille.mp4 (« Bouge avant que ça bouille ! ») ; « grenouille vertical » : 1080×1920
+#   ./rendre.sh amis       1920×1080  ->  amis.mp4 (« Regarde leurs yeux ! ») ; « amis vertical » : 1080×1920
+#   ./rendre.sh ex         1920×1080  ->  ex.mp4 (« Écris la tienne ! ») ; « ex vertical » : 1080×1920
+#   ./rendre.sh argent     1920×1080  ->  argent.mp4 (« Ferme les robinets ! ») ; « argent vertical » : 1080×1920
+#   ./rendre.sh lampe      1920×1080  ->  lampe.mp4 (« T'as pas rêvé ! ») ; « lampe vertical » : 1080×1920
 set -euo pipefail
 cd "$(dirname "$0")"; mkdir -p build
 SORTIE=motion-demo; if [ "${1:-}" = vertical ]; then export VERTICAL=1; SORTIE=motion-demo-vertical; fi
@@ -35,7 +39,7 @@ if [ "${1:-}" = scroll ]; then                      # durée et bruitages vienne
   node src/partition.js build/scroll.json; DUREE=$(node -p "require('./build/scroll.json').duree"); python3 src/scroll_audio.py build/scroll.json $SON
 fi
 images() { rm -rf "build/$2"; mkdir -p "build/$2"; ffmpeg -nostdin -v error -i "$1" -start_number 0 -vf "scale=in_color_matrix=bt709:in_range=tv:out_color_matrix=bt601:out_range=pc" -q:v 1 -qmin 1 "build/$2/%03d.jpg"; }   # plan 3D précalculé
-case "${1:-}" in memoire|domino|milieu|demain|decolle|creuse|regard|batterie|temps|tombe|depasse|appelle|action|envoie|parle|ficelle|troupeau|grenouille)
+case "${1:-}" in memoire|domino|milieu|demain|decolle|creuse|regard|batterie|temps|tombe|depasse|appelle|action|envoie|parle|ficelle|troupeau|grenouille|amis|ex|argent|lampe)
   export FILM=$1; SORTIE=$1; SON=build/$1.wav; if [ "${2:-}" = vertical ]; then export VERTICAL=1; SORTIE=$1-vertical; fi
   if [ "$1" = memoire ]; then images assets/memoire/scene.mp4 scene; elif [ "$1" = domino ]; then images assets/domino/chaine.mp4 chaine; fi
   node src/partition.js "build/$1.json"; DUREE=$(node -p "require('./build/$1.json').duree"); python3 "src/$1_audio.py" "build/$1.json" $SON
