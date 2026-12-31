@@ -20,7 +20,7 @@ DIRE = ["Bonne nuit ! Tout va bien.",
         "Et son OK, avec un point ? Elle était aux toilettes !",
         "Bonne nuit. Pour de vrai."]
 GROUPES = [(0, 0, "doux"), (1, 1, "cri"), (2, 2, "moqueur"), (3, 3, "grave"), (4, 4, "cri"), (5, 5, "moqueur"), (6, 6, "grave"), (7, 7, "posé"), (8, 8, "élan"), (9, 9, "grave"), (10, 10, "cri"), (11, 11, "élan"), (12, 12, "posé"), (13, 13, "grave"), (14, 14, "moqueur"), (15, 15, "doux")]
-CHOIX = {}
-ECARTS = {}
+CHOIX = {0: 2, 1: 4, 2: 4, 3: 2, 4: 3, 5: 1, 6: 9, 7: 2, 8: 2, 9: 4, 10: 1, 11: 4, 12: 1, 13: 1, 14: 3, 15: 7}
+ECARTS = {0: .05, 1: .16, 2: .50, 3: .62, 4: .56, 5: .60, 6: .64, 7: .64, 8: .85, 9: .66, 10: 1.30, 11: .64, 12: .62, 13: .70, 14: .80, 15: .55}
 RESPIRE = {None: (.40, .10), 0: (.12, .04)}   # (après une phrase, après une virgule)
 if __name__ == "__main__": import voix_defaut; voix_defaut.monte(sys.argv[1], sys.modules["__main__"], "neige")
