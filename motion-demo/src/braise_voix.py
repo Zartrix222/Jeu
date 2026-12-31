@@ -20,5 +20,9 @@ DIRE = ["Rancunier, moi ? Jamais ! J'ai juste tout noté !",
         "Rancunier, moi ?",
         "J'ai plus la place ! J'ai les mains pleines !"]
 GROUPES = [(0, 0, "doux"), (1, 1, "cri"), (2, 2, "grave"), (3, 3, "moqueur"), (4, 4, "posé"), (5, 5, "cri"), (6, 6, "posé"), (7, 7, "cri"), (8, 8, "grave"), (9, 9, "grave"), (10, 10, "cri"), (11, 11, "posé"), (12, 12, "élan"), (13, 13, "grave"), (14, 14, "doux"), (15, 15, "élan")]
-CHOIX = {}      # la meilleure prise de chaque passage
+CHOIX = {0: 4, 1: 4, 2: 1, 3: 4, 4: 1, 5: 4, 6: 1, 7: 1, 8: 3, 9: 3, 10: 1, 11: 2, 12: 3, 13: 2, 14: 2, 15: 2}
+ECARTS = {0: .05, 1: .20, 2: .60, 3: .60, 4: .60, 5: .56, 6: .66, 7: .60, 8: .66, 9: .80, 10: 1.30, 11: .62, 12: .62, 13: .66, 14: .85, 15: .50}
+FORCES = {0: -1, 14: -1.5}
+SERRE = {(0, 1): .10, (0, 2): .12, (0, 3): .10}   # (ligne, mot)
+RESPIRE = {None: (.40, .10), 0: (.10, 0), 3: (.40, 0), 4: (.40, 0), 14: (.12, 0)}   # (après une phrase, après une virgule)
 if __name__ == "__main__": import voix_defaut; voix_defaut.monte(sys.argv[1], sys.modules["__main__"], "braise")
