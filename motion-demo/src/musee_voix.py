@@ -20,5 +20,9 @@ DIRE = ["Bienvenue au musée de ta vie ! Admirez !",
         "Bienvenue au musée de ta vie.",
         "Attention, c'est encore frais !"]
 GROUPES = [(0, 0, "doux"), (1, 1, "cri"), (2, 2, "grave"), (3, 3, "moqueur"), (4, 4, "cri"), (5, 5, "posé"), (6, 6, "grave"), (7, 7, "cri"), (8, 8, "grave"), (9, 9, "grave"), (10, 10, "cri"), (11, 11, "élan"), (12, 12, "posé"), (13, 13, "grave"), (14, 14, "doux"), (15, 15, "élan")]
-CHOIX = {}      # la meilleure prise de chaque passage
+CHOIX = {0: 4, 1: 3, 2: 2, 3: 2, 4: 1, 5: 4, 6: 2, 7: 4, 8: 2, 9: 3, 10: 5, 11: 3, 12: 2, 13: 3, 14: 4, 15: 3}
+ECARTS = {0: .05, 1: .18, 2: .62, 3: .60, 4: .56, 5: .66, 6: .62, 7: .62, 8: .70, 9: .85, 10: 1.30, 11: .62, 12: .62, 13: .70, 14: .85, 15: .50}
+FORCES = {0: -1, 14: -1.5}
+SERRE = {(0, 1): .08, (0, 6): .08}   # (ligne, mot)
+RESPIRE = {None: (.40, .10), 0: (.10, 0), 1: (.12, .04), 4: (.40, -.10), 7: (.40, 0), 14: (.30, .20)}   # (après une phrase, après une virgule)
 if __name__ == "__main__": import voix_defaut; voix_defaut.monte(sys.argv[1], sys.modules["__main__"], "musee")
