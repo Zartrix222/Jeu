@@ -132,6 +132,14 @@ pip install numpy scipy soundfile
 ./rendre.sh ex                  # « Écris la tienne ! » (1920×1080 ; « ex vertical » : 1080×1920)
 ./rendre.sh argent              # « Ferme les robinets ! » (1920×1080 ; « argent vertical » : 1080×1920)
 ./rendre.sh lampe               # « T'as pas rêvé ! » (1920×1080 ; « lampe vertical » : 1080×1920)
+./rendre.sh cava                # « Lâche le décor ! » (1920×1080 ; « cava vertical » : 1080×1920)
+./rendre.sh janvier             # « Je commence ! » (1920×1080 ; « janvier vertical » : 1080×1920)
+./rendre.sh gentil              # « Garde ta part ! » (1920×1080 ; « gentil vertical » : 1080×1920)
+./rendre.sh bulle               # « Casse la bulle ! » (1920×1080 ; « bulle vertical » : 1080×1920)
+./rendre.sh jaloux              # « Arrête de le nourrir ! » (1920×1080 ; « jaloux vertical » : 1080×1920)
+./rendre.sh braise              # « Ouvre la main ! » (1920×1080 ; « braise vertical » : 1080×1920)
+./rendre.sh musee               # « Remplis un cadre ! » (1920×1080 ; « musee vertical » : 1080×1920)
+./rendre.sh cinqmin             # « Lève les yeux ! » (1920×1080 ; « cinqmin vertical » : 1080×1920)
 ```
 
 Le rendu de la démo prend environ 6 minutes sur 4 cœurs. Les vidéos produites (`motion-demo.mp4`, `motion-demo-vertical.mp4`, `scroll-vertical.mp4`, `memoire.mp4`, `domino.mp4`, `canard-vertical.mp4`, `lapin-vertical.mp4`, `crochet-vertical.mp4`, `ours-vertical.mp4`, `milieu.mp4`, `demain.mp4`, `demain-vertical.mp4`, `decolle.mp4`, `decolle-vertical.mp4`, `creuse.mp4`, `creuse-vertical.mp4`, `regard.mp4`, `regard-vertical.mp4`, `batterie.mp4`, `batterie-vertical.mp4`, `temps.mp4`, `temps-vertical.mp4`, `tombe.mp4`, `tombe-vertical.mp4`, `depasse.mp4`, `depasse-vertical.mp4`) ne sont pas versionnées.
