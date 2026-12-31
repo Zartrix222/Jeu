@@ -1,0 +1,13 @@
+"""Bande-son de « Arrête de le nourrir ! » : une petite valse d'amoureux toute douce, puis un disque qu'on raye, et la musique de l'utilisateur. Un vrai silence quand il n'y a plus de place pour l'autre. Outils : sons_film.py."""
+from sons_film import *
+f = Film("jaloux", 2531); X = f.X; f.bruitages(); D = lambda a, b, m, sinon: m if X[m] - X[a] < 5 else sinon
+air_ = [(0, 76), (1, 79), (2, 84), (3, 83), (4, 79), (6, 77), (7, 81), (8, 79), (9, 76), (10, 77), (12, 76)]; main = [(0, 48), (1, 60), (2, 64), (3, 53), (4, 60), (5, 65), (6, 55), (7, 62), (8, 65), (9, 48), (10, 60), (12, 48)]
+f.douce(piano, air_, main, .02, X["non"], .82, coupe=True, balance=.10, bas=vibra); f.douce(piano, air_, main, X["un2"] + .05, X["ouais"] + .2, .82, balance=.10, bas=vibra)
+f.musique(X["non"], X["deb"] + .10, "mange", .82, .01, .15); f.bat(X["mange"], X["mange"], X["deb"] - .05); f.musique(X["deb"], X["alors"] + .10, D("deb", "alors", "qui", "petit"), .70, .12, .12); f.retient(X["deb"], X["petit"], .56)
+f.musique(X["alors"], X["et4"] + .10, D("alors", "et4", "tel", "like"), .78, .06, .15); f.bat(X["photo"], X["photo"], X["et4"] - .05, .8); f.musique(X["et4"], X["des"] + .10, D("et4", "des", "gros", "plus"), .84, .01, .15); f.bat(X["gros"], X["gros"], X["des"] - .05)
+f.musique(X["des"], X["rien0"] + .10, D("des", "rien0", "surv", "jal"), .70, .12, .12); f.retient(X["des"], X["trois"], .55); f.musique(X["rien0"], X["pas"] + .10, D("rien0", "pas", "dors", "coe"), .80, .05, .15); f.bat(X["enc"], X["enc"], X["dors"] - .05, .75)
+f.musique(X["pas"], X["p1"] + .10, D("pas", "p1", "peur", "cest"), .84, .01, .15); f.bat(X["peur"], X["peur"], X["p1"] - .05); f.musique(X["p1"], X["et9"], D("p1", "et9", "assez", "rempl"), .70, .15, .04); f.retient(X["p1"], X["rempl"], .56)
+f.musique(X["arr"], X["pose"] + .10, "nour", .84, .01, .20); f.bat(X["nour"], X["nour"], X["pose"] - .05); f.musique(X["pose"], X["pas2"] + .10, D("pose", "pas2", "vraie", "tel2"), .74, .10, .15); f.musique(X["pas2"], X["etsi"] + .10, D("pas2", "etsi", "perdre", "jp"), .70, .15, .15); f.retient(X["pas2"], X["jp"], .56)
+f.musique(X["etsi"], X["un2"] + .05, D("etsi", "un2", "partir", "surv3"), .74, .12, .12); f.musique(X["ouais"], f.DUR - .02, "laisse", .84, .20, .12); f.bat(X["laisse"], X["laisse"], f.DUR - .9, .95)
+f.devant(.36, "non", "mange", "tel", "gros", "jal2", "coe", "peur", "nour", "partir", "laisse"); f.devant(.5, "qui", "photo", "like", "plus", "surv", "dors", "pas", "rempl", "assez", "arr", "tel2", "perdre", "surv3", "moi_"); f.devant(.6, "petit", "trois", "jal", "rien", "enc", "resp", "vraie", "avec", "jp", "droit", "un2", "ouais"); f.salle_(("et9", X["arr"] - .1))
+f.mixe()

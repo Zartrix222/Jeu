@@ -1,0 +1,13 @@
+"""Bande-son de « Ouvre la main ! » : un petit air innocent, puis la musique de l'utilisateur. Un vrai silence quand il ne reste que la main qui brûle. Outils : sons_film.py."""
+from sons_film import *
+f = Film("braise", 2657); X = f.X; f.bruitages(); D = lambda a, b, m, sinon: m if X[m] - X[a] < 5 else sinon
+air_ = [(0, 79), (1, 76), (2, 79), (3, 84), (4, 83), (5, 81), (6, 79), (7, 77), (8, 76), (9, 77), (10, 79), (12, 72)]; main = [(0, 48), (2, 55), (3, 64), (4, 53), (6, 57), (7, 65), (8, 48), (10, 55), (11, 64), (12, 48)]
+f.douce(vibra, air_, main, .02, X["ouv"], .82, coupe=True, balance=-.12, bas=piano); f.douce(vibra, air_, main, X["r2"] + .05, X["jai"] + .2, .82, balance=-.12, bas=piano)
+f.musique(X["ouv"], X["reg"] + .10, "main1", .82, .01, .15); f.bat(X["main1"], X["main1"], X["reg"] - .05); f.musique(X["reg"], X["et3"] + .10, D("reg", "et3", "brai", "tiens"), .72, .12, .12); f.retient(X["reg"], X["brai"], .56)
+f.musique(X["et3"], X["refais"] + .10, D("et3", "refais", "toi", "brule"), .78, .06, .15); f.musique(X["refais"], X["ca"] + .10, D("refais", "ca", "souf", "lit"), .78, .08, .15); f.bat(X["douche"], X["douche"], X["ca"] - .05, .8)
+f.musique(X["ca"], X["des"] + .10, D("ca", "des", "mal", "trois"), .84, .01, .15); f.bat(X["mal"], X["mal"], X["des"] - .05); f.musique(X["des"], X["elle"] + .10, D("des", "elle", "saute", "saute"), .70, .12, .12); f.retient(X["des"], X["saute"], .55)
+f.musique(X["elle"], X["crois"] + .10, D("elle", "crois", "sol_", "elle"), .84, .01, .15); f.bat(X["sol_"], X["sol_"], X["crois"] - .05); f.musique(X["crois"], X["et9"], D("crois", "et9", "punis", "mais"), .70, .12, .04); f.retient(X["crois"], X["punis"], .56)
+f.musique(X["lache"], X["pdn"] + .10, "lache", .84, .01, .20); f.bat(X["lache"], X["lache"], X["pdn"] - .05); f.musique(X["pdn"], X["cest"] + .10, D("pdn", "cest", "rien", "oub2"), .72, .10, .15); f.musique(X["cest"], X["temps0"] + .10, D("cest", "temps0", "main12", "main12"), .74, .12, .15); f.retient(X["cest"], X["main12"], .56)
+f.musique(X["temps0"], X["r2"] + .05, D("temps0", "r2", "d1", "temps"), .70, .15, .12); f.musique(X["jai"], f.DUR - .02, "pleines", .84, .20, .12); f.bat(X["pleines"], X["pleines"], f.DUR - .9, .95)
+f.devant(.36, "ouv", "main1", "toi", "souf", "trois", "mal", "sol_", "lache", "main12", "pleines"); f.devant(.5, "brai", "jeter", "brule", "plage", "oubl", "saute", "ranc", "moins", "pard", "punis", "sent", "main9", "br9", "oub2", "rien", "rev", "toi12"); f.devant(.6, "jam", "note2", "douche", "lit", "vol", "lui", "temps", "d1", "d2", "r2", "place", "jai"); f.salle_(("et9", X["lache"] - .1))
+f.mixe()
