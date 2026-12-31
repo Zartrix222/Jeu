@@ -140,6 +140,7 @@ pip install numpy scipy soundfile
 ./rendre.sh braise              # « Ouvre la main ! » (1920×1080 ; « braise vertical » : 1080×1920)
 ./rendre.sh musee               # « Remplis un cadre ! » (1920×1080 ; « musee vertical » : 1080×1920)
 ./rendre.sh cinqmin             # « Lève les yeux ! » (1920×1080 ; « cinqmin vertical » : 1080×1920)
+./rendre.sh neige               # « Lâche la boule ! » (1920×1080 ; « neige vertical » : 1080×1920)
 ```
 
 Le rendu de la démo prend environ 6 minutes sur 4 cœurs. Les vidéos produites (`motion-demo.mp4`, `motion-demo-vertical.mp4`, `scroll-vertical.mp4`, `memoire.mp4`, `domino.mp4`, `canard-vertical.mp4`, `lapin-vertical.mp4`, `crochet-vertical.mp4`, `ours-vertical.mp4`, `milieu.mp4`, `demain.mp4`, `demain-vertical.mp4`, `decolle.mp4`, `decolle-vertical.mp4`, `creuse.mp4`, `creuse-vertical.mp4`, `regard.mp4`, `regard-vertical.mp4`, `batterie.mp4`, `batterie-vertical.mp4`, `temps.mp4`, `temps-vertical.mp4`, `tombe.mp4`, `tombe-vertical.mp4`, `depasse.mp4`, `depasse-vertical.mp4`) ne sont pas versionnées.
@@ -428,3 +429,9 @@ Avant chaque rendu : `FILM=<film> [VERTICAL=1] node src/verifie_film.js`. Il pos
 **« Remplis un cadre ! » (`musee`)**, sur les regrets : le musée de ta vie, et ses cadres vides. L'étude est celle de Shai Davidai et Thomas Gilovich (2018, [présentation de Cornell](https://news.cornell.edu/node/300686)) : 76 % des gens interrogés citaient, comme plus grand regret, de ne pas être devenus la personne qu'ils rêvaient d'être. Limites : des réponses à des questionnaires, aux États-Unis.
 
 **« Lève les yeux ! » (`cinqmin`)**, sur le téléphone qui nous tient. L'étude est celle de Noah Castelo et ses collègues (2025, [article](https://academic.oup.com/pnasnexus/article/4/2/pgaf017/8016017)) : 467 volontaires, internet coupé sur le téléphone pendant deux semaines ; le temps d'écran passait de 314 à 161 minutes par jour, et 91 % allaient mieux sur au moins un des trois points mesurés (moral, bien-être, attention). Limites : des volontaires, dont une partie seulement a vraiment coupé.
+
+## « Lâche la boule ! » (préfixe `neige`)
+
+Sur ceux qui pensent trop, la nuit. Un « OK. » avec un point : le point rouge tombe du message, devient une boule de neige, grossit à chaque « donc » et à chaque « et si », dépasse la maison, et c'est toi qui la pousses. À la fin elle tient dans une main, et le « OK. » venait des toilettes. Même construction que les films précédents ; en plus de `src/objets.js`, le film a sa boule de neige (`boule_`), ses bonnets de nuit et sa petite maison.
+
+L'étude est celle de Lucas LaFreniere et Michelle Newman (2020, *Behavior Therapy*, [fiche](https://pure.psu.edu/en/publications/exposing-worrys-deceit-percentage-of-untrue-worries-in-generalize/), [article](https://pmc.ncbi.nlm.nih.gov/articles/PMC7233480)) : 29 personnes souffrant d'anxiété généralisée ont noté leurs inquiétudes pendant une dizaine de jours, puis regardé ce qui arrivait ; 91,4 % ne se sont pas réalisées. Limites : un petit groupe, des réponses données par les gens eux-mêmes, et des pages lues par extraits seulement au moment d'écrire le film. « Écris-la » s'appuie aussi sur Michael Scullin et ses collègues (2018, [article](https://pmc.ncbi.nlm.nih.gov/articles/PMC5758411)) : sur 57 personnes, celles qui écrivaient cinq minutes leur liste de choses à faire avant de dormir s'endormaient environ neuf minutes plus vite que celles qui écrivaient ce qu'elles avaient fini. Le film renvoie à un proche ou à un médecin quand ça tourne toutes les nuits.
